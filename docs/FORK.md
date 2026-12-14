@@ -1,0 +1,82 @@
+# Keeping the fork in step with EDRefCard
+
+screfcard follows [brammmers/edrefcard2](https://github.com/brammmers/edrefcard2). EDRefCard stays specific to Elite Dangerous; everything about other games lives here. The goal is that merging EDRefCard's `main` stays a routine operation.
+
+## Remotes
+
+```
+origin    https://github.com/LibreArbitre/screfcard.git
+upstream  https://github.com/brammmers/edrefcard2.git   (fetch only)
+```
+
+Pushing to `upstream` from this repository is disabled on purpose (`git remote set-url --push upstream no_push`). Changes meant for EDRefCard are made in an EDRefCard checkout and proposed there.
+
+`README.md` is always ours: `.gitattributes` gives it the `ours` merge driver, which each clone has to declare once:
+
+```
+git config merge.ours.driver true
+```
+
+## Merging EDRefCard
+
+After each release of EDRefCard to production, and at least once a week while work is going on:
+
+```
+git fetch upstream
+git checkout dev
+git merge --no-ff upstream/main
+python -m pytest
+```
+
+Then:
+
+1. Run the whole test suite: the Elite Dangerous tests must stay green, they prove the shared engine still works.
+2. Look at what EDRefCard changed in the templates this fork overrides (list below) and carry the change over if it applies.
+3. Push `dev`, check the CI, deploy the staging.
+
+## Rules
+
+- Star Citizen code goes in its own folders: `www/sc/`, `tools/sc_*`, `tests/sc/`.
+- A fix to the shared engine found while working on Star Citizen is made in EDRefCard first, then comes back with the next merge. It is never written straight into this repository.
+- A shared file is only touched to plug in the game registry (`www/game.py`). Each such change is listed below with its reason, so the next merge conflict is expected.
+- The uploaded file keeps the internal name `<id>.binds` whatever the game: storage, backups and the render cache rely on it.
+
+## Shared files changed in this fork
+
+| File | Change | Why |
+|---|---|---|
+| `README.md` | Replaced | This project's own presentation (merge driver `ours`) |
+| `.gitattributes` | `README.md merge=ours` | Keeps our README on merges |
+| `www/app.py` | Reads `GAME` at start-up through `game.current()` | An unknown game stops the start-up |
+| `docker-compose.prod.yml` | Passes `GAME` (default `ed`) | The container only receives the variables listed there |
+| `www/app.py` | Loads `game.templates` (`www/sc/templates`) before `www/templates` | The game's own pages |
+| `www/app.py` | Runs `game.prepare(app)`, gives templates `game` | Colours of the game's groups; accepted file type on the form |
+| `www/scripts/parser.py` | `parseBindings(..., catalogue=None)` | Another game's commands, read in the Elite Dangerous format |
+| `www/web.py` | `generate` and `show_binds` read, title and validate through `_game()`; unbound commands and similar cards only when the game has them | One code path for every game |
+| `www/api.py` | Same as `web.py` for `/api/v1/generate` | Same |
+| `www/templates/index.html` | `accept` of the file field from `game.upload_suffixes` | `.xml` for Star Citizen |
+| `www/file-upload.js` | Checks the file name against the field's `accept` | Same |
+
+`www/game.py` and `tests/test_game.py` are new files, written so that they can be proposed to EDRefCard unchanged.
+
+`tools/photo_cards.py` (copy of the published photo cards between two sites) is new too, and meant for EDRefCard as well. Run it after each new photo card on edrefcard.info:
+
+```
+# in the edrefcard.info container
+python photo_cards.py export --db /app/www/configs/edrefcard.db --images /app/www/configs/controllers /tmp/cards.tar.gz
+# in the screfcard container
+python photo_cards.py import --db /app/www/configs/edrefcard.db --images /app/www/configs/controllers /tmp/cards.tar.gz
+```
+
+## Templates overridden
+
+In `www/sc/templates/`, loaded first when `GAME=sc`. After each merge, look at what EDRefCard changed in the original and carry it over when it applies.
+
+| Template | Copied from | What differs |
+|---|---|---|
+| `index.html` | `www/templates/index.html` | Star Citizen texts, action groups instead of Elite's categories, no transpose or search tools, no game image yet, fan site notice |
+| `base.html` | `www/templates/base.html` | Title, description, footer notice, `sc/static/sc-theme.css` after every page's styles |
+
+`www/sc/static/sc-theme.css` recolours EDRefCard's design (home.css, ed.css) in Star Citizen colours. `www/sc/static/sc-ed-overrides.css` recolours the orange that ed.css writes in full: it is generated, run `python tools/sc_theme_overrides.py` after a merge that changes ed.css.
+
+The other shared pages are not copied: `www/sc/site.py` rewrites their few Elite Dangerous words in the HTML they produce (titles, the card page's download and share texts, the forum links...). `tests/sc/test_site.py` fails when EDRefCard changes one of those texts.

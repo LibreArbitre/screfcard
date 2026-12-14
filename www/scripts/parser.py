@@ -164,18 +164,20 @@ def parseFormData(form_data):
     return displayGroups
 
 
-def parseBindings(runId, xml, displayGroups, errors):
+def parseBindings(runId, xml, displayGroups, errors, catalogue=None):
     """Parse an Elite: Dangerous bindings XML file.
-    
+
     This is the main parsing function that extracts controller bindings
     from the game's .binds XML format.
-    
+
     Args:
         runId: Configuration run identifier
         xml: XML string content of the binds file
         displayGroups: List of groups to include in output
         errors: Errors object to populate with any errors
-    
+        catalogue: command entries by name (default: the Elite Dangerous
+            commands of controlsData), for another game read in this format
+
     Returns:
         Tuple of (physicalKeys, modifiers, devices)
     """
@@ -324,7 +326,7 @@ def parseBindings(runId, xml, displayGroups, errors):
                     hotasModifierNum += 1
         
         # Get control info
-        control = controls.get(controlName)
+        control = (controls if catalogue is None else catalogue).get(controlName)
         if control is None:
             logError('%s: No control for %s\n' % (runId, controlName))
             control = {

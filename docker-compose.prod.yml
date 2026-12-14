@@ -7,6 +7,8 @@ services:
       - edrefcard_data:/app/www/configs
     environment:
       - PYTHONUNBUFFERED=1
+      # Game served by this instance (www/game.py): ed unless set
+      - GAME=${GAME:-ed}
       - EDREFCARD_ADMIN_USER
       - EDREFCARD_ADMIN_PASS
       - FLASK_SECRET_KEY

@@ -22,3 +22,6 @@ docker-entrypoint.sh text eol=lf
 *.ttf binary
 *.woff binary
 *.woff2 binary
+
+# screfcard: README.md is always ours on merges from EDRefCard (docs/FORK.md)
+README.md merge=ours

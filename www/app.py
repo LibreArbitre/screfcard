@@ -104,6 +104,18 @@ else:
     app.config['CONFIGS_FOLDER'] = WWW_DIR / 'configs'
 print(f"Application configured with Web Root: {web_root}")
 
+# Game served by this instance (GAME, default Elite Dangerous): an unknown
+# value stops the start-up here instead of serving the wrong game.
+import game  # noqa: E402
+app.config['GAME'] = game.current()
+app.config['GAME'].prepare(app)
+if app.config['GAME'].templates:
+    # The game's own templates first, the shared ones for every other page
+    from jinja2 import ChoiceLoader, FileSystemLoader  # noqa: E402
+    app.jinja_loader = ChoiceLoader([
+        FileSystemLoader(str(Path(__file__).resolve().parent / app.config['GAME'].templates)),
+        app.jinja_loader])
+
 # Initialize SQLite database
 with app.app_context():
     db_path = app.config['CONFIGS_FOLDER'] / 'edrefcard.db'
@@ -360,7 +372,7 @@ def set_working_directory():
 @app.context_processor
 def inject_version():
     """Inject version into all templates."""
-    return {'version': __version__}
+    return {'version': __version__, 'game': app.config.get('GAME')}
 
 
 @app.after_request

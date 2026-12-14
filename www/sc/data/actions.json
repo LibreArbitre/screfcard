@@ -1,0 +1,5040 @@
+{
+ "_source": "Action list and short labels from SC Profile Editor by Osiris DevWorks (MIT, https://github.com/Osiris-DevWorks/sc-profile-editor); other labels made from the action names by tools/sc_build_catalogue.py",
+ "actions": {
+  "v_emergency_exit": {
+   "map": "seat_general",
+   "order": 1,
+   "label": "Emergency exit"
+  },
+  "v_eject": {
+   "map": "seat_general",
+   "order": 2,
+   "label": "Eject"
+  },
+  "v_view_look_behind": {
+   "map": "seat_general",
+   "order": 3,
+   "label": "Look Behind"
+  },
+  "v_toggle_mining_mode": {
+   "map": "seat_general",
+   "order": 4,
+   "label": "Mining Mode"
+  },
+  "v_toggle_salvage_mode": {
+   "map": "seat_general",
+   "order": 5,
+   "label": "Toggle salvage mode"
+  },
+  "v_toggle_scan_mode": {
+   "map": "seat_general",
+   "order": 6,
+   "label": "Toggle scan mode"
+  },
+  "v_toggle_quantum_mode": {
+   "map": "seat_general",
+   "order": 7,
+   "label": "QT Mode Toggle"
+  },
+  "v_toggle_missile_mode": {
+   "map": "seat_general",
+   "order": 8,
+   "label": "Toggle missile mode"
+  },
+  "v_toggle_guns_mode": {
+   "map": "seat_general",
+   "order": 9,
+   "label": "Toggle guns mode"
+  },
+  "v_toggle_flight_mode": {
+   "map": "seat_general",
+   "order": 10,
+   "label": "Toggle flight mode"
+  },
+  "v_set_mining_mode": {
+   "map": "seat_general",
+   "order": 11,
+   "label": "Set mining mode"
+  },
+  "v_set_salvage_mode": {
+   "map": "seat_general",
+   "order": 12,
+   "label": "Set salvage mode"
+  },
+  "v_set_scan_mode": {
+   "map": "seat_general",
+   "order": 13,
+   "label": "Set scan mode"
+  },
+  "v_set_quantum_mode": {
+   "map": "seat_general",
+   "order": 14,
+   "label": "Set quantum mode"
+  },
+  "v_set_missile_mode": {
+   "map": "seat_general",
+   "order": 15,
+   "label": "Set missile mode"
+  },
+  "v_set_guns_mode": {
+   "map": "seat_general",
+   "order": 16,
+   "label": "Set guns mode"
+  },
+  "v_set_flight_mode": {
+   "map": "seat_general",
+   "order": 17,
+   "label": "Set flight mode"
+  },
+  "v_enter_remote_turret_1": {
+   "map": "seat_general",
+   "order": 18,
+   "label": "Enter remote turret 1"
+  },
+  "v_enter_remote_turret_2": {
+   "map": "seat_general",
+   "order": 19,
+   "label": "Enter remote turret 2"
+  },
+  "v_enter_remote_turret_3": {
+   "map": "seat_general",
+   "order": 20,
+   "label": "Enter remote turret 3"
+  },
+  "v_operator_mode_cycle_forward": {
+   "map": "seat_general",
+   "order": 21,
+   "label": "Operator mode cycle forward"
+  },
+  "v_operator_mode_cycle_back": {
+   "map": "seat_general",
+   "order": 22,
+   "label": "Operator mode cycle previous"
+  },
+  "v_self_destruct": {
+   "map": "spaceship_general",
+   "order": 23,
+   "label": "Self Destruct"
+  },
+  "v_cooler_throttle_up": {
+   "map": "spaceship_general",
+   "order": 24,
+   "label": "Cooler throttle up"
+  },
+  "v_cooler_throttle_down": {
+   "map": "spaceship_general",
+   "order": 25,
+   "label": "Cooler throttle down"
+  },
+  "spectate_enterpuremode": {
+   "map": "spaceship_general",
+   "order": 26,
+   "label": "Spectate enterpuremode"
+  },
+  "v_flightready": {
+   "map": "spaceship_general",
+   "order": 27,
+   "label": "Flightready"
+  },
+  "v_toggle_all_doors": {
+   "map": "spaceship_general",
+   "order": 28,
+   "label": "Toggle all doors"
+  },
+  "v_open_all_doors": {
+   "map": "spaceship_general",
+   "order": 29,
+   "label": "Open all doors"
+  },
+  "v_close_all_doors": {
+   "map": "spaceship_general",
+   "order": 30,
+   "label": "Close all doors"
+  },
+  "v_toggle_all_doorlocks": {
+   "map": "spaceship_general",
+   "order": 31,
+   "label": "Toggle all doorlocks"
+  },
+  "v_lock_all_doors": {
+   "map": "spaceship_general",
+   "order": 32,
+   "label": "Lock all doors"
+  },
+  "v_unlock_all_doors": {
+   "map": "spaceship_general",
+   "order": 33,
+   "label": "Unlock all doors"
+  },
+  "v_toggle_all_portlocks": {
+   "map": "spaceship_general",
+   "order": 34,
+   "label": "Toggle all portlocks"
+  },
+  "v_lock_all_ports": {
+   "map": "spaceship_general",
+   "order": 35,
+   "label": "Lock all ports"
+  },
+  "v_unlock_all_ports": {
+   "map": "spaceship_general",
+   "order": 36,
+   "label": "Unlock all ports"
+  },
+  "pc_conversation_option1": {
+   "map": "spaceship_general",
+   "order": 37,
+   "label": "Conversation option1"
+  },
+  "pc_conversation_option2": {
+   "map": "spaceship_general",
+   "order": 38,
+   "label": "Conversation option2"
+  },
+  "pc_conversation_option3": {
+   "map": "spaceship_general",
+   "order": 39,
+   "label": "Conversation option3"
+  },
+  "pc_conversation_option4": {
+   "map": "spaceship_general",
+   "order": 40,
+   "label": "Conversation option4"
+  },
+  "pc_conversation_option5": {
+   "map": "spaceship_general",
+   "order": 41,
+   "label": "Conversation option5"
+  },
+  "v_mfd_interact_cycle_forwards_short": {
+   "map": "vehicle_mfd",
+   "order": 42,
+   "label": "MFD interact cycle forwards (tap)"
+  },
+  "v_mfd_interact_cycle_forwards_long": {
+   "map": "vehicle_mfd",
+   "order": 43,
+   "label": "MFD interact cycle forwards (long press)"
+  },
+  "v_mfd_interact_cycle_backwards_short": {
+   "map": "vehicle_mfd",
+   "order": 44,
+   "label": "MFD interact cycle backwards (tap)"
+  },
+  "v_mfd_interact_cycle_backwards_long": {
+   "map": "vehicle_mfd",
+   "order": 45,
+   "label": "MFD interact cycle backwards (long press)"
+  },
+  "v_mfd_movement_up_short": {
+   "map": "vehicle_mfd",
+   "order": 46,
+   "label": "MFD movement up (tap)"
+  },
+  "v_mfd_movement_up_long": {
+   "map": "vehicle_mfd",
+   "order": 47,
+   "label": "MFD movement up (long press)"
+  },
+  "v_mfd_movement_down_short": {
+   "map": "vehicle_mfd",
+   "order": 48,
+   "label": "MFD movement down (tap)"
+  },
+  "v_mfd_movement_down_long": {
+   "map": "vehicle_mfd",
+   "order": 49,
+   "label": "MFD movement down (long press)"
+  },
+  "v_mfd_movement_left_short": {
+   "map": "vehicle_mfd",
+   "order": 50,
+   "label": "MFD movement left (tap)"
+  },
+  "v_mfd_movement_left_long": {
+   "map": "vehicle_mfd",
+   "order": 51,
+   "label": "MFD movement left (long press)"
+  },
+  "v_mfd_movement_right_short": {
+   "map": "vehicle_mfd",
+   "order": 52,
+   "label": "MFD movement right (tap)"
+  },
+  "v_mfd_movement_right_long": {
+   "map": "vehicle_mfd",
+   "order": 53,
+   "label": "MFD movement right (long press)"
+  },
+  "v_mfd_soft_select_mfd_primary_short": {
+   "map": "vehicle_mfd",
+   "order": 54,
+   "label": "MFD soft select MFD primary (tap)"
+  },
+  "v_mfd_soft_select_mfd_primary_long": {
+   "map": "vehicle_mfd",
+   "order": 55,
+   "label": "MFD soft select MFD primary (long press)"
+  },
+  "v_mfd_soft_select_cast_left_short": {
+   "map": "vehicle_mfd",
+   "order": 56,
+   "label": "MFD soft select cast left (tap)"
+  },
+  "v_mfd_soft_select_cast_left_long": {
+   "map": "vehicle_mfd",
+   "order": 57,
+   "label": "MFD soft select cast left (long press)"
+  },
+  "v_mfd_soft_select_cast_right_short": {
+   "map": "vehicle_mfd",
+   "order": 58,
+   "label": "MFD soft select cast right (tap)"
+  },
+  "v_mfd_soft_select_cast_right_long": {
+   "map": "vehicle_mfd",
+   "order": 59,
+   "label": "MFD soft select cast right (long press)"
+  },
+  "v_mfd_soft_select_mfd_1_short": {
+   "map": "vehicle_mfd",
+   "order": 60,
+   "label": "MFD soft select MFD 1 (tap)"
+  },
+  "v_mfd_soft_select_mfd_1_long": {
+   "map": "vehicle_mfd",
+   "order": 61,
+   "label": "MFD soft select MFD 1 (long press)"
+  },
+  "v_mfd_soft_select_mfd_2_short": {
+   "map": "vehicle_mfd",
+   "order": 62,
+   "label": "MFD soft select MFD 2 (tap)"
+  },
+  "v_mfd_soft_select_mfd_2_long": {
+   "map": "vehicle_mfd",
+   "order": 63,
+   "label": "MFD soft select MFD 2 (long press)"
+  },
+  "v_mfd_soft_select_mfd_3_short": {
+   "map": "vehicle_mfd",
+   "order": 64,
+   "label": "MFD soft select MFD 3 (tap)"
+  },
+  "v_mfd_soft_select_mfd_3_long": {
+   "map": "vehicle_mfd",
+   "order": 65,
+   "label": "MFD soft select MFD 3 (long press)"
+  },
+  "v_mfd_soft_select_mfd_4_short": {
+   "map": "vehicle_mfd",
+   "order": 66,
+   "label": "MFD soft select MFD 4 (tap)"
+  },
+  "v_mfd_soft_select_mfd_4_long": {
+   "map": "vehicle_mfd",
+   "order": 67,
+   "label": "MFD soft select MFD 4 (long press)"
+  },
+  "v_mfd_soft_select_mfd_5_short": {
+   "map": "vehicle_mfd",
+   "order": 68,
+   "label": "MFD soft select MFD 5 (tap)"
+  },
+  "v_mfd_soft_select_mfd_5_long": {
+   "map": "vehicle_mfd",
+   "order": 69,
+   "label": "MFD soft select MFD 5 (long press)"
+  },
+  "v_mfd_soft_select_mfd_6_short": {
+   "map": "vehicle_mfd",
+   "order": 70,
+   "label": "MFD soft select MFD 6 (tap)"
+  },
+  "v_mfd_soft_select_mfd_6_long": {
+   "map": "vehicle_mfd",
+   "order": 71,
+   "label": "MFD soft select MFD 6 (long press)"
+  },
+  "v_mfd_soft_select_mfd_7_short": {
+   "map": "vehicle_mfd",
+   "order": 72,
+   "label": "MFD soft select MFD 7 (tap)"
+  },
+  "v_mfd_soft_select_mfd_7_long": {
+   "map": "vehicle_mfd",
+   "order": 73,
+   "label": "MFD soft select MFD 7 (long press)"
+  },
+  "v_mfd_soft_select_mfd_8_short": {
+   "map": "vehicle_mfd",
+   "order": 74,
+   "label": "MFD soft select MFD 8 (tap)"
+  },
+  "v_mfd_soft_select_mfd_8_long": {
+   "map": "vehicle_mfd",
+   "order": 75,
+   "label": "MFD soft select MFD 8 (long press)"
+  },
+  "v_mfd_soft_select_mfd_9_short": {
+   "map": "vehicle_mfd",
+   "order": 76,
+   "label": "MFD soft select MFD 9 (tap)"
+  },
+  "v_mfd_soft_select_mfd_9_long": {
+   "map": "vehicle_mfd",
+   "order": 77,
+   "label": "MFD soft select MFD 9 (long press)"
+  },
+  "v_mfd_soft_select_mfd_10_short": {
+   "map": "vehicle_mfd",
+   "order": 78,
+   "label": "MFD soft select MFD 10 (tap)"
+  },
+  "v_mfd_soft_select_mfd_10_long": {
+   "map": "vehicle_mfd",
+   "order": 79,
+   "label": "MFD soft select MFD 10 (long press)"
+  },
+  "v_mfd_quick_action_repair_all": {
+   "map": "vehicle_mfd",
+   "order": 80,
+   "label": "MFD quick action repair all"
+  },
+  "v_mfd_select_view_self_status_short": {
+   "map": "vehicle_mfd",
+   "order": 81,
+   "label": "MFD select view self status (tap)"
+  },
+  "v_mfd_select_view_self_status_long": {
+   "map": "vehicle_mfd",
+   "order": 82,
+   "label": "MFD select view self status (long press)"
+  },
+  "v_mfd_select_view_target_status_short": {
+   "map": "vehicle_mfd",
+   "order": 83,
+   "label": "MFD select view target status (tap)"
+  },
+  "v_mfd_select_view_target_status_long": {
+   "map": "vehicle_mfd",
+   "order": 84,
+   "label": "MFD select view target status (long press)"
+  },
+  "v_mfd_select_view_scanning_short": {
+   "map": "vehicle_mfd",
+   "order": 85,
+   "label": "MFD select view scanning (tap)"
+  },
+  "v_mfd_select_view_scanning_long": {
+   "map": "vehicle_mfd",
+   "order": 86,
+   "label": "MFD select view scanning (long press)"
+  },
+  "v_mfd_select_view_configuration_short": {
+   "map": "vehicle_mfd",
+   "order": 87,
+   "label": "MFD select view configuration (tap)"
+  },
+  "v_mfd_select_view_configuration_long": {
+   "map": "vehicle_mfd",
+   "order": 88,
+   "label": "MFD select view configuration (long press)"
+  },
+  "v_mfd_select_view_comms_short": {
+   "map": "vehicle_mfd",
+   "order": 89,
+   "label": "MFD select view comms (tap)"
+  },
+  "v_mfd_select_view_comms_long": {
+   "map": "vehicle_mfd",
+   "order": 90,
+   "label": "MFD select view comms (long press)"
+  },
+  "v_mfd_select_view_ifcs_short": {
+   "map": "vehicle_mfd",
+   "order": 91,
+   "label": "MFD select view IFCS (tap)"
+  },
+  "v_mfd_select_view_ifcs_long": {
+   "map": "vehicle_mfd",
+   "order": 92,
+   "label": "MFD select view IFCS (long press)"
+  },
+  "v_mfd_select_view_diagnostics_short": {
+   "map": "vehicle_mfd",
+   "order": 93,
+   "label": "MFD select view diagnostics (tap)"
+  },
+  "v_mfd_select_view_diagnostics_long": {
+   "map": "vehicle_mfd",
+   "order": 94,
+   "label": "MFD select view diagnostics (long press)"
+  },
+  "v_mfd_select_view_resource_network_short": {
+   "map": "vehicle_mfd",
+   "order": 95,
+   "label": "MFD select view resource network (tap)"
+  },
+  "v_mfd_select_view_resource_network_long": {
+   "map": "vehicle_mfd",
+   "order": 96,
+   "label": "MFD select view resource network (long press)"
+  },
+  "v_view_yaw_left": {
+   "map": "spaceship_view",
+   "order": 97,
+   "label": "Look Left"
+  },
+  "v_view_yaw_right": {
+   "map": "spaceship_view",
+   "order": 98,
+   "label": "Look Right"
+  },
+  "v_view_yaw": {
+   "map": "spaceship_view",
+   "order": 99,
+   "label": "View yaw"
+  },
+  "v_view_yaw_mouse": {
+   "map": "spaceship_view",
+   "order": 100,
+   "label": "View yaw mouse"
+  },
+  "v_view_yaw_absolute": {
+   "map": "spaceship_view",
+   "order": 101,
+   "label": "View yaw absolute"
+  },
+  "v_view_pitch_up": {
+   "map": "spaceship_view",
+   "order": 102,
+   "label": "View pitch up"
+  },
+  "v_view_pitch_down": {
+   "map": "spaceship_view",
+   "order": 103,
+   "label": "View pitch down"
+  },
+  "v_view_pitch": {
+   "map": "spaceship_view",
+   "order": 104,
+   "label": "View pitch"
+  },
+  "v_view_pitch_mouse": {
+   "map": "spaceship_view",
+   "order": 105,
+   "label": "View pitch mouse"
+  },
+  "v_view_pitch_absolute": {
+   "map": "spaceship_view",
+   "order": 106,
+   "label": "View pitch absolute"
+  },
+  "v_view_roll_absolute": {
+   "map": "spaceship_view",
+   "order": 107,
+   "label": "View roll absolute"
+  },
+  "v_view_cycle_fwd": {
+   "map": "spaceship_view",
+   "order": 108,
+   "label": "View cycle next"
+  },
+  "v_view_cycle_internal_fwd": {
+   "map": "spaceship_view",
+   "order": 109,
+   "label": "View cycle internal next"
+  },
+  "v_view_option": {
+   "map": "spaceship_view",
+   "order": 110,
+   "label": "View option"
+  },
+  "v_view_mode": {
+   "map": "spaceship_view",
+   "order": 111,
+   "label": "View mode"
+  },
+  "v_view_zoom_in": {
+   "map": "spaceship_view",
+   "order": 112,
+   "label": "Zoom In"
+  },
+  "v_view_zoom_out": {
+   "map": "spaceship_view",
+   "order": 113,
+   "label": "Zoom Out"
+  },
+  "v_view_interact": {
+   "map": "spaceship_view",
+   "order": 114,
+   "label": "View interact"
+  },
+  "v_view_freelook_mode": {
+   "map": "spaceship_view",
+   "order": 115,
+   "label": "View freelook mode"
+  },
+  "v_view_dynamic_zoom_rel": {
+   "map": "spaceship_view",
+   "order": 116,
+   "label": "View dynamic zoom (relative)"
+  },
+  "v_view_dynamic_zoom_rel_in": {
+   "map": "spaceship_view",
+   "order": 117,
+   "label": "View dynamic zoom (relative) in"
+  },
+  "v_view_dynamic_zoom_rel_out": {
+   "map": "spaceship_view",
+   "order": 118,
+   "label": "View dynamic zoom (relative) out"
+  },
+  "v_view_dynamic_zoom_abs": {
+   "map": "spaceship_view",
+   "order": 119,
+   "label": "View dynamic zoom (absolute)"
+  },
+  "v_view_dynamic_zoom_abs_toggle": {
+   "map": "spaceship_view",
+   "order": 120,
+   "label": "View dynamic zoom (absolute) toggle"
+  },
+  "v_ads_hold": {
+   "map": "spaceship_view",
+   "order": 121,
+   "label": "ADS hold"
+  },
+  "v_ads_toggle": {
+   "map": "spaceship_view",
+   "order": 122,
+   "label": "ADS toggle"
+  },
+  "v_ads_stable_max_zoom_hold": {
+   "map": "spaceship_view",
+   "order": 123,
+   "label": "ADS stable max zoom hold"
+  },
+  "v_ads_cycle_tracking": {
+   "map": "spaceship_view",
+   "order": 124,
+   "label": "ADS cycle tracking"
+  },
+  "v_pitch_up": {
+   "map": "spaceship_movement",
+   "order": 125,
+   "label": "Pitch up"
+  },
+  "v_pitch_down": {
+   "map": "spaceship_movement",
+   "order": 126,
+   "label": "Pitch down"
+  },
+  "v_pitch": {
+   "map": "spaceship_movement",
+   "order": 127,
+   "label": "Pitch"
+  },
+  "v_pitch_mouse": {
+   "map": "spaceship_movement",
+   "order": 128,
+   "label": "Pitch mouse"
+  },
+  "v_yaw_left": {
+   "map": "spaceship_movement",
+   "order": 129,
+   "label": "Yaw left"
+  },
+  "v_yaw_right": {
+   "map": "spaceship_movement",
+   "order": 130,
+   "label": "Yaw right"
+  },
+  "v_yaw": {
+   "map": "spaceship_movement",
+   "order": 131,
+   "label": "Yaw"
+  },
+  "v_yaw_mouse": {
+   "map": "spaceship_movement",
+   "order": 132,
+   "label": "Yaw mouse"
+  },
+  "v_roll_left": {
+   "map": "spaceship_movement",
+   "order": 133,
+   "label": "Roll left"
+  },
+  "v_roll_right": {
+   "map": "spaceship_movement",
+   "order": 134,
+   "label": "Roll right"
+  },
+  "v_roll": {
+   "map": "spaceship_movement",
+   "order": 135,
+   "label": "Roll"
+  },
+  "v_roll_mouse": {
+   "map": "spaceship_movement",
+   "order": 136,
+   "label": "Roll mouse"
+  },
+  "v_toggle_relative_mouse_mode": {
+   "map": "spaceship_movement",
+   "order": 137,
+   "label": "Toggle relative mouse mode"
+  },
+  "v_toggle_yaw_roll_swap": {
+   "map": "spaceship_movement",
+   "order": 138,
+   "label": "Toggle yaw roll swap"
+  },
+  "v_strafe_up": {
+   "map": "spaceship_movement",
+   "order": 139,
+   "label": "Strafe up"
+  },
+  "v_strafe_down": {
+   "map": "spaceship_movement",
+   "order": 140,
+   "label": "Strafe down"
+  },
+  "v_strafe_vertical": {
+   "map": "spaceship_movement",
+   "order": 141,
+   "label": "Strafe vertical"
+  },
+  "v_strafe_left": {
+   "map": "spaceship_movement",
+   "order": 142,
+   "label": "Strafe left"
+  },
+  "v_strafe_right": {
+   "map": "spaceship_movement",
+   "order": 143,
+   "label": "Strafe right"
+  },
+  "v_strafe_lateral": {
+   "map": "spaceship_movement",
+   "order": 144,
+   "label": "Strafe lateral"
+  },
+  "v_strafe_forward": {
+   "map": "spaceship_movement",
+   "order": 145,
+   "label": "Strafe forward"
+  },
+  "v_strafe_back": {
+   "map": "spaceship_movement",
+   "order": 146,
+   "label": "Strafe previous"
+  },
+  "v_strafe_longitudinal": {
+   "map": "spaceship_movement",
+   "order": 147,
+   "label": "Strafe longitudinal"
+  },
+  "v_strafe_longitudinal_invert": {
+   "map": "spaceship_movement",
+   "order": 148,
+   "label": "Strafe longitudinal invert"
+  },
+  "v_ifcs_throttle_swap_mode": {
+   "map": "spaceship_movement",
+   "order": 149,
+   "label": "IFCS throttle swap mode"
+  },
+  "v_ifcs_throttle_set_sticky": {
+   "map": "spaceship_movement",
+   "order": 150,
+   "label": "IFCS throttle set sticky"
+  },
+  "v_ifcs_throttle_set_normal": {
+   "map": "spaceship_movement",
+   "order": 151,
+   "label": "IFCS throttle set normal"
+  },
+  "v_strafe_trim_set_long": {
+   "map": "spaceship_movement",
+   "order": 152,
+   "label": "Strafe trim set (long press)"
+  },
+  "v_strafe_trim_set_short": {
+   "map": "spaceship_movement",
+   "order": 153,
+   "label": "Strafe trim set (tap)"
+  },
+  "v_strafe_trim_set_100_long": {
+   "map": "spaceship_movement",
+   "order": 154,
+   "label": "Strafe trim set 100 (long press)"
+  },
+  "v_strafe_trim_set_100_short": {
+   "map": "spaceship_movement",
+   "order": 155,
+   "label": "Strafe trim set 100 (tap)"
+  },
+  "v_strafe_trim_set_50_long": {
+   "map": "spaceship_movement",
+   "order": 156,
+   "label": "Strafe trim set 50 (long press)"
+  },
+  "v_strafe_trim_set_50_short": {
+   "map": "spaceship_movement",
+   "order": 157,
+   "label": "Strafe trim set 50 (tap)"
+  },
+  "v_strafe_trim_reset_long": {
+   "map": "spaceship_movement",
+   "order": 158,
+   "label": "Strafe trim reset (long press)"
+  },
+  "v_strafe_trim_reset_short": {
+   "map": "spaceship_movement",
+   "order": 159,
+   "label": "Strafe trim reset (tap)"
+  },
+  "v_ifcs_vector_decoupling_toggle": {
+   "map": "spaceship_movement",
+   "order": 160,
+   "label": "IFCS vector decoupling toggle"
+  },
+  "v_ifcs_vector_decoupling_on": {
+   "map": "spaceship_movement",
+   "order": 161,
+   "label": "IFCS vector decoupling on"
+  },
+  "v_ifcs_vector_decoupling_off": {
+   "map": "spaceship_movement",
+   "order": 162,
+   "label": "IFCS vector decoupling off"
+  },
+  "v_afterburner": {
+   "map": "spaceship_movement",
+   "order": 163,
+   "label": "Afterburner"
+  },
+  "v_ifcs_speed_limiter_up": {
+   "map": "spaceship_movement",
+   "order": 164,
+   "label": "IFCS speed limiter up"
+  },
+  "v_ifcs_speed_limiter_down": {
+   "map": "spaceship_movement",
+   "order": 165,
+   "label": "IFCS speed limiter down"
+  },
+  "v_ifcs_speed_limiter_increment": {
+   "map": "spaceship_movement",
+   "order": 166,
+   "label": "IFCS speed limiter increment"
+  },
+  "v_ifcs_speed_limiter_decrement": {
+   "map": "spaceship_movement",
+   "order": 167,
+   "label": "IFCS speed limiter decrement"
+  },
+  "v_ifcs_speed_limiter_rel": {
+   "map": "spaceship_movement",
+   "order": 168,
+   "label": "IFCS speed limiter (relative)"
+  },
+  "v_ifcs_speed_limiter_abs": {
+   "map": "spaceship_movement",
+   "order": 169,
+   "label": "IFCS speed limiter (absolute)"
+  },
+  "v_ifcs_speed_limiter_toggle": {
+   "map": "spaceship_movement",
+   "order": 170,
+   "label": "IFCS speed limiter toggle"
+  },
+  "v_ifcs_speed_limiter_on": {
+   "map": "spaceship_movement",
+   "order": 171,
+   "label": "IFCS speed limiter on"
+  },
+  "v_ifcs_speed_limiter_off": {
+   "map": "spaceship_movement",
+   "order": 172,
+   "label": "IFCS speed limiter off"
+  },
+  "v_accel_range_up": {
+   "map": "spaceship_movement",
+   "order": 173,
+   "label": "Accel range up"
+  },
+  "v_accel_range_down": {
+   "map": "spaceship_movement",
+   "order": 174,
+   "label": "Accel range down"
+  },
+  "v_accel_range_increment": {
+   "map": "spaceship_movement",
+   "order": 175,
+   "label": "Accel range increment"
+  },
+  "v_accel_range_decrement": {
+   "map": "spaceship_movement",
+   "order": 176,
+   "label": "Accel range decrement"
+  },
+  "v_accel_range_rel": {
+   "map": "spaceship_movement",
+   "order": 177,
+   "label": "Accel range (relative)"
+  },
+  "v_accel_range_abs": {
+   "map": "spaceship_movement",
+   "order": 178,
+   "label": "Accel range (absolute)"
+  },
+  "v_space_brake": {
+   "map": "spaceship_movement",
+   "order": 179,
+   "label": "Space brake"
+  },
+  "v_lock_rotation": {
+   "map": "spaceship_movement",
+   "order": 180,
+   "label": "Lock rotation"
+  },
+  "v_ifcs_gsafe_on": {
+   "map": "spaceship_movement",
+   "order": 181,
+   "label": "IFCS G-safe on"
+  },
+  "v_ifcs_gsafe_off": {
+   "map": "spaceship_movement",
+   "order": 182,
+   "label": "IFCS G-safe off"
+  },
+  "v_ifcs_toggle_gforce_safety": {
+   "map": "spaceship_movement",
+   "order": 183,
+   "label": "IFCS toggle gforce safety"
+  },
+  "v_ifcs_toggle_esp": {
+   "map": "spaceship_movement",
+   "order": 184,
+   "label": "ESP Toggle"
+  },
+  "v_ifcs_esp_hold": {
+   "map": "spaceship_movement",
+   "order": 185,
+   "label": "IFCS ESP hold"
+  },
+  "v_toggle_landing_system": {
+   "map": "spaceship_movement",
+   "order": 186,
+   "label": "Toggle landing system"
+  },
+  "v_deploy_landing_system": {
+   "map": "spaceship_movement",
+   "order": 187,
+   "label": "Deploy landing system"
+  },
+  "v_retract_landing_system": {
+   "map": "spaceship_movement",
+   "order": 188,
+   "label": "Retract landing system"
+  },
+  "v_vtol_toggle": {
+   "map": "spaceship_movement",
+   "order": 189,
+   "label": "VTOL toggle"
+  },
+  "v_vtol_on": {
+   "map": "spaceship_movement",
+   "order": 190,
+   "label": "VTOL on"
+  },
+  "v_vtol_off": {
+   "map": "spaceship_movement",
+   "order": 191,
+   "label": "VTOL off"
+  },
+  "v_transform_deploy": {
+   "map": "spaceship_movement",
+   "order": 192,
+   "label": "Transform deploy"
+  },
+  "v_transform_retract": {
+   "map": "spaceship_movement",
+   "order": 193,
+   "label": "Transform retract"
+  },
+  "v_transform_cycle": {
+   "map": "spaceship_movement",
+   "order": 194,
+   "label": "Transform cycle"
+  },
+  "v_autoland": {
+   "map": "spaceship_movement",
+   "order": 195,
+   "label": "Autoland"
+  },
+  "v_atc_request": {
+   "map": "spaceship_movement",
+   "order": 196,
+   "label": "ATC request"
+  },
+  "v_atc_loading_area_request": {
+   "map": "spaceship_movement",
+   "order": 197,
+   "label": "ATC loading area request"
+  },
+  "v_master_mode_cycle": {
+   "map": "spaceship_movement",
+   "order": 198,
+   "label": "Master mode cycle"
+  },
+  "v_master_mode_cycle_long": {
+   "map": "spaceship_movement",
+   "order": 199,
+   "label": "Master mode cycle (long press)"
+  },
+  "v_master_mode_set_nav": {
+   "map": "spaceship_movement",
+   "order": 200,
+   "label": "Master mode set nav"
+  },
+  "v_master_mode_set_scm": {
+   "map": "spaceship_movement",
+   "order": 201,
+   "label": "Master mode set SCM"
+  },
+  "v_toggle_jump_request": {
+   "map": "spaceship_movement",
+   "order": 202,
+   "label": "Toggle jump request"
+  },
+  "v_ifcs_gravity_compensation_toggle": {
+   "map": "spaceship_movement",
+   "order": 203,
+   "label": "IFCS gravity compensation toggle"
+  },
+  "v_ifcs_gravity_compensation_on": {
+   "map": "spaceship_movement",
+   "order": 204,
+   "label": "IFCS gravity compensation on"
+  },
+  "v_ifcs_gravity_compensation_off": {
+   "map": "spaceship_movement",
+   "order": 205,
+   "label": "IFCS gravity compensation off"
+  },
+  "v_ifcs_wind_compensation_toggle": {
+   "map": "spaceship_movement",
+   "order": 206,
+   "label": "IFCS wind compensation toggle"
+  },
+  "v_ifcs_wind_compensation_on": {
+   "map": "spaceship_movement",
+   "order": 207,
+   "label": "IFCS wind compensation on"
+  },
+  "v_ifcs_wind_compensation_off": {
+   "map": "spaceship_movement",
+   "order": 208,
+   "label": "IFCS wind compensation off"
+  },
+  "v_auto_precision_mode_toggle": {
+   "map": "spaceship_movement",
+   "order": 209,
+   "label": "Auto precision mode toggle"
+  },
+  "v_auto_precision_mode_on": {
+   "map": "spaceship_movement",
+   "order": 210,
+   "label": "Auto precision mode on"
+  },
+  "v_auto_precision_mode_off": {
+   "map": "spaceship_movement",
+   "order": 211,
+   "label": "Auto precision mode off"
+  },
+  "v_ifcs_proximity_assist_toggle": {
+   "map": "spaceship_movement",
+   "order": 212,
+   "label": "IFCS proximity assist toggle"
+  },
+  "v_ifcs_proximity_assist_on": {
+   "map": "spaceship_movement",
+   "order": 213,
+   "label": "IFCS proximity assist on"
+  },
+  "v_ifcs_proximity_assist_off": {
+   "map": "spaceship_movement",
+   "order": 214,
+   "label": "IFCS proximity assist off"
+  },
+  "v_ifcs_stability_toggle": {
+   "map": "spaceship_movement",
+   "order": 215,
+   "label": "IFCS stability toggle"
+  },
+  "v_ifcs_stability_on": {
+   "map": "spaceship_movement",
+   "order": 216,
+   "label": "IFCS stability on"
+  },
+  "v_ifcs_stability_off": {
+   "map": "spaceship_movement",
+   "order": 217,
+   "label": "IFCS stability off"
+  },
+  "v_ifcs_command_toggle": {
+   "map": "spaceship_movement",
+   "order": 218,
+   "label": "IFCS command toggle"
+  },
+  "v_ifcs_command_on": {
+   "map": "spaceship_movement",
+   "order": 219,
+   "label": "IFCS command on"
+  },
+  "v_ifcs_command_off": {
+   "map": "spaceship_movement",
+   "order": 220,
+   "label": "IFCS command off"
+  },
+  "v_ifcs_core_toggle": {
+   "map": "spaceship_movement",
+   "order": 221,
+   "label": "IFCS core toggle"
+  },
+  "v_ifcs_core_on": {
+   "map": "spaceship_movement",
+   "order": 222,
+   "label": "IFCS core on"
+  },
+  "v_ifcs_core_off": {
+   "map": "spaceship_movement",
+   "order": 223,
+   "label": "IFCS core off"
+  },
+  "v_ifcs_reset_gmeter_max": {
+   "map": "spaceship_movement",
+   "order": 224,
+   "label": "IFCS reset gmeter max"
+  },
+  "v_flight_advanced_hud_toggle": {
+   "map": "spaceship_movement",
+   "order": 225,
+   "label": "Flight advanced HUD toggle"
+  },
+  "v_flight_advanced_hud_on": {
+   "map": "spaceship_movement",
+   "order": 226,
+   "label": "Flight advanced HUD on"
+  },
+  "v_flight_advanced_hud_off": {
+   "map": "spaceship_movement",
+   "order": 227,
+   "label": "Flight advanced HUD off"
+  },
+  "v_toggle_qdrive_engagement": {
+   "map": "spaceship_quantum",
+   "order": 228,
+   "label": "Toggle quantum drive engagement"
+  },
+  "v_toggle_docking_mode": {
+   "map": "spaceship_docking",
+   "order": 229,
+   "label": "Toggle docking mode"
+  },
+  "v_invoke_docking": {
+   "map": "spaceship_docking",
+   "order": 230,
+   "label": "Invoke docking"
+  },
+  "v_dock_toggle_view": {
+   "map": "spaceship_docking",
+   "order": 231,
+   "label": "Dock toggle view"
+  },
+  "v_auto_targeting_toggle_long": {
+   "map": "spaceship_targeting",
+   "order": 232,
+   "label": "Auto targeting toggle (long press)"
+  },
+  "v_auto_targeting_toggle_short": {
+   "map": "spaceship_targeting",
+   "order": 233,
+   "label": "Auto targeting toggle (tap)"
+  },
+  "v_auto_targeting_enable_short": {
+   "map": "spaceship_targeting",
+   "order": 234,
+   "label": "Auto targeting enable (tap)"
+  },
+  "v_auto_targeting_enable_long": {
+   "map": "spaceship_targeting",
+   "order": 235,
+   "label": "Auto targeting enable (long press)"
+  },
+  "v_auto_targeting_disable_short": {
+   "map": "spaceship_targeting",
+   "order": 236,
+   "label": "Auto targeting disable (tap)"
+  },
+  "v_auto_targeting_disable_long": {
+   "map": "spaceship_targeting",
+   "order": 237,
+   "label": "Auto targeting disable (long press)"
+  },
+  "v_target_toggle_lock_index_1": {
+   "map": "spaceship_targeting",
+   "order": 238,
+   "label": "Target toggle lock index 1"
+  },
+  "v_target_toggle_lock_index_2": {
+   "map": "spaceship_targeting",
+   "order": 239,
+   "label": "Target toggle lock index 2"
+  },
+  "v_target_toggle_lock_index_3": {
+   "map": "spaceship_targeting",
+   "order": 240,
+   "label": "Target toggle lock index 3"
+  },
+  "v_target_toggle_pin_index_1": {
+   "map": "spaceship_targeting",
+   "order": 241,
+   "label": "Target toggle pin index 1"
+  },
+  "v_target_toggle_pin_index_2": {
+   "map": "spaceship_targeting",
+   "order": 242,
+   "label": "Target toggle pin index 2"
+  },
+  "v_target_toggle_pin_index_3": {
+   "map": "spaceship_targeting",
+   "order": 243,
+   "label": "Target toggle pin index 3"
+  },
+  "v_target_toggle_pin_index_1_hold": {
+   "map": "spaceship_targeting",
+   "order": 244,
+   "label": "Target toggle pin index 1 hold"
+  },
+  "v_target_toggle_pin_index_2_hold": {
+   "map": "spaceship_targeting",
+   "order": 245,
+   "label": "Target toggle pin index 2 hold"
+  },
+  "v_target_toggle_pin_index_3_hold": {
+   "map": "spaceship_targeting",
+   "order": 246,
+   "label": "Target toggle pin index 3 hold"
+  },
+  "v_target_pin_selected": {
+   "map": "spaceship_targeting",
+   "order": 247,
+   "label": "Target pin selected"
+  },
+  "v_target_unpin_selected": {
+   "map": "spaceship_targeting",
+   "order": 248,
+   "label": "Target unpin selected"
+  },
+  "v_target_pin_selected_hold": {
+   "map": "spaceship_targeting",
+   "order": 249,
+   "label": "Target pin selected hold"
+  },
+  "v_target_unpin_selected_hold": {
+   "map": "spaceship_targeting",
+   "order": 250,
+   "label": "Target unpin selected hold"
+  },
+  "v_target_remove_all_pins": {
+   "map": "spaceship_targeting",
+   "order": 251,
+   "label": "Target remove all pins"
+  },
+  "v_target_lock_selected": {
+   "map": "spaceship_targeting",
+   "order": 252,
+   "label": "Lock Target"
+  },
+  "v_target_unlock": {
+   "map": "spaceship_targeting",
+   "order": 253,
+   "label": "Target unlock"
+  },
+  "v_look_ahead_enable": {
+   "map": "spaceship_targeting",
+   "order": 254,
+   "label": "Look ahead enable"
+  },
+  "v_look_ahead_start_target_tracking": {
+   "map": "spaceship_targeting",
+   "order": 255,
+   "label": "Look ahead start target tracking"
+  },
+  "v_target_tracking_auto_zoom": {
+   "map": "spaceship_targeting",
+   "order": 256,
+   "label": "Target tracking auto zoom"
+  },
+  "v_target_under_reticle": {
+   "map": "spaceship_targeting_advanced",
+   "order": 257,
+   "label": "Target under reticle"
+  },
+  "v_target_cycle_in_view_back": {
+   "map": "spaceship_targeting_advanced",
+   "order": 258,
+   "label": "Target cycle in view previous"
+  },
+  "v_target_cycle_in_view_fwd": {
+   "map": "spaceship_targeting_advanced",
+   "order": 259,
+   "label": "Target cycle in view next"
+  },
+  "v_target_cycle_in_view_reset": {
+   "map": "spaceship_targeting_advanced",
+   "order": 260,
+   "label": "Target cycle in view reset"
+  },
+  "v_target_cycle_pinned_back": {
+   "map": "spaceship_targeting_advanced",
+   "order": 261,
+   "label": "Target cycle pinned previous"
+  },
+  "v_target_cycle_pinned_fwd": {
+   "map": "spaceship_targeting_advanced",
+   "order": 262,
+   "label": "Target cycle pinned next"
+  },
+  "v_target_cycle_pinned_reset": {
+   "map": "spaceship_targeting_advanced",
+   "order": 263,
+   "label": "Target cycle pinned reset"
+  },
+  "v_target_cycle_attacker_back": {
+   "map": "spaceship_targeting_advanced",
+   "order": 264,
+   "label": "Target cycle attacker previous"
+  },
+  "v_target_cycle_attacker_fwd": {
+   "map": "spaceship_targeting_advanced",
+   "order": 265,
+   "label": "Target cycle attacker next"
+  },
+  "v_target_cycle_attacker_reset": {
+   "map": "spaceship_targeting_advanced",
+   "order": 266,
+   "label": "Target cycle attacker reset"
+  },
+  "v_target_cycle_hostile_back": {
+   "map": "spaceship_targeting_advanced",
+   "order": 267,
+   "label": "Prev Enemy"
+  },
+  "v_target_cycle_hostile_fwd": {
+   "map": "spaceship_targeting_advanced",
+   "order": 268,
+   "label": "Next Enemy"
+  },
+  "v_target_cycle_hostile_reset": {
+   "map": "spaceship_targeting_advanced",
+   "order": 269,
+   "label": "Target cycle hostile reset"
+  },
+  "v_target_cycle_friendly_back": {
+   "map": "spaceship_targeting_advanced",
+   "order": 270,
+   "label": "Prev Friendly"
+  },
+  "v_target_cycle_friendly_fwd": {
+   "map": "spaceship_targeting_advanced",
+   "order": 271,
+   "label": "Next Friendly"
+  },
+  "v_target_cycle_friendly_reset": {
+   "map": "spaceship_targeting_advanced",
+   "order": 272,
+   "label": "Target cycle friendly reset"
+  },
+  "v_target_cycle_all_back": {
+   "map": "spaceship_targeting_advanced",
+   "order": 273,
+   "label": "Prev Target"
+  },
+  "v_target_cycle_all_fwd": {
+   "map": "spaceship_targeting_advanced",
+   "order": 274,
+   "label": "Next Target"
+  },
+  "v_target_cycle_all_reset": {
+   "map": "spaceship_targeting_advanced",
+   "order": 275,
+   "label": "Target cycle all reset"
+  },
+  "v_target_cycle_subitem_back": {
+   "map": "spaceship_targeting_advanced",
+   "order": 276,
+   "label": "Target cycle subitem previous"
+  },
+  "v_target_cycle_subitem_fwd": {
+   "map": "spaceship_targeting_advanced",
+   "order": 277,
+   "label": "Target cycle subitem next"
+  },
+  "v_target_cycle_subitem_reset": {
+   "map": "spaceship_targeting_advanced",
+   "order": 278,
+   "label": "Target cycle subitem reset"
+  },
+  "v_target_hail": {
+   "map": "spaceship_target_hailing",
+   "order": 279,
+   "label": "Target hail"
+  },
+  "v_invoke_ping": {
+   "map": "spaceship_radar",
+   "order": 280,
+   "label": "Invoke ping"
+  },
+  "v_scanning_trigger_scan": {
+   "map": "spaceship_scanning",
+   "order": 281,
+   "label": "Trigger Scan"
+  },
+  "v_inc_scan_focus_level": {
+   "map": "spaceship_scanning",
+   "order": 282,
+   "label": "Increase scan focus level"
+  },
+  "v_dec_scan_focus_level": {
+   "map": "spaceship_scanning",
+   "order": 283,
+   "label": "Decrease scan focus level"
+  },
+  "v_ui_prev_scan_tab": {
+   "map": "spaceship_scanning",
+   "order": 284,
+   "label": "UI prev scan tab"
+  },
+  "v_ui_next_scan_tab": {
+   "map": "spaceship_scanning",
+   "order": 285,
+   "label": "UI next scan tab"
+  },
+  "v_ui_prev_scan_page": {
+   "map": "spaceship_scanning",
+   "order": 286,
+   "label": "UI prev scan page"
+  },
+  "v_ui_next_scan_page": {
+   "map": "spaceship_scanning",
+   "order": 287,
+   "label": "UI next scan page"
+  },
+  "v_ui_prev_contact_page": {
+   "map": "spaceship_scanning",
+   "order": 288,
+   "label": "UI prev contact page"
+  },
+  "v_ui_next_contact_page": {
+   "map": "spaceship_scanning",
+   "order": 289,
+   "label": "UI next contact page"
+  },
+  "v_ui_prev_contact": {
+   "map": "spaceship_scanning",
+   "order": 290,
+   "label": "UI prev contact"
+  },
+  "v_ui_next_contact": {
+   "map": "spaceship_scanning",
+   "order": 291,
+   "label": "UI next contact"
+  },
+  "v_toggle_mining_laser_fire": {
+   "map": "spaceship_mining",
+   "order": 292,
+   "label": "Toggle mining laser fire"
+  },
+  "v_toggle_mining_laser_type": {
+   "map": "spaceship_mining",
+   "order": 293,
+   "label": "Toggle mining laser type"
+  },
+  "v_increase_mining_throttle": {
+   "map": "spaceship_mining",
+   "order": 294,
+   "label": "Increase mining throttle"
+  },
+  "v_decrease_mining_throttle": {
+   "map": "spaceship_mining",
+   "order": 295,
+   "label": "Decrease mining throttle"
+  },
+  "v_mining_throttle": {
+   "map": "spaceship_mining",
+   "order": 296,
+   "label": "Mining throttle"
+  },
+  "v_mining_use_consumable1": {
+   "map": "spaceship_mining",
+   "order": 297,
+   "label": "Mining use consumable1"
+  },
+  "v_mining_use_consumable2": {
+   "map": "spaceship_mining",
+   "order": 298,
+   "label": "Mining use consumable2"
+  },
+  "v_mining_use_consumable3": {
+   "map": "spaceship_mining",
+   "order": 299,
+   "label": "Mining use consumable3"
+  },
+  "v_mining_use_permanent_modifier": {
+   "map": "spaceship_mining",
+   "order": 300,
+   "label": "Mining use permanent modifier"
+  },
+  "v_jettison_volatile_cargo": {
+   "map": "spaceship_mining",
+   "order": 301,
+   "label": "Jettison volatile cargo"
+  },
+  "tractor_beam_vehicle_increase_distance": {
+   "map": "spaceship_salvage",
+   "order": 302,
+   "label": "Tractor beam vehicle increase distance"
+  },
+  "tractor_beam_vehicle_decrease_distance": {
+   "map": "spaceship_salvage",
+   "order": 303,
+   "label": "Tractor beam vehicle decrease distance"
+  },
+  "v_salvage_toggle_fire_focused": {
+   "map": "spaceship_salvage",
+   "order": 304,
+   "label": "Salvage toggle fire focused"
+  },
+  "v_salvage_toggle_fire_left": {
+   "map": "spaceship_salvage",
+   "order": 305,
+   "label": "Salvage toggle fire left"
+  },
+  "v_salvage_toggle_fire_right": {
+   "map": "spaceship_salvage",
+   "order": 306,
+   "label": "Salvage toggle fire right"
+  },
+  "v_salvage_toggle_fire_fracture": {
+   "map": "spaceship_salvage",
+   "order": 307,
+   "label": "Salvage toggle fire fracture"
+  },
+  "v_salvage_toggle_fire_disintegrate": {
+   "map": "spaceship_salvage",
+   "order": 308,
+   "label": "Salvage toggle fire disintegrate"
+  },
+  "v_salvage_toggle_gimbal_mode": {
+   "map": "spaceship_salvage",
+   "order": 309,
+   "label": "Salvage toggle gimbal mode"
+  },
+  "v_salvage_reset_gimbal": {
+   "map": "spaceship_salvage",
+   "order": 310,
+   "label": "Salvage reset gimbal"
+  },
+  "v_salvage_increase_beam_spacing": {
+   "map": "spaceship_salvage",
+   "order": 311,
+   "label": "Salvage increase beam spacing"
+  },
+  "v_salvage_decrease_beam_spacing": {
+   "map": "spaceship_salvage",
+   "order": 312,
+   "label": "Salvage decrease beam spacing"
+  },
+  "v_salvage_beam_spacing_rel": {
+   "map": "spaceship_salvage",
+   "order": 313,
+   "label": "Salvage beam spacing (relative)"
+  },
+  "v_salvage_beam_spacing_abs": {
+   "map": "spaceship_salvage",
+   "order": 314,
+   "label": "Salvage beam spacing (absolute)"
+  },
+  "v_salvage_toggle_beam_spacing_axis": {
+   "map": "spaceship_salvage",
+   "order": 315,
+   "label": "Salvage toggle beam spacing axis"
+  },
+  "v_salvage_cycle_modifiers_focused": {
+   "map": "spaceship_salvage",
+   "order": 316,
+   "label": "Salvage cycle modifiers focused"
+  },
+  "v_salvage_cycle_modifiers_left": {
+   "map": "spaceship_salvage",
+   "order": 317,
+   "label": "Salvage cycle modifiers left"
+  },
+  "v_salvage_cycle_modifiers_right": {
+   "map": "spaceship_salvage",
+   "order": 318,
+   "label": "Salvage cycle modifiers right"
+  },
+  "v_salvage_cycle_modifiers_structural": {
+   "map": "spaceship_salvage",
+   "order": 319,
+   "label": "Salvage cycle modifiers structural"
+  },
+  "v_salvage_focus_all_heads": {
+   "map": "spaceship_salvage",
+   "order": 320,
+   "label": "Salvage focus all heads"
+  },
+  "v_salvage_focus_left": {
+   "map": "spaceship_salvage",
+   "order": 321,
+   "label": "Salvage focus left"
+  },
+  "v_salvage_focus_right": {
+   "map": "spaceship_salvage",
+   "order": 322,
+   "label": "Salvage focus right"
+  },
+  "v_salvage_focus_fracture": {
+   "map": "spaceship_salvage",
+   "order": 323,
+   "label": "Salvage focus fracture"
+  },
+  "v_salvage_focus_disintegrate": {
+   "map": "spaceship_salvage",
+   "order": 324,
+   "label": "Salvage focus disintegrate"
+  },
+  "v_salvage_nudge_up__left": {
+   "map": "spaceship_salvage",
+   "order": 325,
+   "label": "Salvage nudge up left"
+  },
+  "v_salvage_nudge_down__left": {
+   "map": "spaceship_salvage",
+   "order": 326,
+   "label": "Salvage nudge down left"
+  },
+  "v_salvage_nudge_left__left": {
+   "map": "spaceship_salvage",
+   "order": 327,
+   "label": "Salvage nudge left left"
+  },
+  "v_salvage_nudge_right__left": {
+   "map": "spaceship_salvage",
+   "order": 328,
+   "label": "Salvage nudge right left"
+  },
+  "v_salvage_nudge_up__right": {
+   "map": "spaceship_salvage",
+   "order": 329,
+   "label": "Salvage nudge up right"
+  },
+  "v_salvage_nudge_down__right": {
+   "map": "spaceship_salvage",
+   "order": 330,
+   "label": "Salvage nudge down right"
+  },
+  "v_salvage_nudge_left__right": {
+   "map": "spaceship_salvage",
+   "order": 331,
+   "label": "Salvage nudge left right"
+  },
+  "v_salvage_nudge_right__right": {
+   "map": "spaceship_salvage",
+   "order": 332,
+   "label": "Salvage nudge right right"
+  },
+  "turret_pitch_up": {
+   "map": "turret_movement",
+   "order": 333,
+   "label": "Turret pitch up"
+  },
+  "turret_pitch_down": {
+   "map": "turret_movement",
+   "order": 334,
+   "label": "Turret pitch down"
+  },
+  "turret_pitch": {
+   "map": "turret_movement",
+   "order": 335,
+   "label": "Turret pitch"
+  },
+  "turret_pitch_mouse": {
+   "map": "turret_movement",
+   "order": 336,
+   "label": "Turret pitch mouse"
+  },
+  "turret_yaw_left": {
+   "map": "turret_movement",
+   "order": 337,
+   "label": "Turret yaw left"
+  },
+  "turret_yaw_right": {
+   "map": "turret_movement",
+   "order": 338,
+   "label": "Turret yaw right"
+  },
+  "turret_yaw": {
+   "map": "turret_movement",
+   "order": 339,
+   "label": "Turret yaw"
+  },
+  "turret_yaw_mouse": {
+   "map": "turret_movement",
+   "order": 340,
+   "label": "Turret yaw mouse"
+  },
+  "turret_toggle_mouse_mode": {
+   "map": "turret_movement",
+   "order": 341,
+   "label": "Turret toggle mouse mode"
+  },
+  "turret_mouse_mode_cycle": {
+   "map": "turret_movement",
+   "order": 342,
+   "label": "Turret mouse mode cycle"
+  },
+  "turret_mouse_mode_set_vjoy": {
+   "map": "turret_movement",
+   "order": 343,
+   "label": "Turret mouse mode set vjoy"
+  },
+  "turret_mouse_mode_set_1to1": {
+   "map": "turret_movement",
+   "order": 344,
+   "label": "Turret mouse mode set 1to1"
+  },
+  "turret_mouse_mode_set_pointer": {
+   "map": "turret_movement",
+   "order": 345,
+   "label": "Turret mouse mode set pointer"
+  },
+  "turret_remote_exit": {
+   "map": "turret_movement",
+   "order": 346,
+   "label": "Turret remote exit"
+  },
+  "turret_gyromode": {
+   "map": "turret_movement",
+   "order": 347,
+   "label": "Turret gyromode"
+  },
+  "turret_remote_cycle_next": {
+   "map": "turret_movement",
+   "order": 348,
+   "label": "Turret remote cycle next"
+  },
+  "turret_remote_cycle_prev": {
+   "map": "turret_movement",
+   "order": 349,
+   "label": "Turret remote cycle prev"
+  },
+  "turret_esp_toggle": {
+   "map": "turret_advanced",
+   "order": 350,
+   "label": "Turret ESP toggle"
+  },
+  "turret_esp_hold": {
+   "map": "turret_advanced",
+   "order": 351,
+   "label": "Turret ESP hold"
+  },
+  "turret_recenter": {
+   "map": "turret_advanced",
+   "order": 352,
+   "label": "Turret recenter"
+  },
+  "turret_limiter_toggle": {
+   "map": "turret_advanced",
+   "order": 353,
+   "label": "Turret limiter toggle"
+  },
+  "turret_limiter_rel": {
+   "map": "turret_advanced",
+   "order": 354,
+   "label": "Turret limiter (relative)"
+  },
+  "turret_limiter_rel_increase": {
+   "map": "turret_advanced",
+   "order": 355,
+   "label": "Turret limiter (relative) increase"
+  },
+  "turret_limiter_rel_decrease": {
+   "map": "turret_advanced",
+   "order": 356,
+   "label": "Turret limiter (relative) decrease"
+  },
+  "turret_limiter_abs": {
+   "map": "turret_advanced",
+   "order": 357,
+   "label": "Turret limiter (absolute)"
+  },
+  "turret_change_position": {
+   "map": "turret_advanced",
+   "order": 358,
+   "label": "Turret change position"
+  },
+  "v_weapon_gimbals_state_toggle": {
+   "map": "spaceship_weapons",
+   "order": 359,
+   "label": "Weapon gimbals state toggle"
+  },
+  "v_weapon_gimbals_state_set_locked": {
+   "map": "spaceship_weapons",
+   "order": 360,
+   "label": "Weapon gimbals state set locked"
+  },
+  "v_weapon_gimbals_state_set_unlocked": {
+   "map": "spaceship_weapons",
+   "order": 361,
+   "label": "Weapon gimbals state set unlocked"
+  },
+  "v_weapon_gimbals_unlocked_cycle_source": {
+   "map": "spaceship_weapons",
+   "order": 362,
+   "label": "Weapon gimbals unlocked cycle source"
+  },
+  "v_weapon_aim_type_cycle": {
+   "map": "spaceship_weapons",
+   "order": 363,
+   "label": "Weapon aim type cycle"
+  },
+  "v_weapon_aim_type_set_pip_aiming": {
+   "map": "spaceship_weapons",
+   "order": 364,
+   "label": "Weapon aim type set PIP aiming"
+  },
+  "v_weapon_aim_type_set_painting": {
+   "map": "spaceship_weapons",
+   "order": 365,
+   "label": "Weapon aim type set painting"
+  },
+  "v_weapon_aim_type_set_auto": {
+   "map": "spaceship_weapons",
+   "order": 366,
+   "label": "Weapon aim type set auto"
+  },
+  "v_weapon_staggered_fire_toggle": {
+   "map": "spaceship_weapons",
+   "order": 367,
+   "label": "Weapon staggered fire toggle"
+  },
+  "v_weapon_staggered_fire_on": {
+   "map": "spaceship_weapons",
+   "order": 368,
+   "label": "Weapon staggered fire on"
+  },
+  "v_weapon_staggered_fire_off": {
+   "map": "spaceship_weapons",
+   "order": 369,
+   "label": "Weapon staggered fire off"
+  },
+  "v_weapon_suppress_aim_assists_hold": {
+   "map": "spaceship_weapons",
+   "order": 370,
+   "label": "Weapon suppress aim assists hold"
+  },
+  "v_weapon_pip_toggle_lead_lag": {
+   "map": "spaceship_weapons",
+   "order": 371,
+   "label": "Weapon PIP toggle lead lag"
+  },
+  "v_weapon_pip_set_lag": {
+   "map": "spaceship_weapons",
+   "order": 372,
+   "label": "Weapon PIP set lag"
+  },
+  "v_weapon_pip_set_lead": {
+   "map": "spaceship_weapons",
+   "order": 373,
+   "label": "Weapon PIP set lead"
+  },
+  "v_weapon_pip_combination_type_toggle": {
+   "map": "spaceship_weapons",
+   "order": 374,
+   "label": "Weapon PIP combination type toggle"
+  },
+  "v_weapon_pip_combination_type_set_single": {
+   "map": "spaceship_weapons",
+   "order": 375,
+   "label": "Weapon PIP combination type set single"
+  },
+  "v_weapon_pip_combination_type_set_combined_weapon_group": {
+   "map": "spaceship_weapons",
+   "order": 376,
+   "label": "Weapon PIP combination type set combined weapon group"
+  },
+  "v_weapon_pip_prec_line_toggle": {
+   "map": "spaceship_weapons",
+   "order": 377,
+   "label": "Weapon PIP prec line toggle"
+  },
+  "v_weapon_pip_prec_line_on": {
+   "map": "spaceship_weapons",
+   "order": 378,
+   "label": "Weapon PIP prec line on"
+  },
+  "v_weapon_pip_prec_line_off": {
+   "map": "spaceship_weapons",
+   "order": 379,
+   "label": "Weapon PIP prec line off"
+  },
+  "v_weapon_pip_fade_toggle": {
+   "map": "spaceship_weapons",
+   "order": 380,
+   "label": "Weapon PIP fade toggle"
+  },
+  "v_weapon_pip_fade_on": {
+   "map": "spaceship_weapons",
+   "order": 381,
+   "label": "Weapon PIP fade on"
+  },
+  "v_weapon_pip_fade_off": {
+   "map": "spaceship_weapons",
+   "order": 382,
+   "label": "Weapon PIP fade off"
+  },
+  "v_weapon_ui_scale_toggle": {
+   "map": "spaceship_weapons",
+   "order": 383,
+   "label": "Weapon UI scale toggle"
+  },
+  "v_weapon_ui_scale_on": {
+   "map": "spaceship_weapons",
+   "order": 384,
+   "label": "Weapon UI scale on"
+  },
+  "v_weapon_ui_scale_off": {
+   "map": "spaceship_weapons",
+   "order": 385,
+   "label": "Weapon UI scale off"
+  },
+  "v_weapon_convergence_distance_rel": {
+   "map": "spaceship_weapons",
+   "order": 386,
+   "label": "Weapon convergence distance (relative)"
+  },
+  "v_weapon_convergence_distance_rel_increase": {
+   "map": "spaceship_weapons",
+   "order": 387,
+   "label": "Weapon convergence distance (relative) increase"
+  },
+  "v_weapon_convergence_distance_rel_decrease": {
+   "map": "spaceship_weapons",
+   "order": 388,
+   "label": "Weapon convergence distance (relative) decrease"
+  },
+  "v_weapon_convergence_distance_abs": {
+   "map": "spaceship_weapons",
+   "order": 389,
+   "label": "Weapon convergence distance (absolute)"
+  },
+  "v_weapon_convergence_distance_set_default": {
+   "map": "spaceship_weapons",
+   "order": 390,
+   "label": "Weapon convergence distance set default"
+  },
+  "v_weapon_preset_attack": {
+   "map": "spaceship_weapons",
+   "order": 391,
+   "label": "Weapon preset attack"
+  },
+  "v_weapon_preset_fire_guns0": {
+   "map": "spaceship_weapons",
+   "order": 392,
+   "label": "Weapon preset fire guns0"
+  },
+  "v_weapon_preset_fire_guns1": {
+   "map": "spaceship_weapons",
+   "order": 393,
+   "label": "Weapon preset fire guns1"
+  },
+  "v_weapon_preset_fire_guns2": {
+   "map": "spaceship_weapons",
+   "order": 394,
+   "label": "Weapon preset fire guns2"
+  },
+  "v_weapon_preset_fire_guns3": {
+   "map": "spaceship_weapons",
+   "order": 395,
+   "label": "Weapon preset fire guns3"
+  },
+  "v_weapon_preset_next": {
+   "map": "spaceship_weapons",
+   "order": 396,
+   "label": "Weapon preset next"
+  },
+  "v_weapon_preset_prev": {
+   "map": "spaceship_weapons",
+   "order": 397,
+   "label": "Weapon preset prev"
+  },
+  "v_weapon_preset_next_overflow": {
+   "map": "spaceship_weapons",
+   "order": 398,
+   "label": "Weapon preset next overflow"
+  },
+  "v_weapon_preset_prev_overflow": {
+   "map": "spaceship_weapons",
+   "order": 399,
+   "label": "Weapon preset prev overflow"
+  },
+  "v_weapon_preset_guns0": {
+   "map": "spaceship_weapons",
+   "order": 400,
+   "label": "Weapon preset guns0"
+  },
+  "v_weapon_preset_guns1": {
+   "map": "spaceship_weapons",
+   "order": 401,
+   "label": "Weapon preset guns1"
+  },
+  "v_weapon_preset_guns2": {
+   "map": "spaceship_weapons",
+   "order": 402,
+   "label": "Weapon preset guns2"
+  },
+  "v_weapon_preset_guns3": {
+   "map": "spaceship_weapons",
+   "order": 403,
+   "label": "Weapon preset guns3"
+  },
+  "v_weapon_preset_emp": {
+   "map": "spaceship_weapons",
+   "order": 404,
+   "label": "Weapon preset emp"
+  },
+  "v_weapon_preset_qid_jammer": {
+   "map": "spaceship_weapons",
+   "order": 405,
+   "label": "Weapon preset qid jammer"
+  },
+  "v_weapon_preset_qid_pulse": {
+   "map": "spaceship_weapons",
+   "order": 406,
+   "label": "Weapon preset qid pulse"
+  },
+  "v_weapon_preset_qid": {
+   "map": "spaceship_weapons",
+   "order": 407,
+   "label": "Weapon preset qid"
+  },
+  "v_weapon_toggle_launch_missile": {
+   "map": "spaceship_missiles",
+   "order": 408,
+   "label": "Weapon toggle launch missile"
+  },
+  "v_weapon_launch_missile": {
+   "map": "spaceship_missiles",
+   "order": 409,
+   "label": "Weapon launch missile"
+  },
+  "v_weapon_cycle_missile_fwd": {
+   "map": "spaceship_missiles",
+   "order": 410,
+   "label": "Weapon cycle missile next"
+  },
+  "v_weapon_cycle_missile_back": {
+   "map": "spaceship_missiles",
+   "order": 411,
+   "label": "Weapon cycle missile previous"
+  },
+  "v_weapon_increase_max_missiles": {
+   "map": "spaceship_missiles",
+   "order": 412,
+   "label": "Weapon increase max missiles"
+  },
+  "v_weapon_decrease_max_missiles": {
+   "map": "spaceship_missiles",
+   "order": 413,
+   "label": "Weapon decrease max missiles"
+  },
+  "v_weapon_reset_max_missiles": {
+   "map": "spaceship_missiles",
+   "order": 414,
+   "label": "Weapon reset max missiles"
+  },
+  "v_weapon_bombing_toggle_desired_impact_point": {
+   "map": "spaceship_missiles",
+   "order": 415,
+   "label": "Weapon bombing toggle desired impact point"
+  },
+  "v_weapon_bombing_toggle_desired_impact_point_hold": {
+   "map": "spaceship_missiles",
+   "order": 416,
+   "label": "Weapon bombing toggle desired impact point hold"
+  },
+  "v_weapon_bombing_hud_range_increase": {
+   "map": "spaceship_missiles",
+   "order": 417,
+   "label": "Weapon bombing HUD range increase"
+  },
+  "v_weapon_bombing_hud_range_decrease": {
+   "map": "spaceship_missiles",
+   "order": 418,
+   "label": "Weapon bombing HUD range decrease"
+  },
+  "v_weapon_bombing_hud_range_reset": {
+   "map": "spaceship_missiles",
+   "order": 419,
+   "label": "Weapon bombing HUD range reset"
+  },
+  "v_weapon_launch_missile_cinematic": {
+   "map": "spaceship_missiles",
+   "order": 420,
+   "label": "Weapon launch missile cinematic"
+  },
+  "v_weapon_launch_missile_cinematic_hold": {
+   "map": "spaceship_missiles",
+   "order": 421,
+   "label": "Weapon launch missile cinematic hold"
+  },
+  "v_weapon_countermeasure_decoy_launch": {
+   "map": "spaceship_defensive",
+   "order": 422,
+   "label": "Weapon countermeasure decoy launch"
+  },
+  "v_weapon_countermeasure_decoy_burst_increase": {
+   "map": "spaceship_defensive",
+   "order": 423,
+   "label": "Weapon countermeasure decoy burst increase"
+  },
+  "v_weapon_countermeasure_decoy_burst_decrease": {
+   "map": "spaceship_defensive",
+   "order": 424,
+   "label": "Weapon countermeasure decoy burst decrease"
+  },
+  "v_weapon_countermeasure_decoy_launch_panic": {
+   "map": "spaceship_defensive",
+   "order": 425,
+   "label": "Weapon countermeasure decoy launch panic"
+  },
+  "v_weapon_countermeasure_noise_launch": {
+   "map": "spaceship_defensive",
+   "order": 426,
+   "label": "Weapon countermeasure noise launch"
+  },
+  "v_shield_raise_level_forward": {
+   "map": "spaceship_defensive",
+   "order": 427,
+   "label": "Shield Front"
+  },
+  "v_shield_raise_level_back": {
+   "map": "spaceship_defensive",
+   "order": 428,
+   "label": "Shield Back"
+  },
+  "v_shield_raise_level_left": {
+   "map": "spaceship_defensive",
+   "order": 429,
+   "label": "Shield Left"
+  },
+  "v_shield_raise_level_right": {
+   "map": "spaceship_defensive",
+   "order": 430,
+   "label": "Shield Right"
+  },
+  "v_shield_raise_level_up": {
+   "map": "spaceship_defensive",
+   "order": 431,
+   "label": "Shield Top"
+  },
+  "v_shield_raise_level_down": {
+   "map": "spaceship_defensive",
+   "order": 432,
+   "label": "Shield Bottom"
+  },
+  "v_shield_reset_level": {
+   "map": "spaceship_defensive",
+   "order": 433,
+   "label": "Shield reset level"
+  },
+  "v_weapon_toggle_ai": {
+   "map": "spaceship_auto_weapons",
+   "order": 434,
+   "label": "Weapon toggle ai"
+  },
+  "v_power_toggle": {
+   "map": "spaceship_power",
+   "order": 435,
+   "label": "Power toggle"
+  },
+  "v_power_set_on": {
+   "map": "spaceship_power",
+   "order": 436,
+   "label": "Power set on"
+  },
+  "v_power_set_off": {
+   "map": "spaceship_power",
+   "order": 437,
+   "label": "Power set off"
+  },
+  "v_power_toggle_thrusters": {
+   "map": "spaceship_power",
+   "order": 438,
+   "label": "Thrusters On/Off"
+  },
+  "v_power_set_thrusters_on": {
+   "map": "spaceship_power",
+   "order": 439,
+   "label": "Power set thrusters on"
+  },
+  "v_power_set_thrusters_off": {
+   "map": "spaceship_power",
+   "order": 440,
+   "label": "Power set thrusters off"
+  },
+  "v_power_toggle_shields": {
+   "map": "spaceship_power",
+   "order": 441,
+   "label": "Shields On/Off"
+  },
+  "v_power_set_shields_on": {
+   "map": "spaceship_power",
+   "order": 442,
+   "label": "Power set shields on"
+  },
+  "v_power_set_shields_off": {
+   "map": "spaceship_power",
+   "order": 443,
+   "label": "Power set shields off"
+  },
+  "v_power_toggle_weapons": {
+   "map": "spaceship_power",
+   "order": 444,
+   "label": "Weapons On/Off"
+  },
+  "v_power_set_weapons_on": {
+   "map": "spaceship_power",
+   "order": 445,
+   "label": "Power set weapons on"
+  },
+  "v_power_set_weapons_off": {
+   "map": "spaceship_power",
+   "order": 446,
+   "label": "Power set weapons off"
+  },
+  "v_power_throttle_down": {
+   "map": "spaceship_power",
+   "order": 447,
+   "label": "Power throttle down"
+  },
+  "v_power_throttle_min": {
+   "map": "spaceship_power",
+   "order": 448,
+   "label": "Min Throttle"
+  },
+  "v_power_throttle_up": {
+   "map": "spaceship_power",
+   "order": 449,
+   "label": "Power throttle up"
+  },
+  "v_power_throttle_max": {
+   "map": "spaceship_power",
+   "order": 450,
+   "label": "Max Throttle"
+  },
+  "v_engineering_assignment_engine_increase": {
+   "map": "spaceship_power",
+   "order": 451,
+   "label": "Engineering assignment engine increase"
+  },
+  "v_engineering_assignment_engine_decrease": {
+   "map": "spaceship_power",
+   "order": 452,
+   "label": "Engineering assignment engine decrease"
+  },
+  "v_engineering_assignment_engine_max": {
+   "map": "spaceship_power",
+   "order": 453,
+   "label": "Engineering assignment engine max"
+  },
+  "v_engineering_assignment_engine_min": {
+   "map": "spaceship_power",
+   "order": 454,
+   "label": "Engineering assignment engine min"
+  },
+  "v_engineering_assignment_shields_increase": {
+   "map": "spaceship_power",
+   "order": 455,
+   "label": "Engineering assignment shields increase"
+  },
+  "v_engineering_assignment_shields_decrease": {
+   "map": "spaceship_power",
+   "order": 456,
+   "label": "Engineering assignment shields decrease"
+  },
+  "v_engineering_assignment_shields_max": {
+   "map": "spaceship_power",
+   "order": 457,
+   "label": "Engineering assignment shields max"
+  },
+  "v_engineering_assignment_shields_min": {
+   "map": "spaceship_power",
+   "order": 458,
+   "label": "Engineering assignment shields min"
+  },
+  "v_engineering_assignment_weapons_increase": {
+   "map": "spaceship_power",
+   "order": 459,
+   "label": "Engineering assignment weapons increase"
+  },
+  "v_engineering_assignment_weapons_decrease": {
+   "map": "spaceship_power",
+   "order": 460,
+   "label": "Engineering assignment weapons decrease"
+  },
+  "v_engineering_assignment_weapons_max": {
+   "map": "spaceship_power",
+   "order": 461,
+   "label": "Engineering assignment weapons max"
+  },
+  "v_engineering_assignment_weapons_min": {
+   "map": "spaceship_power",
+   "order": 462,
+   "label": "Engineering assignment weapons min"
+  },
+  "v_engineering_assignment_reset": {
+   "map": "spaceship_power",
+   "order": 463,
+   "label": "Engineering assignment reset"
+  },
+  "v_cycle_pitch_ladder_mode": {
+   "map": "spaceship_hud",
+   "order": 464,
+   "label": "Cycle pitch ladder mode"
+  },
+  "mobiglas": {
+   "map": "spaceship_hud",
+   "order": 465,
+   "label": "Mobiglas"
+  },
+  "toggle_ar_mode": {
+   "map": "spaceship_hud",
+   "order": 466,
+   "label": "Toggle ar mode"
+  },
+  "v_hud_open_scoreboard": {
+   "map": "spaceship_hud",
+   "order": 467,
+   "label": "HUD open scoreboard"
+  },
+  "v_hud_interact_toggle": {
+   "map": "spaceship_hud",
+   "order": 468,
+   "label": "HUD interact toggle"
+  },
+  "v_hud_cycle_mode_fwd": {
+   "map": "spaceship_hud",
+   "order": 469,
+   "label": "HUD cycle mode next"
+  },
+  "v_hud_cycle_mode_back": {
+   "map": "spaceship_hud",
+   "order": 470,
+   "label": "HUD cycle mode previous"
+  },
+  "v_hud_focused_cycle_mode_fwd": {
+   "map": "spaceship_hud",
+   "order": 471,
+   "label": "HUD focused cycle mode next"
+  },
+  "v_hud_focused_cycle_mode_back": {
+   "map": "spaceship_hud",
+   "order": 472,
+   "label": "HUD focused cycle mode previous"
+  },
+  "v_hud_left_panel_up": {
+   "map": "spaceship_hud",
+   "order": 473,
+   "label": "HUD left panel up"
+  },
+  "v_hud_left_panel_down": {
+   "map": "spaceship_hud",
+   "order": 474,
+   "label": "HUD left panel down"
+  },
+  "v_hud_left_panel_left": {
+   "map": "spaceship_hud",
+   "order": 475,
+   "label": "HUD left panel left"
+  },
+  "v_hud_left_panel_right": {
+   "map": "spaceship_hud",
+   "order": 476,
+   "label": "HUD left panel right"
+  },
+  "v_hud_confirm": {
+   "map": "spaceship_hud",
+   "order": 477,
+   "label": "HUD confirm"
+  },
+  "v_hud_cancel": {
+   "map": "spaceship_hud",
+   "order": 478,
+   "label": "HUD cancel"
+  },
+  "v_hud_stick_x": {
+   "map": "spaceship_hud",
+   "order": 479,
+   "label": "HUD stick x"
+  },
+  "v_hud_stick_y": {
+   "map": "spaceship_hud",
+   "order": 480,
+   "label": "HUD stick y"
+  },
+  "v_comm_open_chat": {
+   "map": "spaceship_hud",
+   "order": 481,
+   "label": "Comm open chat"
+  },
+  "v_comm_show_chat": {
+   "map": "spaceship_hud",
+   "order": 482,
+   "label": "Comm show chat"
+  },
+  "v_comm_open_precanned": {
+   "map": "spaceship_hud",
+   "order": 483,
+   "label": "Comm open precanned"
+  },
+  "v_comm_select_precanned_1": {
+   "map": "spaceship_hud",
+   "order": 484,
+   "label": "Comm select precanned 1"
+  },
+  "v_comm_select_precanned_2": {
+   "map": "spaceship_hud",
+   "order": 485,
+   "label": "Comm select precanned 2"
+  },
+  "v_comm_select_precanned_3": {
+   "map": "spaceship_hud",
+   "order": 486,
+   "label": "Comm select precanned 3"
+  },
+  "v_comm_select_precanned_4": {
+   "map": "spaceship_hud",
+   "order": 487,
+   "label": "Comm select precanned 4"
+  },
+  "v_comm_select_precanned_5": {
+   "map": "spaceship_hud",
+   "order": 488,
+   "label": "Comm select precanned 5"
+  },
+  "v_starmap": {
+   "map": "spaceship_hud",
+   "order": 489,
+   "label": "Open Star Map"
+  },
+  "visor_wipe": {
+   "map": "spaceship_hud",
+   "order": 490,
+   "label": "Visor wipe"
+  },
+  "v_lights": {
+   "map": "lights_controller",
+   "order": 491,
+   "label": "Lights"
+  },
+  "v_lights_on": {
+   "map": "lights_controller",
+   "order": 492,
+   "label": "Lights on"
+  },
+  "v_lights_off": {
+   "map": "lights_controller",
+   "order": 493,
+   "label": "Lights off"
+  },
+  "v_toggle_running_lights": {
+   "map": "lights_controller",
+   "order": 494,
+   "label": "Toggle running lights"
+  },
+  "v_toggle_cabin_lights": {
+   "map": "lights_controller",
+   "order": 495,
+   "label": "Toggle cabin lights"
+  },
+  "ui_3d_display_select": {
+   "map": "vehicle_mobiglas",
+   "order": 496,
+   "label": "3d display select"
+  },
+  "ui_3d_display_reorient": {
+   "map": "vehicle_mobiglas",
+   "order": 497,
+   "label": "3d display reorient"
+  },
+  "ui_3d_display_center": {
+   "map": "vehicle_mobiglas",
+   "order": 498,
+   "label": "3d display center"
+  },
+  "ui_3d_display_decenter": {
+   "map": "vehicle_mobiglas",
+   "order": 499,
+   "label": "3d display decenter"
+  },
+  "ui_3d_display_zoom_out_button": {
+   "map": "vehicle_mobiglas",
+   "order": 500,
+   "label": "3d display zoom out button"
+  },
+  "ui_3d_display_zoom_in_button": {
+   "map": "vehicle_mobiglas",
+   "order": 501,
+   "label": "3d display zoom in button"
+  },
+  "ui_3d_display_zoom_in_analog": {
+   "map": "vehicle_mobiglas",
+   "order": 502,
+   "label": "3d display zoom in analog"
+  },
+  "ui_3d_display_zoom_out_analog": {
+   "map": "vehicle_mobiglas",
+   "order": 503,
+   "label": "3d display zoom out analog"
+  },
+  "ui_3d_display_zoom_out_wheel": {
+   "map": "vehicle_mobiglas",
+   "order": 504,
+   "label": "3d display zoom out wheel"
+  },
+  "ui_3d_display_zoom_in_wheel": {
+   "map": "vehicle_mobiglas",
+   "order": 505,
+   "label": "3d display zoom in wheel"
+  },
+  "ui_3d_display_pan_toggle": {
+   "map": "vehicle_mobiglas",
+   "order": 506,
+   "label": "3d display pan toggle"
+  },
+  "ui_3d_display_rotate_toggle": {
+   "map": "vehicle_mobiglas",
+   "order": 507,
+   "label": "3d display rotate toggle"
+  },
+  "ui_3d_display_zoom_toggle": {
+   "map": "vehicle_mobiglas",
+   "order": 508,
+   "label": "3d display zoom toggle"
+  },
+  "ui_3d_display_toggledPanX": {
+   "map": "vehicle_mobiglas",
+   "order": 509,
+   "label": "3d display toggledPanX"
+  },
+  "ui_3d_display_toggledPanY": {
+   "map": "vehicle_mobiglas",
+   "order": 510,
+   "label": "3d display toggledPanY"
+  },
+  "ui_3d_display_toggledYaw": {
+   "map": "vehicle_mobiglas",
+   "order": 511,
+   "label": "3d display toggledYaw"
+  },
+  "ui_3d_display_toggledPitch": {
+   "map": "vehicle_mobiglas",
+   "order": 512,
+   "label": "3d display toggledPitch"
+  },
+  "ui_3d_display_toggledZoom": {
+   "map": "vehicle_mobiglas",
+   "order": 513,
+   "label": "3d display toggledZoom"
+  },
+  "ui_3d_display_nonToggledPanUp": {
+   "map": "vehicle_mobiglas",
+   "order": 514,
+   "label": "3d display nonToggledPanUp"
+  },
+  "ui_3d_display_nonToggledPanDown": {
+   "map": "vehicle_mobiglas",
+   "order": 515,
+   "label": "3d display nonToggledPanDown"
+  },
+  "ui_3d_display_nonToggledPanLeft": {
+   "map": "vehicle_mobiglas",
+   "order": 516,
+   "label": "3d display nonToggledPanLeft"
+  },
+  "ui_3d_display_nonToggledPanRight": {
+   "map": "vehicle_mobiglas",
+   "order": 517,
+   "label": "3d display nonToggledPanRight"
+  },
+  "ui_3d_display_nonToggledYawUp": {
+   "map": "vehicle_mobiglas",
+   "order": 518,
+   "label": "3d display nonToggledYawUp"
+  },
+  "ui_3d_display_nonToggledYawDown": {
+   "map": "vehicle_mobiglas",
+   "order": 519,
+   "label": "3d display nonToggledYawDown"
+  },
+  "ui_3d_display_nonToggledPitchLeft": {
+   "map": "vehicle_mobiglas",
+   "order": 520,
+   "label": "3d display nonToggledPitchLeft"
+  },
+  "ui_3d_display_nonToggledPitchRight": {
+   "map": "vehicle_mobiglas",
+   "order": 521,
+   "label": "3d display nonToggledPitchRight"
+  },
+  "ui_3d_display_pinMode": {
+   "map": "vehicle_mobiglas",
+   "order": 522,
+   "label": "3d display pinMode"
+  },
+  "ui_3d_display_pinSelect": {
+   "map": "vehicle_mobiglas",
+   "order": 523,
+   "label": "3d display pinSelect"
+  },
+  "stopwatch_reset": {
+   "map": "stopwatch",
+   "order": 524,
+   "label": "Stopwatch reset"
+  },
+  "stopwatch_trigger": {
+   "map": "stopwatch",
+   "order": 525,
+   "label": "Stopwatch trigger"
+  },
+  "moveleft": {
+   "map": "player",
+   "order": 526,
+   "label": "Moveleft"
+  },
+  "moveright": {
+   "map": "player",
+   "order": 527,
+   "label": "Moveright"
+  },
+  "moveforward": {
+   "map": "player",
+   "order": 528,
+   "label": "Moveforward"
+  },
+  "moveback": {
+   "map": "player",
+   "order": 529,
+   "label": "Moveback"
+  },
+  "rotateyaw": {
+   "map": "player",
+   "order": 530,
+   "label": "Rotateyaw"
+  },
+  "rotatepitch": {
+   "map": "player",
+   "order": 531,
+   "label": "Rotatepitch"
+  },
+  "gp_movex": {
+   "map": "player",
+   "order": 532,
+   "label": "Gp movex"
+  },
+  "gp_movey": {
+   "map": "player",
+   "order": 533,
+   "label": "Gp movey"
+  },
+  "gp_rotateyaw": {
+   "map": "player",
+   "order": 534,
+   "label": "Yaw"
+  },
+  "gp_rotatepitch": {
+   "map": "player",
+   "order": 535,
+   "label": "Pitch"
+  },
+  "jump": {
+   "map": "player",
+   "order": 536,
+   "label": "Jump"
+  },
+  "jump_hold": {
+   "map": "player",
+   "order": 537,
+   "label": "Jump hold"
+  },
+  "jump_release": {
+   "map": "player",
+   "order": 538,
+   "label": "Jump release"
+  },
+  "crouch": {
+   "map": "player",
+   "order": 539,
+   "label": "Crouch"
+  },
+  "gp_jump": {
+   "map": "player",
+   "order": 540,
+   "label": "Gp jump"
+  },
+  "gp_crouch": {
+   "map": "player",
+   "order": 541,
+   "label": "Gp crouch"
+  },
+  "prone": {
+   "map": "player",
+   "order": 542,
+   "label": "Prone"
+  },
+  "sprint": {
+   "map": "player",
+   "order": 543,
+   "label": "Sprint"
+  },
+  "walk": {
+   "map": "player",
+   "order": 544,
+   "label": "Walk"
+  },
+  "leanleft": {
+   "map": "player",
+   "order": 545,
+   "label": "Leanleft"
+  },
+  "leanright": {
+   "map": "player",
+   "order": 546,
+   "label": "Leanright"
+  },
+  "ledgegrab": {
+   "map": "player",
+   "order": 547,
+   "label": "Ledgegrab"
+  },
+  "attack1": {
+   "map": "player",
+   "order": 548,
+   "label": "Attack1"
+  },
+  "attackSecondary": {
+   "map": "player",
+   "order": 549,
+   "label": "AttackSecondary"
+  },
+  "melee_AttackLightLeft": {
+   "map": "player",
+   "order": 550,
+   "label": "Melee AttackLightLeft"
+  },
+  "melee_AttackLightRight": {
+   "map": "player",
+   "order": 551,
+   "label": "Melee AttackLightRight"
+  },
+  "melee_AttackHeavyLeft": {
+   "map": "player",
+   "order": 552,
+   "label": "Melee AttackHeavyLeft"
+  },
+  "melee_AttackHeavyRight": {
+   "map": "player",
+   "order": 553,
+   "label": "Melee AttackHeavyRight"
+  },
+  "melee_block": {
+   "map": "player",
+   "order": 554,
+   "label": "Melee block"
+  },
+  "melee_AttackSyringeStab": {
+   "map": "player",
+   "order": 555,
+   "label": "Melee AttackSyringeStab"
+  },
+  "melee_dodgeLeft": {
+   "map": "player",
+   "order": 556,
+   "label": "Melee dodgeLeft"
+  },
+  "melee_dodgeRight": {
+   "map": "player",
+   "order": 557,
+   "label": "Melee dodgeRight"
+  },
+  "melee_dodgeBack": {
+   "map": "player",
+   "order": 558,
+   "label": "Melee dodgeBack"
+  },
+  "restrain": {
+   "map": "player",
+   "order": 559,
+   "label": "Restrain"
+  },
+  "weapon_melee": {
+   "map": "player",
+   "order": 560,
+   "label": "Weapon melee"
+  },
+  "takedown_nonLethal": {
+   "map": "player",
+   "order": 561,
+   "label": "Takedown nonLethal"
+  },
+  "takedown_lethal": {
+   "map": "player",
+   "order": 562,
+   "label": "Takedown lethal"
+  },
+  "throw_overhand": {
+   "map": "player",
+   "order": 563,
+   "label": "Throw overhand"
+  },
+  "throw_underhand": {
+   "map": "player",
+   "order": 564,
+   "label": "Throw underhand"
+  },
+  "zoom": {
+   "map": "player",
+   "order": 565,
+   "label": "Zoom"
+  },
+  "interact_with_scope": {
+   "map": "player",
+   "order": 566,
+   "label": "Interact with scope"
+  },
+  "toggle_lowered": {
+   "map": "player",
+   "order": 567,
+   "label": "Toggle lowered"
+  },
+  "select_primary_pit": {
+   "map": "player",
+   "order": 568,
+   "label": "Select primary pit"
+  },
+  "select_secondary_pit": {
+   "map": "player",
+   "order": 569,
+   "label": "Select secondary pit"
+  },
+  "select_sidearm_pit": {
+   "map": "player",
+   "order": 570,
+   "label": "Select sidearm pit"
+  },
+  "select_meleeweapon_pit": {
+   "map": "player",
+   "order": 571,
+   "label": "Select meleeweapon pit"
+  },
+  "select_gadget_pit": {
+   "map": "player",
+   "order": 572,
+   "label": "Select gadget pit"
+  },
+  "selectUnarmedCombat": {
+   "map": "player",
+   "order": 573,
+   "label": "SelectUnarmedCombat"
+  },
+  "nextitem": {
+   "map": "player",
+   "order": 574,
+   "label": "Nextitem"
+  },
+  "prevItem": {
+   "map": "player",
+   "order": 575,
+   "label": "PrevItem"
+  },
+  "nextweapon": {
+   "map": "player",
+   "order": 576,
+   "label": "Nextweapon"
+  },
+  "prevweapon": {
+   "map": "player",
+   "order": 577,
+   "label": "Prevweapon"
+  },
+  "reload": {
+   "map": "player",
+   "order": 578,
+   "label": "Reload"
+  },
+  "reloadSecondary": {
+   "map": "player",
+   "order": 579,
+   "label": "ReloadSecondary"
+  },
+  "ammoRepool": {
+   "map": "player",
+   "order": 580,
+   "label": "AmmoRepool"
+  },
+  "holster": {
+   "map": "player",
+   "order": 581,
+   "label": "Holster"
+  },
+  "drop": {
+   "map": "player",
+   "order": 582,
+   "label": "Drop"
+  },
+  "inspect": {
+   "map": "player",
+   "order": 583,
+   "label": "Inspect"
+  },
+  "customize": {
+   "map": "player",
+   "order": 584,
+   "label": "Customize"
+  },
+  "stabilize": {
+   "map": "player",
+   "order": 585,
+   "label": "Stabilize"
+  },
+  "weapon_auxiliary_action": {
+   "map": "player",
+   "order": 586,
+   "label": "Weapon auxiliary action"
+  },
+  "weapon_change_firemode": {
+   "map": "player",
+   "order": 587,
+   "label": "Weapon change firemode"
+  },
+  "weapon_zeroing_decrease": {
+   "map": "player",
+   "order": 588,
+   "label": "Weapon zeroing decrease"
+  },
+  "weapon_zeroing_increase": {
+   "map": "player",
+   "order": 589,
+   "label": "Weapon zeroing increase"
+  },
+  "fixed_speed_increment": {
+   "map": "player",
+   "order": 590,
+   "label": "Fixed speed increment"
+  },
+  "fixed_speed_decrement": {
+   "map": "player",
+   "order": 591,
+   "label": "Fixed speed decrement"
+  },
+  "use": {
+   "map": "player",
+   "order": 592,
+   "label": "Use"
+  },
+  "useAttachmentBottom": {
+   "map": "player",
+   "order": 593,
+   "label": "UseAttachmentBottom"
+  },
+  "useAttachmentTop": {
+   "map": "player",
+   "order": 594,
+   "label": "UseAttachmentTop"
+  },
+  "downedRevivalRequest": {
+   "map": "player",
+   "order": 595,
+   "label": "DownedRevivalRequest"
+  },
+  "toggle_flashlight": {
+   "map": "player",
+   "order": 596,
+   "label": "Toggle flashlight"
+  },
+  "combathealtarget": {
+   "map": "player",
+   "order": 597,
+   "label": "Combathealtarget"
+  },
+  "toggleEquipHelmet": {
+   "map": "player",
+   "order": 598,
+   "label": "ToggleEquipHelmet"
+  },
+  "toggleAttachHelmet": {
+   "map": "player",
+   "order": 599,
+   "label": "ToggleAttachHelmet"
+  },
+  "toggleHelmetState": {
+   "map": "player",
+   "order": 600,
+   "label": "ToggleHelmetState"
+  },
+  "visor_next_mode": {
+   "map": "player",
+   "order": 601,
+   "label": "Visor next mode"
+  },
+  "visor_prev_mode": {
+   "map": "player",
+   "order": 602,
+   "label": "Visor prev mode"
+  },
+  "selectitem": {
+   "map": "player",
+   "order": 603,
+   "label": "Selectitem"
+  },
+  "cancelselect": {
+   "map": "player",
+   "order": 604,
+   "label": "Cancelselect"
+  },
+  "thirdperson": {
+   "map": "player",
+   "order": 605,
+   "label": "Thirdperson"
+  },
+  "toggle_cursor_input": {
+   "map": "player",
+   "order": 606,
+   "label": "Toggle cursor input"
+  },
+  "free_thirdperson_camera": {
+   "map": "player",
+   "order": 607,
+   "label": "Free thirdperson camera"
+  },
+  "pan_thirdperson_up": {
+   "map": "player",
+   "order": 608,
+   "label": "Pan thirdperson up"
+  },
+  "pan_thirdperson_down": {
+   "map": "player",
+   "order": 609,
+   "label": "Pan thirdperson down"
+  },
+  "zoom_out": {
+   "map": "player",
+   "order": 610,
+   "label": "Zoom out"
+  },
+  "zoom_in": {
+   "map": "player",
+   "order": 611,
+   "label": "Zoom in"
+  },
+  "break_conversation_effects": {
+   "map": "player",
+   "order": 612,
+   "label": "Break conversation effects"
+  },
+  "hmd_rotateyaw": {
+   "map": "player",
+   "order": 613,
+   "label": "Hmd rotateyaw"
+  },
+  "hmd_rotatepitch": {
+   "map": "player",
+   "order": 614,
+   "label": "Hmd rotatepitch"
+  },
+  "hmd_rotateroll": {
+   "map": "player",
+   "order": 615,
+   "label": "Hmd rotateroll"
+  },
+  "ship_recall": {
+   "map": "player",
+   "order": 616,
+   "label": "Ship recall"
+  },
+  "pl_hud_open_scoreboard": {
+   "map": "player",
+   "order": 617,
+   "label": "Pl HUD open scoreboard"
+  },
+  "pl_hud_confirm": {
+   "map": "player",
+   "order": 618,
+   "label": "Pl HUD confirm"
+  },
+  "ar_mode_scroll_action_up": {
+   "map": "player",
+   "order": 619,
+   "label": "Ar mode scroll action up"
+  },
+  "ar_mode_scroll_action_down": {
+   "map": "player",
+   "order": 620,
+   "label": "Ar mode scroll action down"
+  },
+  "shop_camera_zoom_in": {
+   "map": "player",
+   "order": 621,
+   "label": "Shop camera zoom in"
+  },
+  "shop_camera_zoom_out": {
+   "map": "player",
+   "order": 622,
+   "label": "Shop camera zoom out"
+  },
+  "shop_camera_mouseyaw": {
+   "map": "player",
+   "order": 623,
+   "label": "Shop camera mouseyaw"
+  },
+  "shop_camera_mousepitch": {
+   "map": "player",
+   "order": 624,
+   "label": "Shop camera mousepitch"
+  },
+  "dismiss_corpse_marker": {
+   "map": "player",
+   "order": 625,
+   "label": "Dismiss corpse marker"
+  },
+  "consume": {
+   "map": "player",
+   "order": 626,
+   "label": "Consume"
+  },
+  "port_modification_select": {
+   "map": "player",
+   "order": 627,
+   "label": "Port modification select"
+  },
+  "force_respawn": {
+   "map": "player",
+   "order": 628,
+   "label": "Force respawn"
+  },
+  "pc_conversation_option_up": {
+   "map": "player",
+   "order": 629,
+   "label": "Conversation option up"
+  },
+  "pc_conversation_option_down": {
+   "map": "player",
+   "order": 630,
+   "label": "Conversation option down"
+  },
+  "pc_conversation_option_select": {
+   "map": "player",
+   "order": 631,
+   "label": "Conversation option select"
+  },
+  "prone_rollleft": {
+   "map": "prone",
+   "order": 632,
+   "label": "Prone rollleft"
+  },
+  "prone_rollright": {
+   "map": "prone",
+   "order": 633,
+   "label": "Prone rollright"
+  },
+  "mapui_pan_left": {
+   "map": "mapui",
+   "order": 634,
+   "label": "Mapui pan left"
+  },
+  "mapui_pan_right": {
+   "map": "mapui",
+   "order": 635,
+   "label": "Mapui pan right"
+  },
+  "mapui_pan_forward": {
+   "map": "mapui",
+   "order": 636,
+   "label": "Mapui pan forward"
+  },
+  "mapui_pan_back": {
+   "map": "mapui",
+   "order": 637,
+   "label": "Mapui pan previous"
+  },
+  "mapui_pan_up": {
+   "map": "mapui",
+   "order": 638,
+   "label": "Mapui pan up"
+  },
+  "mapui_pan_down": {
+   "map": "mapui",
+   "order": 639,
+   "label": "Mapui pan down"
+  },
+  "mapui_cycle_section_forward": {
+   "map": "mapui",
+   "order": 640,
+   "label": "Mapui cycle section forward"
+  },
+  "mapui_cycle_section_backward": {
+   "map": "mapui",
+   "order": 641,
+   "label": "Mapui cycle section backward"
+  },
+  "mapui_cycle_zone_forward": {
+   "map": "mapui",
+   "order": 642,
+   "label": "Mapui cycle zone forward"
+  },
+  "mapui_cycle_zone_backward": {
+   "map": "mapui",
+   "order": 643,
+   "label": "Mapui cycle zone backward"
+  },
+  "mapui_action_planroute": {
+   "map": "mapui",
+   "order": 644,
+   "label": "Mapui action planroute"
+  },
+  "mapui_action_clearroute": {
+   "map": "mapui",
+   "order": 645,
+   "label": "Mapui action clearroute"
+  },
+  "mapui_action_togglepin": {
+   "map": "mapui",
+   "order": 646,
+   "label": "Mapui action togglepin"
+  },
+  "mapui_action_mylocation": {
+   "map": "mapui",
+   "order": 647,
+   "label": "Mapui action mylocation"
+  },
+  "mapui_action_toggle_view_entire_zone": {
+   "map": "mapui",
+   "order": 648,
+   "label": "Mapui action toggle view entire zone"
+  },
+  "mapui_action_toggleQTActions": {
+   "map": "mapui",
+   "order": 649,
+   "label": "Mapui action toggleQTActions"
+  },
+  "mapui_action_goto_selection": {
+   "map": "mapui",
+   "order": 650,
+   "label": "Mapui action goto selection"
+  },
+  "mapui_action_step_back": {
+   "map": "mapui",
+   "order": 651,
+   "label": "Mapui action step previous"
+  },
+  "mapui_action_goto_localmap": {
+   "map": "mapui",
+   "order": 652,
+   "label": "Mapui action goto localmap"
+  },
+  "hacking_minigame_debug_toggle_command_input": {
+   "map": "hacking",
+   "order": 653,
+   "label": "Hacking minigame debug toggle command input"
+  },
+  "hacking_minigame_debug_mouse_x": {
+   "map": "hacking",
+   "order": 654,
+   "label": "Hacking minigame debug mouse x"
+  },
+  "hacking_minigame_debug_mouse_y": {
+   "map": "hacking",
+   "order": 655,
+   "label": "Hacking minigame debug mouse y"
+  },
+  "hacking_minigame_mouse_lmb": {
+   "map": "hacking",
+   "order": 656,
+   "label": "Hacking minigame mouse left click"
+  },
+  "hacking_minigame_mouse_rmb": {
+   "map": "hacking",
+   "order": 657,
+   "label": "Hacking minigame mouse right click"
+  },
+  "hacking_minigame_abort": {
+   "map": "hacking",
+   "order": 658,
+   "label": "Hacking minigame abort"
+  },
+  "hacking_minigame_help_window_toggle": {
+   "map": "hacking",
+   "order": 659,
+   "label": "Hacking minigame help window toggle"
+  },
+  "hacking_minigame_camera_control": {
+   "map": "hacking",
+   "order": 660,
+   "label": "Hacking minigame camera control"
+  },
+  "hacking_minigame_camera_x": {
+   "map": "hacking",
+   "order": 661,
+   "label": "Hacking minigame camera x"
+  },
+  "hacking_minigame_camera_y": {
+   "map": "hacking",
+   "order": 662,
+   "label": "Hacking minigame camera y"
+  },
+  "hacking_minigame_movement_up": {
+   "map": "hacking",
+   "order": 663,
+   "label": "Hacking minigame movement up"
+  },
+  "hacking_minigame_movement_down": {
+   "map": "hacking",
+   "order": 664,
+   "label": "Hacking minigame movement down"
+  },
+  "hacking_minigame_movement_left": {
+   "map": "hacking",
+   "order": 665,
+   "label": "Hacking minigame movement left"
+  },
+  "hacking_minigame_movement_right": {
+   "map": "hacking",
+   "order": 666,
+   "label": "Hacking minigame movement right"
+  },
+  "hacking_minigame_swap_rotate_cw": {
+   "map": "hacking",
+   "order": 667,
+   "label": "Hacking minigame swap rotate cw"
+  },
+  "hacking_minigame_swap_rotate_ccw": {
+   "map": "hacking",
+   "order": 668,
+   "label": "Hacking minigame swap rotate ccw"
+  },
+  "hacking_minigame_ability_inject": {
+   "map": "hacking",
+   "order": 669,
+   "label": "Hacking minigame ability inject"
+  },
+  "hacking_minigame_ability_ping": {
+   "map": "hacking",
+   "order": 670,
+   "label": "Hacking minigame ability ping"
+  },
+  "hacking_minigame_ability_slowdown": {
+   "map": "hacking",
+   "order": 671,
+   "label": "Hacking minigame ability slowdown"
+  },
+  "hacking_minigame_ability_swap": {
+   "map": "hacking",
+   "order": 672,
+   "label": "Hacking minigame ability swap"
+  },
+  "hacking_minigame_ability_wraparound": {
+   "map": "hacking",
+   "order": 673,
+   "label": "Hacking minigame ability wraparound"
+  },
+  "hacking_minigame_cycle_input_mode": {
+   "map": "hacking",
+   "order": 674,
+   "label": "Hacking minigame cycle input mode"
+  },
+  "tractor_beam_increase_distance": {
+   "map": "tractor_beam",
+   "order": 675,
+   "label": "Tractor beam increase distance"
+  },
+  "tractor_beam_decrease_distance": {
+   "map": "tractor_beam",
+   "order": 676,
+   "label": "Tractor beam decrease distance"
+  },
+  "tractor_beam_rotate": {
+   "map": "tractor_beam",
+   "order": 677,
+   "label": "Tractor beam rotate"
+  },
+  "tractor_beam_rotate_x": {
+   "map": "tractor_beam",
+   "order": 678,
+   "label": "Tractor beam rotate x"
+  },
+  "tractor_beam_rotate_y": {
+   "map": "tractor_beam",
+   "order": 679,
+   "label": "Tractor beam rotate y"
+  },
+  "tractor_beam_rotate_z_up": {
+   "map": "tractor_beam",
+   "order": 680,
+   "label": "Tractor beam rotate z up"
+  },
+  "tractor_beam_rotate_z_down": {
+   "map": "tractor_beam",
+   "order": 681,
+   "label": "Tractor beam rotate z down"
+  },
+  "tractor_beam_detach": {
+   "map": "tractor_beam",
+   "order": 682,
+   "label": "Tractor beam detach"
+  },
+  "tractor_beam_throw": {
+   "map": "tractor_beam",
+   "order": 683,
+   "label": "Tractor beam throw"
+  },
+  "tractor_beam_reset_rotation": {
+   "map": "tractor_beam",
+   "order": 684,
+   "label": "Tractor beam reset rotation"
+  },
+  "weapon_change_mining_throttle": {
+   "map": "mining",
+   "order": 685,
+   "label": "Weapon change mining throttle"
+  },
+  "incapacitatedRespawn": {
+   "map": "incapacitated",
+   "order": 686,
+   "label": "IncapacitatedRespawn"
+  },
+  "eva_view_yaw_left": {
+   "map": "zero_gravity_eva",
+   "order": 687,
+   "label": "EVA view yaw left"
+  },
+  "eva_view_yaw_right": {
+   "map": "zero_gravity_eva",
+   "order": 688,
+   "label": "EVA view yaw right"
+  },
+  "eva_view_yaw": {
+   "map": "zero_gravity_eva",
+   "order": 689,
+   "label": "EVA view yaw"
+  },
+  "eva_view_yaw_mouse": {
+   "map": "zero_gravity_eva",
+   "order": 690,
+   "label": "EVA view yaw mouse"
+  },
+  "eva_view_pitch_up": {
+   "map": "zero_gravity_eva",
+   "order": 691,
+   "label": "EVA view pitch up"
+  },
+  "eva_view_pitch_down": {
+   "map": "zero_gravity_eva",
+   "order": 692,
+   "label": "EVA view pitch down"
+  },
+  "eva_view_pitch": {
+   "map": "zero_gravity_eva",
+   "order": 693,
+   "label": "EVA view pitch"
+  },
+  "eva_view_pitch_mouse": {
+   "map": "zero_gravity_eva",
+   "order": 694,
+   "label": "EVA view pitch mouse"
+  },
+  "eva_roll_left": {
+   "map": "zero_gravity_eva",
+   "order": 695,
+   "label": "EVA roll left"
+  },
+  "eva_roll_right": {
+   "map": "zero_gravity_eva",
+   "order": 696,
+   "label": "EVA roll right"
+  },
+  "eva_roll": {
+   "map": "zero_gravity_eva",
+   "order": 697,
+   "label": "EVA roll"
+  },
+  "eva_strafe_up": {
+   "map": "zero_gravity_eva",
+   "order": 698,
+   "label": "EVA strafe up"
+  },
+  "eva_strafe_down": {
+   "map": "zero_gravity_eva",
+   "order": 699,
+   "label": "EVA strafe down"
+  },
+  "eva_strafe_vertical": {
+   "map": "zero_gravity_eva",
+   "order": 700,
+   "label": "EVA strafe vertical"
+  },
+  "eva_strafe_left": {
+   "map": "zero_gravity_eva",
+   "order": 701,
+   "label": "EVA strafe left"
+  },
+  "eva_strafe_right": {
+   "map": "zero_gravity_eva",
+   "order": 702,
+   "label": "EVA strafe right"
+  },
+  "eva_strafe_lateral": {
+   "map": "zero_gravity_eva",
+   "order": 703,
+   "label": "EVA strafe lateral"
+  },
+  "eva_strafe_forward": {
+   "map": "zero_gravity_eva",
+   "order": 704,
+   "label": "EVA strafe forward"
+  },
+  "eva_strafe_back": {
+   "map": "zero_gravity_eva",
+   "order": 705,
+   "label": "EVA strafe previous"
+  },
+  "eva_strafe_longitudinal": {
+   "map": "zero_gravity_eva",
+   "order": 706,
+   "label": "EVA strafe longitudinal"
+  },
+  "eva_brake": {
+   "map": "zero_gravity_eva",
+   "order": 707,
+   "label": "EVA brake"
+  },
+  "eva_boost": {
+   "map": "zero_gravity_eva",
+   "order": 708,
+   "label": "EVA boost"
+  },
+  "eva_toggle_headlook_mode": {
+   "map": "zero_gravity_eva",
+   "order": 709,
+   "label": "EVA toggle headlook mode"
+  },
+  "zgt_launch": {
+   "map": "zero_gravity_traversal",
+   "order": 710,
+   "label": "Zgt launch"
+  },
+  "zgt_detach": {
+   "map": "zero_gravity_traversal",
+   "order": 711,
+   "label": "Zgt detach"
+  },
+  "zgt_roll_left": {
+   "map": "zero_gravity_traversal",
+   "order": 712,
+   "label": "Zgt roll left"
+  },
+  "zgt_roll_right": {
+   "map": "zero_gravity_traversal",
+   "order": 713,
+   "label": "Zgt roll right"
+  },
+  "v_horn": {
+   "map": "vehicle_general",
+   "order": 714,
+   "label": "Horn"
+  },
+  "v_toggle_cursor_input": {
+   "map": "vehicle_general",
+   "order": 715,
+   "label": "Toggle cursor input"
+  },
+  "v_move_forward": {
+   "map": "vehicle_driver",
+   "order": 716,
+   "label": "Move forward"
+  },
+  "v_move_back": {
+   "map": "vehicle_driver",
+   "order": 717,
+   "label": "Move previous"
+  },
+  "v_move": {
+   "map": "vehicle_driver",
+   "order": 718,
+   "label": "Move"
+  },
+  "v_brake": {
+   "map": "vehicle_driver",
+   "order": 719,
+   "label": "Brake"
+  },
+  "v_boost": {
+   "map": "vehicle_driver",
+   "order": 720,
+   "label": "Boost"
+  },
+  "v_mgv_switch_brake_on_idle": {
+   "map": "vehicle_driver",
+   "order": 721,
+   "label": "Mgv switch brake on idle"
+  },
+  "v_IFCS_A": {
+   "map": "IFCS_controls",
+   "order": 722,
+   "label": "IFCS A"
+  },
+  "v_IFCS_B": {
+   "map": "IFCS_controls",
+   "order": 723,
+   "label": "IFCS B"
+  },
+  "v_IFCS_X": {
+   "map": "IFCS_controls",
+   "order": 724,
+   "label": "IFCS X"
+  },
+  "v_IFCS_Y": {
+   "map": "IFCS_controls",
+   "order": 725,
+   "label": "IFCS Y"
+  },
+  "spectate_next_target": {
+   "map": "spectator",
+   "order": 726,
+   "label": "Spectate next target"
+  },
+  "spectate_prev_target": {
+   "map": "spectator",
+   "order": 727,
+   "label": "Spectate prev target"
+  },
+  "spectate_toggle_lock_target": {
+   "map": "spectator",
+   "order": 728,
+   "label": "Spectate toggle lock target"
+  },
+  "spectate_zoom": {
+   "map": "spectator",
+   "order": 729,
+   "label": "Spectate zoom"
+  },
+  "spectate_zoom_in": {
+   "map": "spectator",
+   "order": 730,
+   "label": "Spectate zoom in"
+  },
+  "spectate_zoom_out": {
+   "map": "spectator",
+   "order": 731,
+   "label": "Spectate zoom out"
+  },
+  "spectate_rotateyaw_mouse": {
+   "map": "spectator",
+   "order": 732,
+   "label": "Spectate rotateyaw mouse"
+  },
+  "spectate_rotatepitch_mouse": {
+   "map": "spectator",
+   "order": 733,
+   "label": "Spectate rotatepitch mouse"
+  },
+  "spectate_rotateyaw": {
+   "map": "spectator",
+   "order": 734,
+   "label": "Spectate rotateyaw"
+  },
+  "spectate_rotatepitch": {
+   "map": "spectator",
+   "order": 735,
+   "label": "Spectate rotatepitch"
+  },
+  "spectate_toggle_hud": {
+   "map": "spectator",
+   "order": 736,
+   "label": "Spectate toggle HUD"
+  },
+  "spectate_gen_nextcamera": {
+   "map": "spectator",
+   "order": 737,
+   "label": "Spectate gen nextcamera"
+  },
+  "spectate_gen_nextmode": {
+   "map": "spectator",
+   "order": 738,
+   "label": "Spectate gen nextmode"
+  },
+  "spectate_gen_prevmode": {
+   "map": "spectator",
+   "order": 739,
+   "label": "Spectate gen prevmode"
+  },
+  "spectate_moveleft": {
+   "map": "spectator",
+   "order": 740,
+   "label": "Spectate moveleft"
+  },
+  "spectate_moveright": {
+   "map": "spectator",
+   "order": 741,
+   "label": "Spectate moveright"
+  },
+  "spectate_moveforward": {
+   "map": "spectator",
+   "order": 742,
+   "label": "Spectate moveforward"
+  },
+  "spectate_moveback": {
+   "map": "spectator",
+   "order": 743,
+   "label": "Spectate moveback"
+  },
+  "spectate_moveup": {
+   "map": "spectator",
+   "order": 744,
+   "label": "Spectate moveup"
+  },
+  "spectate_movedown": {
+   "map": "spectator",
+   "order": 745,
+   "label": "Spectate movedown"
+  },
+  "spectate_freecam_sprint": {
+   "map": "spectator",
+   "order": 746,
+   "label": "Spectate freecam sprint"
+  },
+  "spectate_toggle_freecam": {
+   "map": "spectator",
+   "order": 747,
+   "label": "Spectate toggle freecam"
+  },
+  "spectate_toggle_thirdperson": {
+   "map": "spectator",
+   "order": 748,
+   "label": "Spectate toggle thirdperson"
+  },
+  "spectate_roll_left": {
+   "map": "spectator",
+   "order": 749,
+   "label": "Spectate roll left"
+  },
+  "spectate_roll_right": {
+   "map": "spectator",
+   "order": 750,
+   "label": "Spectate roll right"
+  },
+  "spectate_speed_increment": {
+   "map": "spectator",
+   "order": 751,
+   "label": "Spectate speed increment"
+  },
+  "spectate_speed_decrement": {
+   "map": "spectator",
+   "order": 752,
+   "label": "Spectate speed decrement"
+  },
+  "spectate_free_look": {
+   "map": "spectator",
+   "order": 753,
+   "label": "Spectate free look"
+  },
+  "skip_cutscene": {
+   "map": "default",
+   "order": 754,
+   "label": "Skip cutscene"
+  },
+  "cam_toggle_cinematic": {
+   "map": "default",
+   "order": 755,
+   "label": "Cam toggle cinematic"
+  },
+  "objectives": {
+   "map": "default",
+   "order": 756,
+   "label": "Objectives"
+  },
+  "toggle_trackview": {
+   "map": "default",
+   "order": 757,
+   "label": "Toggle trackview"
+  },
+  "toggle_action_profile": {
+   "map": "default",
+   "order": 758,
+   "label": "Toggle action profile"
+  },
+  "respawn": {
+   "map": "default",
+   "order": 759,
+   "label": "Respawn"
+  },
+  "retry": {
+   "map": "default",
+   "order": 760,
+   "label": "Retry"
+  },
+  "ready": {
+   "map": "default",
+   "order": 761,
+   "label": "Ready"
+  },
+  "pl_exit": {
+   "map": "default",
+   "order": 762,
+   "label": "Pl exit"
+  },
+  "flymode": {
+   "map": "default",
+   "order": 763,
+   "label": "Flymode"
+  },
+  "flymode_strafe_up": {
+   "map": "default",
+   "order": 764,
+   "label": "Flymode strafe up"
+  },
+  "flymode_strafe_down": {
+   "map": "default",
+   "order": 765,
+   "label": "Flymode strafe down"
+  },
+  "flymode_roll_left": {
+   "map": "default",
+   "order": 766,
+   "label": "Flymode roll left"
+  },
+  "flymode_roll_right": {
+   "map": "default",
+   "order": 767,
+   "label": "Flymode roll right"
+  },
+  "ui_toggle_pause": {
+   "map": "default",
+   "order": 768,
+   "label": "Toggle pause"
+  },
+  "ui_click": {
+   "map": "default",
+   "order": 769,
+   "label": "Click"
+  },
+  "ui_back": {
+   "map": "default",
+   "order": 770,
+   "label": "Previous"
+  },
+  "ui_up": {
+   "map": "default",
+   "order": 771,
+   "label": "Up"
+  },
+  "ui_down": {
+   "map": "default",
+   "order": 772,
+   "label": "Down"
+  },
+  "ui_left": {
+   "map": "default",
+   "order": 773,
+   "label": "Left"
+  },
+  "ui_right": {
+   "map": "default",
+   "order": 774,
+   "label": "Right"
+  },
+  "ui_select": {
+   "map": "default",
+   "order": 775,
+   "label": "Select"
+  },
+  "ui_secondary_select": {
+   "map": "default",
+   "order": 776,
+   "label": "Secondary select"
+  },
+  "ui_radialmenu_pageleft": {
+   "map": "default",
+   "order": 777,
+   "label": "Radialmenu pageleft"
+  },
+  "ui_radialmenu_pageright": {
+   "map": "default",
+   "order": 778,
+   "label": "Radialmenu pageright"
+  },
+  "ui_confirm": {
+   "map": "default",
+   "order": 779,
+   "label": "Confirm"
+  },
+  "ui_reset": {
+   "map": "default",
+   "order": 780,
+   "label": "Reset"
+  },
+  "ui_skip_video": {
+   "map": "default",
+   "order": 781,
+   "label": "Skip video"
+  },
+  "ui_hide_hint": {
+   "map": "default",
+   "order": 782,
+   "label": "Hide hint"
+  },
+  "ui_primaryTab_increment": {
+   "map": "default",
+   "order": 783,
+   "label": "PrimaryTab increment"
+  },
+  "ui_primaryTab_decrement": {
+   "map": "default",
+   "order": 784,
+   "label": "PrimaryTab decrement"
+  },
+  "ui_secondaryTab_increment": {
+   "map": "default",
+   "order": 785,
+   "label": "SecondaryTab increment"
+  },
+  "ui_secondaryTab_decrement": {
+   "map": "default",
+   "order": 786,
+   "label": "SecondaryTab decrement"
+  },
+  "ui_focus_increment": {
+   "map": "default",
+   "order": 787,
+   "label": "Focus increment"
+  },
+  "ui_focus_decrement": {
+   "map": "default",
+   "order": 788,
+   "label": "Focus decrement"
+  },
+  "flashui_mouse": {
+   "map": "default",
+   "order": 789,
+   "label": "Flashui mouse"
+  },
+  "flashui_return": {
+   "map": "default",
+   "order": 790,
+   "label": "Flashui return"
+  },
+  "flashui_backspace": {
+   "map": "default",
+   "order": 791,
+   "label": "Flashui backspace"
+  },
+  "flashui_spacebar": {
+   "map": "default",
+   "order": 792,
+   "label": "Flashui spacebar"
+  },
+  "flashui_tab": {
+   "map": "default",
+   "order": 793,
+   "label": "Flashui tab"
+  },
+  "flashui_kp_2": {
+   "map": "default",
+   "order": 794,
+   "label": "Flashui kp 2"
+  },
+  "flashui_kp_3": {
+   "map": "default",
+   "order": 795,
+   "label": "Flashui kp 3"
+  },
+  "flashui_kp_4": {
+   "map": "default",
+   "order": 796,
+   "label": "Flashui kp 4"
+  },
+  "flashui_kp_7": {
+   "map": "default",
+   "order": 797,
+   "label": "Flashui kp 7"
+  },
+  "flashui_up": {
+   "map": "default",
+   "order": 798,
+   "label": "Flashui up"
+  },
+  "flashui_down": {
+   "map": "default",
+   "order": 799,
+   "label": "Flashui down"
+  },
+  "flashui_left": {
+   "map": "default",
+   "order": 800,
+   "label": "Flashui left"
+  },
+  "flashui_right": {
+   "map": "default",
+   "order": 801,
+   "label": "Flashui right"
+  },
+  "notification_accept": {
+   "map": "default",
+   "order": 802,
+   "label": "Notification accept"
+  },
+  "notification_decline": {
+   "map": "default",
+   "order": 803,
+   "label": "Notification decline"
+  },
+  "toggle_contact": {
+   "map": "default",
+   "order": 804,
+   "label": "Toggle contact"
+  },
+  "toggle_chat": {
+   "map": "default",
+   "order": 805,
+   "label": "Toggle chat"
+  },
+  "cycle_chat_lobby": {
+   "map": "default",
+   "order": 806,
+   "label": "Cycle chat lobby"
+  },
+  "focus_on_chat_textinput": {
+   "map": "default",
+   "order": 807,
+   "label": "Focus on chat textinput"
+  },
+  "ui_copy": {
+   "map": "default",
+   "order": 808,
+   "label": "Copy"
+  },
+  "ui_cut": {
+   "map": "default",
+   "order": 809,
+   "label": "Cut"
+  },
+  "ui_paste": {
+   "map": "default",
+   "order": 810,
+   "label": "Paste"
+  },
+  "ui_textfield_enter": {
+   "map": "ui_textfield",
+   "order": 811,
+   "label": "Textfield enter"
+  },
+  "ui_textfield_backspace": {
+   "map": "ui_textfield",
+   "order": 812,
+   "label": "Textfield backspace"
+  },
+  "ui_textfield_arrow_up": {
+   "map": "ui_textfield",
+   "order": 813,
+   "label": "Textfield arrow up"
+  },
+  "ui_textfield_arrow_down": {
+   "map": "ui_textfield",
+   "order": 814,
+   "label": "Textfield arrow down"
+  },
+  "ui_textfield_arrow_left": {
+   "map": "ui_textfield",
+   "order": 815,
+   "label": "Textfield arrow left"
+  },
+  "ui_textfield_arrow_right": {
+   "map": "ui_textfield",
+   "order": 816,
+   "label": "Textfield arrow right"
+  },
+  "ui_notification_accept": {
+   "map": "ui_notification",
+   "order": 817,
+   "label": "Notification accept"
+  },
+  "ui_notification_decline": {
+   "map": "ui_notification",
+   "order": 818,
+   "label": "Notification decline"
+  },
+  "ui_notification_ignore": {
+   "map": "ui_notification",
+   "order": 819,
+   "label": "Notification ignore"
+  },
+  "emote_cs_forward": {
+   "map": "player_emotes",
+   "order": 820,
+   "label": "Emote cs forward"
+  },
+  "emote_cs_left": {
+   "map": "player_emotes",
+   "order": 821,
+   "label": "Emote cs left"
+  },
+  "emote_cs_right": {
+   "map": "player_emotes",
+   "order": 822,
+   "label": "Emote cs right"
+  },
+  "emote_cs_stop": {
+   "map": "player_emotes",
+   "order": 823,
+   "label": "Emote cs stop"
+  },
+  "emote_cs_yes": {
+   "map": "player_emotes",
+   "order": 824,
+   "label": "Emote cs yes"
+  },
+  "emote_cs_no": {
+   "map": "player_emotes",
+   "order": 825,
+   "label": "Emote cs no"
+  },
+  "emote_agree": {
+   "map": "player_emotes",
+   "order": 826,
+   "label": "Emote agree"
+  },
+  "emote_angry": {
+   "map": "player_emotes",
+   "order": 827,
+   "label": "Emote angry"
+  },
+  "emote_atease": {
+   "map": "player_emotes",
+   "order": 828,
+   "label": "Emote atease"
+  },
+  "emote_attention": {
+   "map": "player_emotes",
+   "order": 829,
+   "label": "Emote attention"
+  },
+  "emote_blah": {
+   "map": "player_emotes",
+   "order": 830,
+   "label": "Emote blah"
+  },
+  "emote_bored": {
+   "map": "player_emotes",
+   "order": 831,
+   "label": "Emote bored"
+  },
+  "emote_bow": {
+   "map": "player_emotes",
+   "order": 832,
+   "label": "Emote bow"
+  },
+  "emote_burp": {
+   "map": "player_emotes",
+   "order": 833,
+   "label": "Emote burp"
+  },
+  "emote_cheer": {
+   "map": "player_emotes",
+   "order": 834,
+   "label": "Emote cheer"
+  },
+  "emote_chicken": {
+   "map": "player_emotes",
+   "order": 835,
+   "label": "Emote chicken"
+  },
+  "emote_clap": {
+   "map": "player_emotes",
+   "order": 836,
+   "label": "Emote clap"
+  },
+  "emote_come": {
+   "map": "player_emotes",
+   "order": 837,
+   "label": "Emote come"
+  },
+  "emote_cry": {
+   "map": "player_emotes",
+   "order": 838,
+   "label": "Emote cry"
+  },
+  "emote_dance": {
+   "map": "player_emotes",
+   "order": 839,
+   "label": "Emote dance"
+  },
+  "emote_disagree": {
+   "map": "player_emotes",
+   "order": 840,
+   "label": "Emote disagree"
+  },
+  "emote_failure": {
+   "map": "player_emotes",
+   "order": 841,
+   "label": "Emote failure"
+  },
+  "emote_flex": {
+   "map": "player_emotes",
+   "order": 842,
+   "label": "Emote flex"
+  },
+  "emote_flirt": {
+   "map": "player_emotes",
+   "order": 843,
+   "label": "Emote flirt"
+  },
+  "emote_gasp": {
+   "map": "player_emotes",
+   "order": 844,
+   "label": "Emote gasp"
+  },
+  "emote_gloat": {
+   "map": "player_emotes",
+   "order": 845,
+   "label": "Emote gloat"
+  },
+  "emote_greet": {
+   "map": "player_emotes",
+   "order": 846,
+   "label": "Emote greet"
+  },
+  "emote_laugh": {
+   "map": "player_emotes",
+   "order": 847,
+   "label": "Emote laugh"
+  },
+  "emote_launch": {
+   "map": "player_emotes",
+   "order": 848,
+   "label": "Emote launch"
+  },
+  "emote_point": {
+   "map": "player_emotes",
+   "order": 849,
+   "label": "Emote point"
+  },
+  "emote_rude": {
+   "map": "player_emotes",
+   "order": 850,
+   "label": "Emote rude"
+  },
+  "emote_salute": {
+   "map": "player_emotes",
+   "order": 851,
+   "label": "Emote salute"
+  },
+  "emote_sit": {
+   "map": "player_emotes",
+   "order": 852,
+   "label": "Emote sit"
+  },
+  "emote_sleep": {
+   "map": "player_emotes",
+   "order": 853,
+   "label": "Emote sleep"
+  },
+  "emote_smell": {
+   "map": "player_emotes",
+   "order": 854,
+   "label": "Emote smell"
+  },
+  "emote_taunt": {
+   "map": "player_emotes",
+   "order": 855,
+   "label": "Emote taunt"
+  },
+  "emote_threaten": {
+   "map": "player_emotes",
+   "order": 856,
+   "label": "Emote threaten"
+  },
+  "emote_wait": {
+   "map": "player_emotes",
+   "order": 857,
+   "label": "Emote wait"
+  },
+  "emote_wave": {
+   "map": "player_emotes",
+   "order": 858,
+   "label": "Emote wave"
+  },
+  "emote_whistle": {
+   "map": "player_emotes",
+   "order": 859,
+   "label": "Emote whistle"
+  },
+  "hmd_toggle": {
+   "map": "player_input_optical_tracking",
+   "order": 860,
+   "label": "Hmd toggle"
+  },
+  "hmd_recenter": {
+   "map": "player_input_optical_tracking",
+   "order": 861,
+   "label": "Hmd recenter"
+  },
+  "hmd_theater_mode_toggle": {
+   "map": "player_input_optical_tracking",
+   "order": 862,
+   "label": "Hmd theater mode toggle"
+  },
+  "hmd_lens_display_toggle": {
+   "map": "player_input_optical_tracking",
+   "order": 863,
+   "label": "Hmd lens display toggle"
+  },
+  "headtrack_enabled": {
+   "map": "player_input_optical_tracking",
+   "order": 864,
+   "label": "Headtrack enabled"
+  },
+  "headtrack_hold": {
+   "map": "player_input_optical_tracking",
+   "order": 865,
+   "label": "Headtrack hold"
+  },
+  "headtrack_recenter_device": {
+   "map": "player_input_optical_tracking",
+   "order": 866,
+   "label": "Headtrack recenter device"
+  },
+  "headtrack_camera_enabled": {
+   "map": "player_input_optical_tracking",
+   "order": 867,
+   "label": "Headtrack camera enabled"
+  },
+  "foip_pushtotalk": {
+   "map": "player_input_optical_tracking",
+   "order": 868,
+   "label": "Pushtotalk"
+  },
+  "foip_pushtotalk_proximity": {
+   "map": "player_input_optical_tracking",
+   "order": 869,
+   "label": "Pushtotalk proximity"
+  },
+  "foip_viewownplayer": {
+   "map": "player_input_optical_tracking",
+   "order": 870,
+   "label": "Viewownplayer"
+  },
+  "foip_recalibrate": {
+   "map": "player_input_optical_tracking",
+   "order": 871,
+   "label": "Recalibrate"
+  },
+  "foip_cyclechannel": {
+   "map": "player_input_optical_tracking",
+   "order": 872,
+   "label": "Cyclechannel"
+  },
+  "pc_item_primary": {
+   "map": "player_choice",
+   "order": 873,
+   "label": "Item primary"
+  },
+  "pc_item_secondary": {
+   "map": "player_choice",
+   "order": 874,
+   "label": "Item secondary"
+  },
+  "pc_interaction_mode": {
+   "map": "player_choice",
+   "order": 875,
+   "label": "Interaction mode"
+  },
+  "pc_interaction_select": {
+   "map": "player_choice",
+   "order": 876,
+   "label": "Interaction select"
+  },
+  "pc_select": {
+   "map": "player_choice",
+   "order": 877,
+   "label": "Select"
+  },
+  "pc_focus": {
+   "map": "player_choice",
+   "order": 878,
+   "label": "Focus"
+  },
+  "pc_zoom_in": {
+   "map": "player_choice",
+   "order": 879,
+   "label": "Zoom in"
+  },
+  "pc_zoom_out": {
+   "map": "player_choice",
+   "order": 880,
+   "label": "Zoom out"
+  },
+  "pc_screen_focus_left": {
+   "map": "player_choice",
+   "order": 881,
+   "label": "Screen focus left"
+  },
+  "pc_screen_focus_right": {
+   "map": "player_choice",
+   "order": 882,
+   "label": "Screen focus right"
+  },
+  "pc_screen_focus_up": {
+   "map": "player_choice",
+   "order": 883,
+   "label": "Screen focus up"
+  },
+  "pc_screen_focus_down": {
+   "map": "player_choice",
+   "order": 884,
+   "label": "Screen focus down"
+  },
+  "pc_personal_thought": {
+   "map": "player_choice",
+   "order": 885,
+   "label": "Personal thought"
+  },
+  "pc_camera_orbit": {
+   "map": "player_choice",
+   "order": 886,
+   "label": "Camera orbit"
+  },
+  "pc_personal_back": {
+   "map": "player_choice",
+   "order": 887,
+   "label": "Personal previous"
+  },
+  "pc_ui_back": {
+   "map": "player_choice",
+   "order": 888,
+   "label": "UI previous"
+  },
+  "pc_pit_inventory": {
+   "map": "player_choice",
+   "order": 889,
+   "label": "Pit inventory"
+  },
+  "pc_pit_looting": {
+   "map": "player_choice",
+   "order": 890,
+   "label": "Pit looting"
+  },
+  "pc_pit_looting_toggle_view": {
+   "map": "player_choice",
+   "order": 891,
+   "label": "Pit looting toggle view"
+  },
+  "pc_pit_looting_toggle_weapon_attachments": {
+   "map": "player_choice",
+   "order": 892,
+   "label": "Pit looting toggle weapon attachments"
+  },
+  "pc_pit_item_unstown": {
+   "map": "player_choice",
+   "order": 893,
+   "label": "Pit item unstown"
+  },
+  "pc_pit_item_drop": {
+   "map": "player_choice",
+   "order": 894,
+   "label": "Pit item drop"
+  },
+  "pc_pit_empty_backpack": {
+   "map": "player_choice",
+   "order": 895,
+   "label": "Pit empty backpack"
+  },
+  "pc_pit_player_actions": {
+   "map": "player_choice",
+   "order": 896,
+   "label": "Pit player actions"
+  },
+  "pc_pit_emotes": {
+   "map": "player_choice",
+   "order": 897,
+   "label": "Pit emotes"
+  },
+  "pc_pit_ship_systems": {
+   "map": "player_choice",
+   "order": 898,
+   "label": "Pit ship systems"
+  },
+  "pc_pit_flight_systems": {
+   "map": "player_choice",
+   "order": 899,
+   "label": "Pit flight systems"
+  },
+  "pc_pit_vehicle_actions": {
+   "map": "player_choice",
+   "order": 900,
+   "label": "Pit vehicle actions"
+  },
+  "pc_pit_weapons_systems": {
+   "map": "player_choice",
+   "order": 901,
+   "label": "Pit weapons systems"
+  },
+  "pc_pit_remote_turrets": {
+   "map": "player_choice",
+   "order": 902,
+   "label": "Pit remote turrets"
+  },
+  "pc_pit_item_actions": {
+   "map": "player_choice",
+   "order": 903,
+   "label": "Pit item actions"
+  },
+  "pc_pit_weapon_selection": {
+   "map": "player_choice",
+   "order": 904,
+   "label": "Pit weapon selection"
+  },
+  "pc_pit_mobiglas_actions": {
+   "map": "player_choice",
+   "order": 905,
+   "label": "Pit mobiglas actions"
+  },
+  "pc_pit_miningmode_actions": {
+   "map": "player_choice",
+   "order": 906,
+   "label": "Pit miningmode actions"
+  },
+  "pc_qs_weapons_pit_primary": {
+   "map": "player_choice",
+   "order": 907,
+   "label": "Qs weapons pit primary"
+  },
+  "pc_qs_weapons_pit_secondary": {
+   "map": "player_choice",
+   "order": 908,
+   "label": "Qs weapons pit secondary"
+  },
+  "pc_qs_weapons_pit_sidearm": {
+   "map": "player_choice",
+   "order": 909,
+   "label": "Qs weapons pit sidearm"
+  },
+  "pc_qs_grenades": {
+   "map": "player_choice",
+   "order": 910,
+   "label": "Qs grenades"
+  },
+  "pc_qs_consumables": {
+   "map": "player_choice",
+   "order": 911,
+   "label": "Qs consumables"
+  },
+  "flycam_rotateyaw": {
+   "map": "flycam",
+   "order": 912,
+   "label": "Flycam rotateyaw"
+  },
+  "flycam_rotatepitch": {
+   "map": "flycam",
+   "order": 913,
+   "label": "Flycam rotatepitch"
+  },
+  "flycam_rotateyaw_mouse": {
+   "map": "flycam",
+   "order": 914,
+   "label": "Flycam rotateyaw mouse"
+  },
+  "flycam_rotatepitch_mouse": {
+   "map": "flycam",
+   "order": 915,
+   "label": "Flycam rotatepitch mouse"
+  },
+  "flycam_movey": {
+   "map": "flycam",
+   "order": 916,
+   "label": "Flycam movey"
+  },
+  "flycam_movefwd": {
+   "map": "flycam",
+   "order": 917,
+   "label": "Flycam movefwd"
+  },
+  "flycam_moveback": {
+   "map": "flycam",
+   "order": 918,
+   "label": "Flycam moveback"
+  },
+  "flycam_movex": {
+   "map": "flycam",
+   "order": 919,
+   "label": "Flycam movex"
+  },
+  "flycam_moveright": {
+   "map": "flycam",
+   "order": 920,
+   "label": "Flycam moveright"
+  },
+  "flycam_moveleft": {
+   "map": "flycam",
+   "order": 921,
+   "label": "Flycam moveleft"
+  },
+  "flycam_movez": {
+   "map": "flycam",
+   "order": 922,
+   "label": "Flycam movez"
+  },
+  "flycam_moveup": {
+   "map": "flycam",
+   "order": 923,
+   "label": "Flycam moveup"
+  },
+  "flycam_movedown": {
+   "map": "flycam",
+   "order": 924,
+   "label": "Flycam movedown"
+  },
+  "flycam_speedup": {
+   "map": "flycam",
+   "order": 925,
+   "label": "Flycam speedup"
+  },
+  "flycam_speeddown": {
+   "map": "flycam",
+   "order": 926,
+   "label": "Flycam speeddown"
+  },
+  "flycam_turbo": {
+   "map": "flycam",
+   "order": 927,
+   "label": "Flycam turbo"
+  },
+  "flycam_setpoint": {
+   "map": "flycam",
+   "order": 928,
+   "label": "Flycam setpoint"
+  },
+  "flycam_play": {
+   "map": "flycam",
+   "order": 929,
+   "label": "Flycam play"
+  },
+  "flycam_clear": {
+   "map": "flycam",
+   "order": 930,
+   "label": "Flycam clear"
+  },
+  "view_enable_camview_mode": {
+   "map": "view_director_mode",
+   "order": 931,
+   "label": "View enable camview mode"
+  },
+  "view_switch_to_alternative": {
+   "map": "view_director_mode",
+   "order": 932,
+   "label": "View switch to alternative"
+  },
+  "view_save_view_1": {
+   "map": "view_director_mode",
+   "order": 933,
+   "label": "View save view 1"
+  },
+  "view_save_view_2": {
+   "map": "view_director_mode",
+   "order": 934,
+   "label": "View save view 2"
+  },
+  "view_save_view_3": {
+   "map": "view_director_mode",
+   "order": 935,
+   "label": "View save view 3"
+  },
+  "view_save_view_4": {
+   "map": "view_director_mode",
+   "order": 936,
+   "label": "View save view 4"
+  },
+  "view_save_view_5": {
+   "map": "view_director_mode",
+   "order": 937,
+   "label": "View save view 5"
+  },
+  "view_save_view_6": {
+   "map": "view_director_mode",
+   "order": 938,
+   "label": "View save view 6"
+  },
+  "view_save_view_7": {
+   "map": "view_director_mode",
+   "order": 939,
+   "label": "View save view 7"
+  },
+  "view_save_view_8": {
+   "map": "view_director_mode",
+   "order": 940,
+   "label": "View save view 8"
+  },
+  "view_save_view_9": {
+   "map": "view_director_mode",
+   "order": 941,
+   "label": "View save view 9"
+  },
+  "view_load_view_1": {
+   "map": "view_director_mode",
+   "order": 942,
+   "label": "View load view 1"
+  },
+  "view_load_view_2": {
+   "map": "view_director_mode",
+   "order": 943,
+   "label": "View load view 2"
+  },
+  "view_load_view_3": {
+   "map": "view_director_mode",
+   "order": 944,
+   "label": "View load view 3"
+  },
+  "view_load_view_4": {
+   "map": "view_director_mode",
+   "order": 945,
+   "label": "View load view 4"
+  },
+  "view_load_view_5": {
+   "map": "view_director_mode",
+   "order": 946,
+   "label": "View load view 5"
+  },
+  "view_load_view_6": {
+   "map": "view_director_mode",
+   "order": 947,
+   "label": "View load view 6"
+  },
+  "view_load_view_7": {
+   "map": "view_director_mode",
+   "order": 948,
+   "label": "View load view 7"
+  },
+  "view_load_view_8": {
+   "map": "view_director_mode",
+   "order": 949,
+   "label": "View load view 8"
+  },
+  "view_load_view_9": {
+   "map": "view_director_mode",
+   "order": 950,
+   "label": "View load view 9"
+  },
+  "view_reset_saved": {
+   "map": "view_director_mode",
+   "order": 951,
+   "label": "View reset saved"
+  },
+  "view_move_target_X_pos": {
+   "map": "view_director_mode",
+   "order": 952,
+   "label": "View move target X pos"
+  },
+  "view_move_target_X_neg": {
+   "map": "view_director_mode",
+   "order": 953,
+   "label": "View move target X neg"
+  },
+  "view_move_target_Y_pos": {
+   "map": "view_director_mode",
+   "order": 954,
+   "label": "View move target Y pos"
+  },
+  "view_move_target_Y_neg": {
+   "map": "view_director_mode",
+   "order": 955,
+   "label": "View move target Y neg"
+  },
+  "view_move_target_Z_pos": {
+   "map": "view_director_mode",
+   "order": 956,
+   "label": "View move target Z pos"
+  },
+  "view_move_target_Z_neg": {
+   "map": "view_director_mode",
+   "order": 957,
+   "label": "View move target Z neg"
+  },
+  "view_fov_in": {
+   "map": "view_director_mode",
+   "order": 958,
+   "label": "View FOV in"
+  },
+  "view_fov_out": {
+   "map": "view_director_mode",
+   "order": 959,
+   "label": "View FOV out"
+  },
+  "view_fstop_in": {
+   "map": "view_director_mode",
+   "order": 960,
+   "label": "View fstop in"
+  },
+  "view_fstop_out": {
+   "map": "view_director_mode",
+   "order": 961,
+   "label": "View fstop out"
+  },
+  "view_restore_defaults": {
+   "map": "view_director_mode",
+   "order": 962,
+   "label": "View restore defaults"
+  },
+  "character_customizer_yaw": {
+   "map": "character_customizer",
+   "order": 963,
+   "label": "Character customizer yaw"
+  },
+  "character_customizer_pitch": {
+   "map": "character_customizer",
+   "order": 964,
+   "label": "Character customizer pitch"
+  },
+  "character_customizer_gp_yaw": {
+   "map": "character_customizer",
+   "order": 965,
+   "label": "Character customizer gp yaw"
+  },
+  "character_customizer_gp_pitch": {
+   "map": "character_customizer",
+   "order": 966,
+   "label": "Character customizer gp pitch"
+  },
+  "character_customizer_zoom_in": {
+   "map": "character_customizer",
+   "order": 967,
+   "label": "Character customizer zoom in"
+  },
+  "character_customizer_zoom_out": {
+   "map": "character_customizer",
+   "order": 968,
+   "label": "Character customizer zoom out"
+  },
+  "character_customizer_select": {
+   "map": "character_customizer",
+   "order": 969,
+   "label": "Character customizer select"
+  },
+  "character_customizer_enable_dna_edit": {
+   "map": "character_customizer",
+   "order": 970,
+   "label": "Character customizer enable dna edit"
+  },
+  "character_customizer_enable_rotation": {
+   "map": "character_customizer",
+   "order": 971,
+   "label": "Character customizer enable rotation"
+  },
+  "character_customizer_enable_mouse_rotation": {
+   "map": "character_customizer",
+   "order": 972,
+   "label": "Character customizer enable mouse rotation"
+  },
+  "character_customizer_library_scroll_up": {
+   "map": "character_customizer",
+   "order": 973,
+   "label": "Character customizer library scroll up"
+  },
+  "character_customizer_library_scroll_down": {
+   "map": "character_customizer",
+   "order": 974,
+   "label": "Character customizer library scroll down"
+  },
+  "character_customizer_edit_dna_pos": {
+   "map": "character_customizer",
+   "order": 975,
+   "label": "Character customizer edit dna pos"
+  },
+  "character_customizer_edit_dna_neg": {
+   "map": "character_customizer",
+   "order": 976,
+   "label": "Character customizer edit dna neg"
+  },
+  "character_customizer_yaw_left": {
+   "map": "character_customizer",
+   "order": 977,
+   "label": "Character customizer yaw left"
+  },
+  "character_customizer_yaw_right": {
+   "map": "character_customizer",
+   "order": 978,
+   "label": "Character customizer yaw right"
+  },
+  "character_customizer_pitch_up": {
+   "map": "character_customizer",
+   "order": 979,
+   "label": "Character customizer pitch up"
+  },
+  "character_customizer_pitch_down": {
+   "map": "character_customizer",
+   "order": 980,
+   "label": "Character customizer pitch down"
+  },
+  "character_customizer_step_up": {
+   "map": "character_customizer",
+   "order": 981,
+   "label": "Character customizer step up"
+  },
+  "character_customizer_step_down": {
+   "map": "character_customizer",
+   "order": 982,
+   "label": "Character customizer step down"
+  },
+  "character_customizer_feature_up": {
+   "map": "character_customizer",
+   "order": 983,
+   "label": "Character customizer feature up"
+  },
+  "character_customizer_feature_down": {
+   "map": "character_customizer",
+   "order": 984,
+   "label": "Character customizer feature down"
+  },
+  "character_customizer_dnamode_up": {
+   "map": "character_customizer",
+   "order": 985,
+   "label": "Character customizer dnamode up"
+  },
+  "character_customizer_dnamode_down": {
+   "map": "character_customizer",
+   "order": 986,
+   "label": "Character customizer dnamode down"
+  },
+  "character_customizer_next_material_region": {
+   "map": "character_customizer",
+   "order": 987,
+   "label": "Character customizer next material region"
+  },
+  "character_customizer_toggle_face_tracking": {
+   "map": "character_customizer",
+   "order": 988,
+   "label": "Character customizer toggle face tracking"
+  },
+  "character_customizer_dnaHandle_select": {
+   "map": "character_customizer",
+   "order": 989,
+   "label": "Character customizer dnaHandle select"
+  },
+  "character_customizer_dnaHandle_deselect": {
+   "map": "character_customizer",
+   "order": 990,
+   "label": "Character customizer dnaHandle deselect"
+  },
+  "remote_moveForward": {
+   "map": "RemoteRigidEntityController",
+   "order": 991,
+   "label": "Remote moveForward"
+  },
+  "remote_moveBack": {
+   "map": "RemoteRigidEntityController",
+   "order": 992,
+   "label": "Remote moveBack"
+  },
+  "remote_moveLeft": {
+   "map": "RemoteRigidEntityController",
+   "order": 993,
+   "label": "Remote moveLeft"
+  },
+  "remote_moveRight": {
+   "map": "RemoteRigidEntityController",
+   "order": 994,
+   "label": "Remote moveRight"
+  },
+  "remote_moveUp": {
+   "map": "RemoteRigidEntityController",
+   "order": 995,
+   "label": "Remote moveUp"
+  },
+  "remote_moveDown": {
+   "map": "RemoteRigidEntityController",
+   "order": 996,
+   "label": "Remote moveDown"
+  },
+  "remote_scaleUp": {
+   "map": "RemoteRigidEntityController",
+   "order": 997,
+   "label": "Remote scaleUp"
+  },
+  "remote_scaleDown": {
+   "map": "RemoteRigidEntityController",
+   "order": 998,
+   "label": "Remote scaleDown"
+  },
+  "remote_rollLeft": {
+   "map": "RemoteRigidEntityController",
+   "order": 999,
+   "label": "Remote rollLeft"
+  },
+  "remote_rollRight": {
+   "map": "RemoteRigidEntityController",
+   "order": 1000,
+   "label": "Remote rollRight"
+  },
+  "remote_rotatePitch": {
+   "map": "RemoteRigidEntityController",
+   "order": 1001,
+   "label": "Remote rotatePitch"
+  },
+  "remote_rotateYaw": {
+   "map": "RemoteRigidEntityController",
+   "order": 1002,
+   "label": "Remote rotateYaw"
+  },
+  "remote_switchControl": {
+   "map": "RemoteRigidEntityController",
+   "order": 1003,
+   "label": "Remote switchControl"
+  },
+  "remote_stopControl": {
+   "map": "RemoteRigidEntityController",
+   "order": 1004,
+   "label": "Remote stopControl"
+  },
+  "remote_action1": {
+   "map": "RemoteRigidEntityController",
+   "order": 1005,
+   "label": "Remote action1"
+  },
+  "remote_action2": {
+   "map": "RemoteRigidEntityController",
+   "order": 1006,
+   "label": "Remote action2"
+  },
+  "remote_switchTarget": {
+   "map": "RemoteRigidEntityController",
+   "order": 1007,
+   "label": "Remote switchTarget"
+  }
+ }
+}

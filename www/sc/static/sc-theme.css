@@ -1,0 +1,69 @@
+/* SCRefCard theme: EDRefCard's design in Star Citizen colours.
+ * Loaded after home.css and ed.css (sc/templates/base.html). The layout,
+ * chamfered panels and brackets stay EDRefCard's; what changes is the game's
+ * look: the holographic blue of the in-game interface instead of Elite's
+ * orange, a squarer display face (Oxanium) instead of Anybody, no italics.
+ */
+:root {
+  /* home.css */
+  --void: #03070D;
+  --hull: #08121D;
+  --hull-2: #0D1B2A;
+  --orange: #4DB8FF;      /* holographic blue, the strong colour */
+  --orange-2: #A9DCFF;    /* lit text */
+  --holo: rgba(77, 184, 255, .14);
+  --line: rgba(77, 184, 255, .45);
+  --shield: #F2B23A;      /* amber, used sparingly: community controllers, toggles */
+  --text: #E4ECF4;
+  --muted: #8796A8;
+  --display: "Oxanium", "Arial", sans-serif;
+
+  /* ed.css */
+  --ed-orange: #4DB8FF;
+  --ed-orange-light: #A9DCFF;
+  --ed-orange-dark: #2E8FD6;
+  --ed-cyan: #F2B23A;
+  --bg-primary: #03070D;
+  --bg-secondary: #0D1B2A;
+  --bg-card: rgba(13, 27, 42, .8);
+  --bg-glass: rgba(77, 184, 255, .05);
+  --border-color: rgba(77, 184, 255, .22);
+  --border-glow: rgba(77, 184, 255, .45);
+}
+
+/* Oxanium has neither italics nor widths: never fake them */
+.home, .home * { font-synthesis: none; font-stretch: normal; }
+.home h1, .home h2, .home h3 { letter-spacing: .01em; }
+
+/* the hard-coded orange of home.css */
+body.home { background-image: repeating-linear-gradient(0deg, rgba(77, 184, 255, .03) 0 1px, transparent 1px 4px); }
+.sw input:checked { box-shadow: 0 0 8px rgba(77, 184, 255, .6); }
+.field { border-color: rgba(77, 184, 255, .3); }
+.hero-txt h1 { text-transform: uppercase; letter-spacing: .02em; }
+
+/* banner: text on a plain panel, the Fankit ship untouched beside it. Nothing may
+   cover the image or its watermark: small corner cut, panels below it. */
+.sc-canopy { --cut: 10px; }
+.sc-canopy + .console { margin-top: 18px; }
+.sc-canopy .in {
+  display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr);
+  min-height: 480px; padding: 0;
+  background: linear-gradient(180deg, var(--hull-2), var(--hull));
+}
+.sc-canopy.sc-noimage .in { grid-template-columns: minmax(0, 1fr); }
+.sc-hero-text { display: flex; flex-direction: column; justify-content: flex-end; gap: 30px; padding: 64px 40px 56px 56px; }
+.sc-canopy .hero-txt, .sc-canopy .readouts { position: static; }
+.sc-canopy .hero-txt h1 { font-size: clamp(34px, 3.6vw, 54px); }
+.sc-canopy .hero-txt p { font-size: 17px; color: #C3CDD8; }
+.sc-canopy .readouts { grid-template-columns: repeat(3, minmax(0, 1fr)); text-align: left; gap: 18px; }
+.sc-canopy .readouts dd { font-size: 30px; }
+.sc-hero-img { position: relative; margin: 0; min-height: 100%; }
+.sc-hero-img img:first-child { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: right bottom; display: block; }
+.sc-hero-img .mbtc { position: absolute; left: 18px; top: 18px; width: 120px; height: auto; }
+@media (max-width: 900px) {
+  .sc-canopy .in { grid-template-columns: minmax(0, 1fr); min-height: 0; }
+  .sc-hero-text { padding: 56px 24px 32px; }
+  .sc-canopy .readouts { left: auto; right: auto; bottom: auto; }
+  .sc-hero-img { aspect-ratio: 16 / 9; min-height: 0; }
+  .sc-hero-img .mbtc { width: 80px; left: 10px; top: 10px; }
+}
