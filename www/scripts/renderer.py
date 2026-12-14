@@ -27,11 +27,12 @@ except ImportError as e:
 from .models import Config
 from . import card_language
 from .utils import getFontPath, transKey, logError
+from .mapping_runtime import matches_input, normalize_input
 
 # Looked at before res/ for a card background (keyboard.jpg...), for a site
 # built on this one: folders, or functions name -> path or None (screfcard:
 # sc/titles.py, the backgrounds without "Elite: Dangerous" in their title).
-TEMPLATE_OVERRIDES = []
+TEMPLATE_OVERRIDES: list = []
 
 # Game named on every card, before its address ("Star Citizen · https://...");
 # None: the address alone. A player who prints cards for two games tells them apart.
@@ -66,7 +67,7 @@ def _template_override(name):
         if candidate.is_file():
             return str(candidate)
     return None
-from .mapping_runtime import matches_input, normalize_input
+
 
 # Import data files
 try:
@@ -308,7 +309,7 @@ def inputLabel(key):
 
 def deviceListEntries(physicalKeys, modifiers, device, deviceIndex, displayGroups):
     """What a list card writes, in order: (text, is_title, surround, newLine)."""
-    rows = {group: [] for group in displayGroups}
+    rows: dict = {group: [] for group in displayGroups}
     for physicalKey in physicalKeys.values():
         if physicalKey.get('Device') != device or str(physicalKey.get('DeviceIndex')) != str(deviceIndex):
             continue
