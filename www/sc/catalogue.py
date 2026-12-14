@@ -157,3 +157,7 @@ def register_styles():
     for group, (_, _, colour) in GROUPS.items():
         groupStyles.setdefault(group, {'Color': Color(colour),
                                        'Font': getFontPath('Regular', 'Normal')})
+    # the keyboard legend lists Star Citizen's groups, not Elite's
+    from scripts import renderer
+    renderer.LEGEND_GROUPS = list(GROUPS) + ['Modifier']
+    renderer.LEGEND_CATEGORIES = sorted({category for _, category, _ in GROUPS.values()})

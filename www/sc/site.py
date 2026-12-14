@@ -19,6 +19,8 @@ from flask import abort, request, send_from_directory, url_for
 STATIC = Path(__file__).resolve().parent / 'static'
 # French and German pages in Star Citizen words, read over EDRefCard's catalogue
 TRANSLATIONS = Path(__file__).parent / 'translations'
+# Retitled card backgrounds (sc/titles.py), kept in the configs volume
+TITLES_CACHE = 'sc-cache/templates'
 
 # Official images from the RSI Fankit (banner ships, Made by the Community
 # logo) are not in the public repository: re-publishing them there would hand
@@ -113,6 +115,14 @@ def setup(app):
     """Start-up work of the Star Citizen site (game.SC.setup)."""
     from .catalogue import register_styles
     register_styles()
+
+    from scripts import renderer
+    from scripts.models import Config
+    from . import titles
+    if not any(getattr(hook, 'sc_titles', False) for hook in renderer.TEMPLATE_OVERRIDES):
+        hook = titles.template_for(Config.configsPath() / TITLES_CACHE)
+        hook.sc_titles = True
+        renderer.TEMPLATE_OVERRIDES.append(hook)
 
     import i18n
     if TRANSLATIONS not in i18n.OVERLAYS:

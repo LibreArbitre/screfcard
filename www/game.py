@@ -49,6 +49,7 @@ class GameProfile:
     all_groups: str = ''        # 'module:NAME', every display group
     setup: str = ''             # 'module:function' run once at start-up
     templates: str = ''         # folder of templates overriding www/templates
+    namer: str = ''             # 'module:function', bindings text -> {'device::index': name}
 
     def accepts(self, filename):
         """True when a bindings file of this name can be read for this game."""
@@ -64,6 +65,15 @@ class GameProfile:
     def title(self, text):
         """The name the player gave the bindings, None when there is none."""
         return _resolve(self.titler)(text)
+
+    def device_names(self, text):
+        """Names of the controllers as the bindings file gives them ({} when it has none)."""
+        if not self.namer:
+            return {}
+        try:
+            return _resolve(self.namer)(text) or {}
+        except Exception:
+            return {}
 
     def display_groups(self, form):
         """Display groups chosen on the upload form."""
@@ -114,13 +124,15 @@ SC = GameProfile(
     name='Star Citizen',
     site_name='SCRefCard',
     upload_suffixes=('.xml',),
-    features=frozenset(),
+    # list_cards: a card listing the bindings of each controller no card draws
+    features=frozenset({'list_cards'}),
     reader='sc.parser:parse',
     titler='sc.parser:profile_name',
     form_groups='game:sc_form_groups',
     all_groups='sc.catalogue:ALL_GROUPS',
     setup='sc.site:setup',
     templates='sc/templates',
+    namer='sc.parser:device_names',
 )
 
 PROFILES = {profile.id: profile for profile in (ED, SC)}

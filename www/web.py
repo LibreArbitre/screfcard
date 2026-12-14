@@ -268,6 +268,31 @@ def _unknown_device_keys(devices, handled_dd=()):
             if device is None and key not in _IGNORED_DEVICES and key not in handled_dd]
 
 
+def render_list_cards(physical_keys, modifiers, devices, config, public, display_groups,
+                      handled_dd=(), names=None):
+    """Base names of the list cards drawn for the controllers no card draws.
+
+    Only for a game with the list_cards feature (Star Citizen: an unknown
+    stick, a vJoy device). The unknown-controller notice still shows, so
+    that a photo card can be made.
+    """
+    import re
+    from scripts.renderer import createDeviceListImage
+    names = names or {}
+    created = []
+    for device_key in sorted(_unknown_device_keys(devices, handled_dd)):
+        device, _, index = device_key.partition('::')
+        title = names.get(device_key) or f'Controller {device}'
+        base = 'list-' + re.sub(r'[^a-z0-9]+', '-', f'{device}-{index or 0}'.lower()).strip('-')
+        try:
+            if createDeviceListImage(physical_keys, modifiers, device, index or '0', title, base,
+                                     display_groups, config, public):
+                created.append(base)
+        except Exception as e:
+            logError(f'list card failed for {device_key}: {e}\n')
+    return created
+
+
 def _unknown_controller_warning(run_id):
     return f'<h1>Unknown controller detected</h1>You have a device that is not supported at this time. Please report it with the link below (your card reference "{run_id}" is filled in for you) and we will attempt to add support for it.'
 
@@ -662,6 +687,10 @@ def generate():
         created_images, unsupported_devices = generate_legacy_images(
             physical_keys, modifiers, devices, config, public, styling,
             errors.misconfigurationWarnings, handled_dd)
+        if game.has('list_cards'):
+            data_driven_images.extend(render_list_cards(
+                physical_keys, modifiers, devices, config, public, display_groups,
+                handled_dd, game.device_names(xml)))
 
         if devices.get('Keyboard::0') is not None:
             layout = _VISUAL_KEYBOARD_LAYOUTS.get(keyboard_display)
@@ -989,6 +1018,10 @@ def show_binds(run_id):
                 created_images, unsupported_devices = generate_legacy_images(
                     physical_keys, modifiers, devices, images, True, styling,
                     errors.misconfigurationWarnings, handled_dd)
+                if _game().has('list_cards'):
+                    data_driven_images.extend(render_list_cards(
+                        physical_keys, modifiers, devices, images, True, display_groups,
+                        handled_dd, _game().device_names(xml)))
                 # Same notice as on upload (the sighting itself was recorded then)
                 if _unknown_device_keys(devices, handled_dd) and not errors.unhandledDevicesWarnings:
                     errors.unhandledDevicesWarnings = _unknown_controller_warning(run_id)
