@@ -48,6 +48,7 @@ Then:
 | `README.md` | Replaced | This project's own presentation (merge driver `ours`) |
 | `.gitattributes` | `README.md merge=ours` | Keeps our README on merges |
 | `www/app.py` | Reads `GAME` at start-up through `game.current()` | An unknown game stops the start-up |
+| `docker-compose.prod.yml` | Passes `GAME` (default `ed`) | The container only receives the variables listed there |
 
 `www/game.py` and `tests/test_game.py` are new files, written so that they can be proposed to EDRefCard unchanged.
 
