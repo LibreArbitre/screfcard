@@ -17,6 +17,8 @@ from pathlib import Path
 from flask import abort, request, send_from_directory, url_for
 
 STATIC = Path(__file__).resolve().parent / 'static'
+# French and German pages in Star Citizen words, read over EDRefCard's catalogue
+TRANSLATIONS = Path(__file__).parent / 'translations'
 
 # Official images from the RSI Fankit (banner ships, Made by the Community
 # logo) are not in the public repository: re-publishing them there would hand
@@ -111,6 +113,11 @@ def setup(app):
     """Start-up work of the Star Citizen site (game.SC.setup)."""
     from .catalogue import register_styles
     register_styles()
+
+    import i18n
+    if TRANSLATIONS not in i18n.OVERLAYS:
+        i18n.OVERLAYS.append(TRANSLATIONS)
+        i18n._catalog.cache_clear()
 
     def sc_asset(name):
         if Path(name).suffix.lower() not in _ASSET_TYPES:
