@@ -1,0 +1,123 @@
+# Star Citizen texts in de, read over EDRefCard's catalogue (i18n.OVERLAYS).
+# The fan site notice and the trademark notice stay in English: RSI gives their exact words.
+msgid ""
+msgstr ""
+"Project-Id-Version: SCRefCard 1\n"
+"Report-Msgid-Bugs-To: https://github.com/LibreArbitre/screfcard/issues\n"
+"POT-Creation-Date: 2026-12-14 13:23+0100\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: SCRefCard\n"
+"Language: de\n"
+"Language-Team: SCRefCard\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.18.0\n"
+
+msgid "The .binds file for this configuration is missing from the server. Showing archived images if available."
+msgstr "Die Profildatei dieser Konfiguration fehlt auf dem Server. Angezeigt werden archivierte Bilder, falls vorhanden."
+
+#, python-format
+msgid "Please post your message on <a href=\"%(forum)s\">the thread on the official Elite: Dangerous forums</a> instead."
+msgstr "Bitte poste deine Nachricht stattdessen im <a href=\"%(forum)s\">Issue-Tracker von SCRefCard auf GitHub</a>."
+
+msgid "EDRefCard supports the following controllers and input devices:"
+msgstr "SCRefCard unterstützt die folgenden Controller und Eingabegeräte:"
+
+msgid "<strong>Uploaded files:</strong> The <code>.binds</code> files you upload are parsed to generate reference cards and do not intrinsically contain personal data. By uploading them, you agree to make the configurations publicly accessible on this site and its API. <em>Please ensure you do not manually write personal data into your bindings descriptions.</em>"
+msgstr "<strong>Hochgeladene Dateien:</strong> Die Profildateien, die du hochlädst, werden ausgewertet, um Referenzkarten zu erstellen, und enthalten an sich keine personenbezogenen Daten. Mit dem Hochladen erklärst du dich einverstanden, dass die Konfigurationen auf dieser Website und über ihre API öffentlich zugänglich sind. <em>Bitte schreib keine personenbezogenen Daten in die Beschreibung deiner Belegung.</em>"
+
+msgid "Download .binds"
+msgstr "Profil herunterladen"
+
+msgid "You can replace your existing custom binds file with the downloaded .binds file to use these controls."
+msgstr "Lege die heruntergeladene Datei in den Ordner StarCitizen\\LIVE\\user\\client\\0\\controls\\mappings und lade sie unter Control Profiles, um diese Belegung zu nutzen."
+
+msgid "Generate printable reference cards for your Star Citizen keyboard and controller bindings"
+msgstr "Erstelle druckbare Referenzkarten für deine Tastatur- und Controller-Belegung in Star Citizen"
+
+msgid "Official Star Citizen site"
+msgstr "Offizielle Star-Citizen-Website"
+
+msgid "SCRefCard - Star Citizen Reference Card Generator"
+msgstr "SCRefCard - Referenzkarten für Star Citizen"
+
+msgid "Upload the control profile Star Citizen exports and get a reference card for each of your controllers, ready to print and pin next to your HOTAS."
+msgstr "Lade das Steuerungsprofil hoch, das Star Citizen exportiert, und erhalte für jeden deiner Controller eine Referenzkarte, fertig zum Ausdrucken und Aufhängen neben deinem HOTAS."
+
+msgid "shared by citizens"
+msgstr "von Citizens geteilt"
+
+msgid "Load your profile"
+msgstr "Dein Profil laden"
+
+msgid "Export it in game: <b>Options › Keybindings › Control Profiles</b>, then save."
+msgstr "Exportiere es im Spiel: <b>Options › Keybindings › Control Profiles</b> und speichere es."
+
+msgid "Invalid file type. Please select a .xml layout file."
+msgstr "Ungültiger Dateityp. Bitte wähle eine .xml-Profildatei."
+
+msgid "Drop your layout file"
+msgstr "Zieh deine Profildatei hierher"
+
+msgid "All groups are on by default."
+msgstr "Alle Gruppen sind standardmäßig aktiviert."
+
+msgid "Action groups"
+msgstr "Aktionsgruppen"
+
+msgid "By group"
+msgstr "Nach Gruppe"
+
+msgid "e.g. My dual-stick setup for dogfights"
+msgstr "z. B. Mein Dual-Stick-Setup für Dogfights"
+
+msgid "List it in the public catalogue so other citizens can borrow ideas. Untick to keep it unlisted: only people with the link will see it. Titles are curated."
+msgstr "Im öffentlichen Katalog listen, damit andere Citizens sich Ideen holen können. Ohne Haken bleibt sie ungelistet: Nur wer den Link hat, sieht sie. Titel werden moderiert."
+
+msgid "Highlighted: photo cards mapped by the community."
+msgstr "Hervorgehoben: Fotokarten, von der Community zugeordnet."
+
+msgid "open source, built on EDRefCard"
+msgstr "Open Source, basiert auf EDRefCard"
+
+msgid "Flight"
+msgstr "Flug"
+
+msgid "Quantum & docking"
+msgstr "Quantum & Andocken"
+
+msgid "Weapons"
+msgstr "Waffen"
+
+msgid "Targeting"
+msgstr "Zielerfassung"
+
+msgid "Power & defence"
+msgstr "Energie & Verteidigung"
+
+msgid "Scanning"
+msgstr "Scannen"
+
+msgid "Mining & salvage"
+msgstr "Bergbau & Bergung"
+
+msgid "Cockpit"
+msgstr "Cockpit"
+
+msgid "Camera"
+msgstr "Kamera"
+
+msgid "Ground vehicle"
+msgstr "Bodenfahrzeug"
+
+msgid "On foot"
+msgstr "Zu Fuß"
+
+msgid "Interface"
+msgstr "Benutzeroberfläche"
+
+msgid "Misc"
+msgstr "Sonstiges"
+

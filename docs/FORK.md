@@ -56,6 +56,7 @@ Then:
 | `www/api.py` | Same as `web.py` for `/api/v1/generate` | Same |
 | `www/templates/index.html` | `accept` of the file field from `game.upload_suffixes` | `.xml` for Star Citizen |
 | `www/file-upload.js` | Checks the file name against the field's `accept` | Same |
+| `www/i18n.py` | `OVERLAYS`: folders of `<lang>.po` read over the main catalogue | French and German pages in Star Citizen words (`www/sc/translations`, loaded by `sc.site.setup`) |
 
 `www/game.py` and `tests/test_game.py` are new files, written so that they can be proposed to EDRefCard unchanged.
 
@@ -76,6 +77,8 @@ In `www/sc/templates/`, loaded first when `GAME=sc`. After each merge, look at w
 |---|---|---|
 | `index.html` | `www/templates/index.html` | Star Citizen texts, action groups instead of Elite's categories, no transpose or search tools, no game image yet, fan site notice |
 | `base.html` | `www/templates/base.html` | Title, description, footer notice, `sc/static/sc-theme.css` after every page's styles |
+
+`www/sc/translations/<lang>.po` translates the texts of the Star Citizen templates and the action groups, and replaces EDRefCard's translations that speak of Elite (`en.po` only for texts the page rewrite does not cover). `tests/sc/test_translations.py` fails when EDRefCard rewords one of them, or when a new text of the Star Citizen templates has no French or German. The fan site and trademark notices stay in English.
 
 `www/sc/static/sc-theme.css` recolours EDRefCard's design (home.css, ed.css) in Star Citizen colours. `www/sc/static/sc-ed-overrides.css` recolours the orange that ed.css writes in full: it is generated, run `python tools/sc_theme_overrides.py` after a merge that changes ed.css.
 

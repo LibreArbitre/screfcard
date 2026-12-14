@@ -1,0 +1,20 @@
+# Star Citizen texts in en, read over EDRefCard's catalogue (i18n.OVERLAYS).
+# The fan site notice and the trademark notice stay in English: RSI gives their exact words.
+msgid ""
+msgstr ""
+"Project-Id-Version: SCRefCard 1\n"
+"Report-Msgid-Bugs-To: https://github.com/LibreArbitre/screfcard/issues\n"
+"POT-Creation-Date: 2026-12-14 13:23+0100\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: SCRefCard\n"
+"Language: en\n"
+"Language-Team: SCRefCard\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.18.0\n"
+
+msgid "The .binds file for this configuration is missing from the server. Showing archived images if available."
+msgstr "The layout file for this configuration is missing from the server. Showing archived images if available."
+
