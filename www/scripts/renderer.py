@@ -700,7 +700,8 @@ def _writeKeyboardLayout(context, sourceImg, physicalKeys, modifiers, styling, l
         legendEntries = groupStyles.items()
         shown = LEGEND_GROUPS
     if shown is not None:
-        legendEntries = [(label, style) for label, style in legendEntries if label in shown]
+        legendEntries = sorted(((label, style) for label, style in legendEntries if label in shown),
+                               key=lambda entry: list(shown).index(entry[0]))
 
     capConfig['x'] = legendX
     capConfig['y'] = legendY
