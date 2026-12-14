@@ -104,6 +104,11 @@ else:
     app.config['CONFIGS_FOLDER'] = WWW_DIR / 'configs'
 print(f"Application configured with Web Root: {web_root}")
 
+# Game served by this instance (GAME, default Elite Dangerous): an unknown
+# value stops the start-up here instead of serving the wrong game.
+import game  # noqa: E402
+app.config['GAME'] = game.current()
+
 # Initialize SQLite database
 with app.app_context():
     db_path = app.config['CONFIGS_FOLDER'] / 'edrefcard.db'
