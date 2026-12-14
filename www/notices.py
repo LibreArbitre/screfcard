@@ -30,6 +30,14 @@ def _unknown_controller(m):
                 'attempt to add support for it.')) % {'ref': html.unescape(m['ref'])})
 
 
+def _listed_controller(m):
+    return (Markup('<h1>%s</h1>') % gettext('Controller without a photo card')
+            + Markup(gettext(
+                '%(names)s: no photo card yet, so its bindings are listed below. Report it with the '
+                'link below (your card reference "%(ref)s" is filled in for you) and we will try to '
+                'make one.')) % {'names': html.unescape(m['names']), 'ref': html.unescape(m['ref'])})
+
+
 def _incomplete_card(m):
     return (Markup('<p data-controller-coverage="%s"><strong>%s</strong> ')
             % (html.unescape(m['attr']), gettext('Incomplete controller card:'))
@@ -77,6 +85,9 @@ PATTERNS = [
     (r'<h1>Unknown controller detected</h1>You have a device that is not supported at this '
      r'time\. Please report it with the link below \(your card reference "(?P<ref>[^"<]*)" is '
      r'filled in for you\) and we will attempt to add support for it\.', _unknown_controller),
+    (r'<h1>Controller without a photo card</h1>(?P<names>[^<]*?): no photo card yet, so its '
+     r'bindings are listed below\. Report it with the link below \(your card reference '
+     r'"(?P<ref>[^"<]*)" is filled in for you\) and we will try to make one\.', _listed_controller),
     (r'<p data-controller-coverage="(?P<attr>[^"]*)"><strong>Incomplete controller card:</strong> '
      r'(?P<device>[^<]*?) has bound inputs not covered by its template: (?P<inputs>[^<]*?)\. '
      r'These commands are missing from the card\. Please report this configuration '
