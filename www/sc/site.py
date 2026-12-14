@@ -19,6 +19,9 @@ from flask import abort, request, send_from_directory, url_for
 STATIC = Path(__file__).resolve().parent / 'static'
 # French and German pages in Star Citizen words, read over EDRefCard's catalogue
 TRANSLATIONS = Path(__file__).parent / 'translations'
+# Pages of EDRefCard's catalogue features, which Star Citizen does not have
+# (game.SC.features): Elite's news, the controller change, the card search
+ELITE_ONLY_PAGES = {'/changelog', '/transpose', '/search'}
 # Retitled card backgrounds (sc/titles.py), kept in the configs volume
 TITLES_CACHE = 'sc-cache/templates'
 
@@ -141,6 +144,8 @@ def setup(app):
     def _sc_favicon():
         if request.path == '/favicon.ico':
             return send_from_directory(STATIC, 'favicon.ico', max_age=86400)
+        if request.path.rstrip('/') in ELITE_ONLY_PAGES:
+            abort(404)
         return None
 
     @app.after_request

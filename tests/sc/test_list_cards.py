@@ -62,7 +62,7 @@ class GameTests(unittest.TestCase):
         xml = (FIXTURES / 'layout_19APR2025_exported.xml').read_text('utf-8')
         names = parser.device_names(xml)
         self.assertIn('vJoy Device', ' '.join(names.values()))
-        self.assertTrue(all('(js' in name for name in names.values()))
+        self.assertTrue(all('(js' in name for key, name in names.items() if not key.startswith('SC')))
         self.assertEqual(game.SC.device_names(xml), names)
 
 
@@ -94,7 +94,7 @@ class NoticeTests(unittest.TestCase):
     def test_listed_controllers_get_their_own_notice(self):
         import web
         devices = {'231D0120::0': None, 'Keyboard::0': {'Template': 'keyboard'}}
-        text = web._unknown_warning('ref-1', devices, set(), ['VKB-Sim Gladiator (js1)'])
+        text = web._unknown_warning('ref-1', devices, set(), {'231D0120::0': 'VKB-Sim Gladiator (js1)'})
         self.assertIn('Controller without a photo card', text)
         self.assertIn('VKB-Sim Gladiator (js1)', text)
         self.assertNotIn('not supported', text)
@@ -102,7 +102,7 @@ class NoticeTests(unittest.TestCase):
     def test_a_controller_left_without_a_card_keeps_the_old_notice(self):
         import web
         devices = {'231D0120::0': None, '33448390::0': None}
-        text = web._unknown_warning('ref-1', devices, set(), ['VKB-Sim Gladiator (js1)'])
+        text = web._unknown_warning('ref-1', devices, set(), {'231D0120::0': 'VKB-Sim Gladiator (js1)'})
         self.assertIn('Unknown controller detected', text)
 
     def test_the_notice_is_translated(self):
@@ -111,7 +111,7 @@ class NoticeTests(unittest.TestCase):
         import notices
         from flask import Flask, g
         from sc import site
-        stored = web._unknown_warning('ref-1', {'X::0': None}, set(), ['vJoy Device (js1)'])
+        stored = web._unknown_warning('ref-1', {'X::0': None}, set(), {'X::0': 'vJoy Device (js1)'})
         saved = list(i18n.OVERLAYS)
         app = Flask(__name__)
         try:
@@ -126,6 +126,51 @@ class NoticeTests(unittest.TestCase):
         self.assertIn('Contrôleur sans carte photo', shown)
         self.assertIn('vJoy Device (js1)', shown)
         self.assertIn('ref-1', shown)
+
+
+class MouseAndPadTests(unittest.TestCase):
+    XML = (b'<ActionMaps><ActionProfiles profileName="t">'
+           b'<options type="gamepad" instance="1" Product="Controller (Gamepad)"/>'
+           b'<actionmap name="spaceship_movement">'
+           b'<action name="v_afterburner"><rebind input="mo1_mouse4"/></action>'
+           b'<action name="v_toggle_qdrive_engagement"><rebind input="gp1_shoulderl+dpad_down"/></action>'
+           b'<action name="v_strafe_up"><rebind input="mo1_ "/></action>'
+           b'</actionmap></ActionProfiles></ActionMaps>')
+
+    def test_mouse_and_pad_inputs_are_kept(self):
+        document = parser.to_binds(self.XML)
+        bindings = [(b.get('Device'), b.get('Key'), [m.get('Key') for m in b])
+                    for b in document.iter('Binding')]
+        self.assertIn(('SCMouse', 'Text_Button 4', []), bindings)
+        self.assertIn(('SCGamepad', 'Text_D-pad down', ['Text_LB']), bindings)
+        self.assertEqual(renderer.inputLabel('Text_D-pad down'), 'D-pad down')
+
+    def test_their_names(self):
+        names = parser.device_names(self.XML)
+        self.assertEqual(names['SCMouse::0'], 'Mouse')
+        self.assertEqual(names['SCGamepad::0'], 'Controller (Gamepad)')
+
+    def test_no_notice_and_no_report_for_them(self):
+        import web
+        devices = {'SCMouse::0': None, 'SCGamepad::0': None}
+        self.assertEqual(web._noticed_unknown(devices, set(), game.SC.list_only), [])
+        self.assertEqual(web._unknown_warning('r', devices, set(), {}, game.SC.list_only), '')
+
+
+class CatalogueTests(unittest.TestCase):
+    def test_a_listed_controller_is_stored_under_its_name(self):
+        import web
+        devices = {'231D0120::0': None, 'SCMouse::0': None, 'Keyboard::0': {'Template': 'keyboard'}}
+        listed = {'231D0120::0': 'VKB-Sim Gladiator (js1)', 'SCMouse::0': 'Mouse'}
+        stored = web._catalogue_devices(devices, listed, game.SC.list_only)
+        self.assertEqual(stored['231D0120::0'], {'Template': 'VKB-Sim Gladiator'})
+        self.assertIsNone(stored['SCMouse::0'])
+        self.assertEqual(stored['Keyboard::0'], {'Template': 'keyboard'})
+
+    def test_a_visual_keyboard_alone_is_not_an_empty_file(self):
+        import inspect
+        import web
+        self.assertIn('not keyboard_layout_image', inspect.getsource(web.generate))
 
 
 if __name__ == '__main__':

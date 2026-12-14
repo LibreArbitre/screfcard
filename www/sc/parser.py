@@ -48,6 +48,9 @@ def profile_name(xml):
     return name or None
 
 
+MOUSE, GAMEPAD = 'SCMouse', 'SCGamepad'
+
+
 def joysticks(root):
     """{instance: (engine device id, device index, product name)} for each joystick."""
     found = {}
@@ -67,9 +70,15 @@ def joysticks(root):
 
 def device_names(xml):
     """{'device::index': 'vJoy Device (js1)'} for each joystick of the profile."""
+    root = _root(xml)
     names = {}
-    for instance, (device, index, name) in joysticks(_root(xml)).items():
+    for instance, (device, index, name) in joysticks(root).items():
         names[f'{device}::{index}'] = f'{name or device} (js{instance})'
+    names[f'{MOUSE}::0'] = 'Mouse'
+    for option in root.iter('options'):
+        if option.get('type') == 'gamepad':
+            instance = int(option.get('instance') or 1)
+            names[f'{GAMEPAD}::{max(instance - 1, 0)}'] = (option.get('Product') or 'Gamepad').strip()
     return names
 
 
@@ -96,7 +105,13 @@ def _translate(parts, kind, instance, sticks):
             return None
         modifiers = [('Keyboard', 0, k) for k in keys[:-1]]
         return 'Keyboard', 0, keys[-1], modifiers
-    # Mouse and gamepad: not drawn yet
+    if kind in ('mo', 'gp'):
+        # no picture of them: a list card each (game.SC.list_only)
+        device = MOUSE if kind == 'mo' else GAMEPAD
+        make = inputs.mouse_key if kind == 'mo' else inputs.pad_key
+        keys = [make(p) for p in parts]
+        index = max(instance - 1, 0)
+        return device, index, keys[-1], [(device, index, k) for k in keys[:-1]]
     return None
 
 

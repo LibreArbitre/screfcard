@@ -218,3 +218,26 @@ class GameProfileTests(unittest.TestCase):
 
 if __name__ == '__main__':
     unittest.main()
+
+
+class EliteNamesTests(unittest.TestCase):
+    def test_sticks_known_to_elite_by_name(self):
+        from sc import devices
+        warthog = 'Joystick - HOTAS Warthog {0402044F-0000-0000-0000-504944564944}'
+        self.assertEqual(devices.device_id(warthog), 'ThrustMasterWarthogJoystick')
+        pedals = 'Saitek Pro Flight Combat Rudder Pedals {076406A3-0000-0000-0000-504944564944}'
+        self.assertEqual(devices.device_id(pedals), 'SaitekProFlightCombatRudderPedals')
+        # checked names win, a stick a card knows by its ids keeps them
+        self.assertEqual(devices.device_id('T.16000M {B10A044F-0000-0000-0000-504944564944}'), 'T16000M')
+        self.assertEqual(devices.device_id('VKBsim Gladiator EVO R {0200231D-0000-0000-0000-504944564944}'),
+                         '231D0200')
+
+    def test_every_name_is_one_a_card_handles(self):
+        from sc import devices
+        from scripts.bindingsData import supportedDevices
+        handled = {k.split('::')[0] for d in supportedDevices.values() for k in d['HandledDevices']}
+        self.assertGreater(len(devices.elite_names()), 20)
+        for vid_pid, name in devices.elite_names().items():
+            self.assertIn(name, handled)
+            self.assertNotIn(vid_pid, handled)
+
