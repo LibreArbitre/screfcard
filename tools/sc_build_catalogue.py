@@ -21,30 +21,8 @@ from lxml import etree
 
 OUT = Path(__file__).resolve().parent.parent / 'www' / 'sc' / 'data' / 'actions.json'
 
-PREFIXES = ('v_', 'pc_', 'ui_', 'foip_', 'mobiglas_')
-
-# Words written differently on a card than in the action name
-WORDS = {
-    'ifcs': 'IFCS', 'esp': 'ESP', 'gsafe': 'G-safe', 'comstab': 'COMSTAB',
-    'hud': 'HUD', 'mfd': 'MFD', 'ui': 'UI', 'ads': 'ADS', 'eva': 'EVA',
-    'qdrive': 'quantum drive', 'atc': 'ATC', 'vtol': 'VTOL', 'cm': 'countermeasure',
-    'fwd': 'next', 'back': 'previous', 'abs': '(absolute)', 'rel': '(relative)',
-    'inc': 'increase', 'dec': 'decrease', 'max': 'max', 'min': 'min',
-    'fov': 'FOV', 'pip': 'PIP', 'lmb': 'left click', 'rmb': 'right click',
-}
-
-
-def label_from_name(name):
-    """A readable label from an action name: v_toggle_landing_system -> Toggle landing system."""
-    for prefix in PREFIXES:
-        if name.startswith(prefix):
-            name = name[len(prefix):]
-            break
-    words = [WORDS.get(w, w) for w in name.split('_') if w]
-    if not words:
-        return name
-    text = ' '.join(words)
-    return text[0].upper() + text[1:]
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent / 'www'))
+from sc.catalogue import label_from_name  # noqa: E402
 
 
 def build(unbind_xml, overrides_json):

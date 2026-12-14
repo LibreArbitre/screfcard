@@ -1004,7 +1004,7 @@
   "v_master_mode_set_scm": {
    "map": "spaceship_movement",
    "order": 201,
-   "label": "Master mode set scm"
+   "label": "Master mode set SCM"
   },
   "v_toggle_jump_request": {
    "map": "spaceship_movement",

@@ -86,13 +86,31 @@ class Catalogue(dict):
                 'Name': label_from_name(name), 'Type': 'Digital', 'HideIfSameAs': []}
 
 
+PREFIXES = ('v_', 'pc_', 'ui_', 'foip_', 'mobiglas_')
+
+# Words written differently on a card than in the action name
+WORDS = {
+    'ifcs': 'IFCS', 'esp': 'ESP', 'gsafe': 'G-safe', 'comstab': 'COMSTAB',
+    'hud': 'HUD', 'mfd': 'MFD', 'ui': 'UI', 'ads': 'ADS', 'eva': 'EVA', 'scm': 'SCM',
+    'qdrive': 'quantum drive', 'atc': 'ATC', 'vtol': 'VTOL', 'cm': 'countermeasure',
+    'fwd': 'next', 'back': 'previous', 'abs': '(absolute)', 'rel': '(relative)',
+    'inc': 'increase', 'dec': 'decrease',
+    'fov': 'FOV', 'pip': 'PIP', 'lmb': 'left click', 'rmb': 'right click',
+}
+
+
 def label_from_name(name):
-    """Same rule as tools/sc_build_catalogue.py, for actions the list does not know."""
-    for prefix in ('v_', 'pc_', 'ui_', 'foip_', 'mobiglas_'):
+    """A readable label from an action name: v_toggle_landing_system -> Toggle landing system.
+
+    Also used by tools/sc_build_catalogue.py, for actions without a short label."""
+    for prefix in PREFIXES:
         if name.startswith(prefix):
             name = name[len(prefix):]
             break
-    text = ' '.join(w for w in name.split('_') if w) or name
+    words = [WORDS.get(w, w) for w in name.split('_') if w]
+    if not words:
+        return name
+    text = ' '.join(words)
     return text[0].upper() + text[1:]
 
 
