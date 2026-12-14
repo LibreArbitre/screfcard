@@ -76,7 +76,7 @@
           <svg class="ret" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="32" cy="32" r="22"/><circle cx="32" cy="32" r="3" fill="currentColor"/><path d="M32 4v12M32 48v12M4 32h12M48 32h12"/></svg>
           <span class="file-upload-text"><strong>{{ _('Drop your .binds file') }}</strong><span>{{ _('or click to browse') }}</span></span>
         </label>
-        <input id="fileupload" name="bindings" type="file" accept=".binds" required>
+        <input id="fileupload" name="bindings" type="file" accept="{{ game.upload_suffixes|join(',') if game else '.binds' }}" required>
       </div>
       <p class="path">{{ _('Found in') }} <code>%LOCALAPPDATA%\Frontier Developments\Elite Dangerous\Options\Bindings</code></p>
     </div></div>

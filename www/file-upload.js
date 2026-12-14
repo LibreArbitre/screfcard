@@ -80,7 +80,8 @@ document.addEventListener('DOMContentLoaded', () => {
         const errors = [];
 
         // Check extension
-        if (!file.name.toLowerCase().endsWith('.binds')) {
+        const accepted = (fileInput.getAttribute('accept') || '.binds').split(',');
+        if (!accepted.some(suffix => file.name.toLowerCase().endsWith(suffix.trim()))) {
             errors.push(msg('msgType', 'Invalid file type. Please select a .binds file.'));
         }
 

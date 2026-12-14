@@ -8,12 +8,15 @@ apply to it.
 GAME selects the profile when the application starts:
 
     GAME=ed   Elite Dangerous (default: EDRefCard's behaviour, unchanged)
+    GAME=sc   Star Citizen (screfcard, www/sc/)
 
 An unknown value stops the application at start-up rather than serving the
 wrong game.
 """
 import os
+import re
 from dataclasses import dataclass
+from importlib import import_module
 
 DEFAULT_GAME = 'ed'
 
@@ -28,6 +31,11 @@ CATALOGUE_FEATURES = frozenset({
 })
 
 
+def _resolve(path):
+    module, _, name = path.partition(':')
+    return getattr(import_module(module), name)
+
+
 @dataclass(frozen=True)
 class GameProfile:
     id: str
@@ -35,6 +43,11 @@ class GameProfile:
     site_name: str              # the site, in titles and on the cards
     upload_suffixes: tuple      # accepted bindings file names
     features: frozenset = frozenset()
+    reader: str = ''            # 'module:function' with parseBindings' signature
+    titler: str = ''            # 'module:function', bindings text -> title or None
+    form_groups: str = ''       # 'module:function', upload form -> display groups
+    all_groups: str = ''        # 'module:NAME', every display group
+    setup: str = ''             # 'module:function' run once at start-up
 
     def accepts(self, filename):
         """True when a bindings file of this name can be read for this game."""
@@ -43,6 +56,40 @@ class GameProfile:
     def has(self, feature):
         return feature in self.features
 
+    def read(self, run_id, text, display_groups, errors):
+        """(physical keys, modifiers, devices) from this game's bindings file."""
+        return _resolve(self.reader)(run_id, text, display_groups, errors)
+
+    def title(self, text):
+        """The name the player gave the bindings, None when there is none."""
+        return _resolve(self.titler)(text)
+
+    def display_groups(self, form):
+        """Display groups chosen on the upload form."""
+        return _resolve(self.form_groups)(form)
+
+    def every_group(self):
+        return list(_resolve(self.all_groups))
+
+    def prepare(self):
+        """Start-up work of this game (colours of its card groups...)."""
+        if self.setup:
+            _resolve(self.setup)()
+
+
+def ed_title(text):
+    """PresetName of an Elite Dangerous bindings file, unless it is a generic one."""
+    match = re.search(r'PresetName="([^"]+)"', text or '')
+    if match and match.group(1) not in ('Custom', 'Empty', ''):
+        return match.group(1)
+    return None
+
+
+def sc_form_groups(form):
+    """Every Star Citizen group: the upload form has no group choice yet."""
+    from sc.catalogue import ALL_GROUPS
+    return list(ALL_GROUPS)
+
 
 ED = GameProfile(
     id='ed',
@@ -50,9 +97,26 @@ ED = GameProfile(
     site_name='EDRefCard',
     upload_suffixes=('.binds',),
     features=CATALOGUE_FEATURES,
+    reader='scripts.parser:parseBindings',
+    titler='game:ed_title',
+    form_groups='scripts.parser:parseFormData',
+    all_groups='scripts.parser:ALL_DISPLAY_GROUPS',
 )
 
-PROFILES = {profile.id: profile for profile in (ED,)}
+SC = GameProfile(
+    id='sc',
+    name='Star Citizen',
+    site_name='SCRefCard',
+    upload_suffixes=('.xml',),
+    features=frozenset(),
+    reader='sc.parser:parse',
+    titler='sc.parser:profile_name',
+    form_groups='game:sc_form_groups',
+    all_groups='sc.catalogue:ALL_GROUPS',
+    setup='sc.catalogue:register_styles',
+)
+
+PROFILES = {profile.id: profile for profile in (ED, SC)}
 
 
 def profile_for(game_id):

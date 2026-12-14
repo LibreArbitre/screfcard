@@ -108,6 +108,7 @@ print(f"Application configured with Web Root: {web_root}")
 # value stops the start-up here instead of serving the wrong game.
 import game  # noqa: E402
 app.config['GAME'] = game.current()
+app.config['GAME'].prepare()
 
 # Initialize SQLite database
 with app.app_context():
@@ -365,7 +366,7 @@ def set_working_directory():
 @app.context_processor
 def inject_version():
     """Inject version into all templates."""
-    return {'version': __version__}
+    return {'version': __version__, 'game': app.config.get('GAME')}
 
 
 @app.after_request

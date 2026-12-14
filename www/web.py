@@ -8,8 +8,6 @@ from scripts import (
     Config,
     Errors,
     supportedDevices,
-    parseBindings,
-    parseFormData,
     createHOTASImage,
     appendKeyboardImage,
     createKeyboardLayoutImage,
@@ -23,6 +21,7 @@ from scripts.device_names import legacy_name
 from search_page import similar_items
 import i18n
 from i18n import _
+import game as games
 from scripts import card_language
 from scripts import render_errors
 
@@ -336,11 +335,18 @@ def _error_html(title, detail=None):
     return message
 
 
+def _game():
+    """Profile of the game this instance serves (www/game.py)."""
+    return current_app.config.get('GAME') or games.current()
+
+
 def _missing_commands(xml, display_groups, card_lang='en'):
     """Popular commands the card leaves unbound, labelled as on the card.
 
     [(group title, [(command label, percent of public cards), ...]), ...];
     empty when the shares were never computed (flask command-popularity)."""
+    if not _game().has('command_popularity'):
+        return []
     from scripts import command_popularity
     from scripts.controlsData import controls
     try:
@@ -573,9 +579,11 @@ def generate():
         return render_template('error.html', error_message=no_file)
     
     # Enhanced file validation
-    if not file.filename.endswith('.binds'):
+    game = _game()
+    if not game.accepts(file.filename):
+        allowed = ', '.join(game.upload_suffixes)
         return render_template('error.html',
-                               error_message=_error_html(_('Only .binds files are allowed')))
+                               error_message=_error_html(_('Only %(types)s files are allowed', types=allowed)))
     
     try:
         # Read one byte past the limit at most: the global MAX_CONTENT_LENGTH
@@ -600,7 +608,7 @@ def generate():
                                error_message=_error_html(_('File validation failed')))
     
     # Parse form options
-    display_groups = parseFormData(request.form)
+    display_groups = game.display_groups(request.form)
     keyboard_display = request.form.get('keyboard_display', 'text')
     styling = 'None'
     if request.form.get('styling') == 'group':
@@ -623,17 +631,8 @@ def generate():
     
     # If no description provided, try to extract PresetName from XML
     if not description or len(description.strip()) == 0:
-        import re
-        preset_match = re.search(r'PresetName="([^"]+)"', xml)
-        if preset_match:
-            preset_name = preset_match.group(1)
-            # Use preset name if meaningful (not generic like 'Custom' or 'Empty')
-            if preset_name and preset_name not in ('Custom', 'Empty', ''):
-                description = preset_name
-            else:
-                description = f"Configuration {run_id}"
-        else:
-            description = f"Configuration {run_id}"
+        # Name the player gave the bindings (PresetName, profileName), unless generic
+        description = game.title(xml) or f"Configuration {run_id}"
 
 
     
@@ -651,7 +650,7 @@ def generate():
     devices = {}
 
     try:
-        (physical_keys, modifiers, devices) = parseBindings(run_id, xml, display_groups, errors)
+        (physical_keys, modifiers, devices) = game.read(run_id, xml, display_groups, errors)
 
         # Data-driven controllers (from controller_mappings) - rendered from the
         # clean image + box layout, filled with this config's real bindings.
@@ -751,7 +750,7 @@ def generate():
                            unsupported_devices=unsupported_devices,
                            supported_devices=supportedDevices,
                            missing_commands=_missing_commands(xml, display_groups),
-                           similar=similar_items(run_id, xml),
+                           similar=similar_items(run_id, xml) if _game().has('card_search') else [],
                            layout_links=_layout_links(run_id, layouts))
 
 @web_bp.route('/stats')
@@ -979,7 +978,7 @@ def show_binds(run_id):
                 # images of a stale render (new release, settings or controller
                 # mappings changed) must go first, or they would be served again.
                 _drop_rendered_images(images)
-                (physical_keys, modifiers, devices) = parseBindings(run_id, xml, display_groups, errors)
+                (physical_keys, modifiers, devices) = _game().read(run_id, xml, display_groups, errors)
 
                 # Data-driven controllers first (same order and reason as generate())
                 dd_created, handled_dd = render_data_driven(physical_keys, modifiers, devices,
@@ -1093,7 +1092,7 @@ def show_binds(run_id):
                            card_language_names=i18n.NAMES,
                            missing_commands=_missing_commands(xml, display_groups, card_lang)
                            if not source_missing else [],
-                           similar=similar_items(run_id, xml),
+                           similar=similar_items(run_id, xml) if _game().has('card_search') else [],
                            layout_links=_layout_links(run_id, layouts),
                            image_dir=run_id[:2] if card_lang == 'en' else f'{run_id[:2]}/{card_lang}')
 

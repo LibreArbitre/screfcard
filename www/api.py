@@ -1,16 +1,14 @@
-import re
 from flask import Blueprint, request, jsonify, url_for
 from scripts import (
     Config,
     Errors,
-    parseBindings,
     appendKeyboardImage,
     logError,
     slugify
 )
 from scripts import database
 from extensions import limiter
-from scripts.parser import ALL_DISPLAY_GROUPS
+import game as games
 
 
 api_bp = Blueprint('api', __name__, url_prefix='/api/v1')
@@ -48,8 +46,10 @@ def generate_api():
     if not file or not file.filename:
         return jsonify({'error': 'Empty filename'}), 400
         
-    if not file.filename.endswith('.binds'):
-        return jsonify({'error': 'Invalid file extension. Must be .binds'}), 400
+    game = games.current()
+    if not game.accepts(file.filename):
+        allowed = ', '.join(game.upload_suffixes)
+        return jsonify({'error': f'Invalid file extension. Must be {allowed}'}), 400
 
     try:
         xml_bytes = file.read(512001)
@@ -78,16 +78,7 @@ def generate_api():
         # Get description from request, or extract PresetName from XML
         description = request.form.get('description', '').strip()
         if not description:
-            preset_match = re.search(r'PresetName="([^"]+)"', xml)
-
-            if preset_match:
-                preset_name = preset_match.group(1)
-                if preset_name and preset_name not in ('Custom', 'Empty', ''):
-                    description = preset_name
-                else:
-                    description = f"API Config {run_id}"
-            else:
-                description = f"API Config {run_id}"
+            description = game.title(xml) or f"API Config {run_id}"
 
         
         styling_mode = request.form.get('styling', 'modifier').lower()
@@ -102,10 +93,11 @@ def generate_api():
         styling = styling_map.get(styling_mode, 'Modifier')
         
         # Default display groups (all On) if not specified
-        display_groups = list(ALL_DISPLAY_GROUPS)
+        # Every group of the game (Elite Dangerous: scripts.parser.ALL_DISPLAY_GROUPS)
+        display_groups = game.every_group()
         
         # 3. Generation Logic (shared with the web UI, see web.generate_legacy_images)
-        (physical_keys, modifiers, devices) = parseBindings(run_id, xml, display_groups, errors)
+        (physical_keys, modifiers, devices) = game.read(run_id, xml, display_groups, errors)
 
         from web import generate_legacy_images, render_data_driven
 

@@ -19,6 +19,10 @@ class GameProfileTests(unittest.TestCase):
     def test_case_and_spaces_ignored(self):
         self.assertIs(game.profile_for(' ED '), game.ED)
 
+    def test_star_citizen_by_name(self):
+        with patch.dict(os.environ, {'GAME': 'sc'}):
+            self.assertIs(game.current(), game.SC)
+
     def test_unknown_game_refused(self):
         with patch.dict(os.environ, {'GAME': 'eve'}):
             with self.assertRaisesRegex(ValueError, "GAME='eve'"):

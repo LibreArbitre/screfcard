@@ -49,6 +49,12 @@ Then:
 | `.gitattributes` | `README.md merge=ours` | Keeps our README on merges |
 | `www/app.py` | Reads `GAME` at start-up through `game.current()` | An unknown game stops the start-up |
 | `docker-compose.prod.yml` | Passes `GAME` (default `ed`) | The container only receives the variables listed there |
+| `www/app.py` | Runs `game.prepare()`, gives templates `game` | Colours of the game's groups; accepted file type on the form |
+| `www/scripts/parser.py` | `parseBindings(..., catalogue=None)` | Another game's commands, read in the Elite Dangerous format |
+| `www/web.py` | `generate` and `show_binds` read, title and validate through `_game()`; unbound commands and similar cards only when the game has them | One code path for every game |
+| `www/api.py` | Same as `web.py` for `/api/v1/generate` | Same |
+| `www/templates/index.html` | `accept` of the file field from `game.upload_suffixes` | `.xml` for Star Citizen |
+| `www/file-upload.js` | Checks the file name against the field's `accept` | Same |
 
 `www/game.py` and `tests/test_game.py` are new files, written so that they can be proposed to EDRefCard unchanged.
 
