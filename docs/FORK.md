@@ -1,0 +1,56 @@
+# Keeping the fork in step with EDRefCard
+
+screfcard follows [brammmers/edrefcard2](https://github.com/brammmers/edrefcard2). EDRefCard stays specific to Elite Dangerous; everything about other games lives here. The goal is that merging EDRefCard's `main` stays a routine operation.
+
+## Remotes
+
+```
+origin    https://github.com/LibreArbitre/screfcard.git
+upstream  https://github.com/brammmers/edrefcard2.git   (fetch only)
+```
+
+Pushing to `upstream` from this repository is disabled on purpose (`git remote set-url --push upstream no_push`). Changes meant for EDRefCard are made in an EDRefCard checkout and proposed there.
+
+`README.md` is always ours: `.gitattributes` gives it the `ours` merge driver, which each clone has to declare once:
+
+```
+git config merge.ours.driver true
+```
+
+## Merging EDRefCard
+
+After each release of EDRefCard to production, and at least once a week while work is going on:
+
+```
+git fetch upstream
+git checkout dev
+git merge --no-ff upstream/main
+python -m pytest
+```
+
+Then:
+
+1. Run the whole test suite: the Elite Dangerous tests must stay green, they prove the shared engine still works.
+2. Look at what EDRefCard changed in the templates this fork overrides (list below) and carry the change over if it applies.
+3. Push `dev`, check the CI, deploy the staging.
+
+## Rules
+
+- Star Citizen code goes in its own folders: `www/sc/`, `tools/sc_*`, `tests/sc/`.
+- A fix to the shared engine found while working on Star Citizen is made in EDRefCard first, then comes back with the next merge. It is never written straight into this repository.
+- A shared file is only touched to plug in the game registry (`www/game.py`). Each such change is listed below with its reason, so the next merge conflict is expected.
+- The uploaded file keeps the internal name `<id>.binds` whatever the game: storage, backups and the render cache rely on it.
+
+## Shared files changed in this fork
+
+| File | Change | Why |
+|---|---|---|
+| `README.md` | Replaced | This project's own presentation (merge driver `ours`) |
+| `.gitattributes` | `README.md merge=ours` | Keeps our README on merges |
+| `www/app.py` | Reads `GAME` at start-up through `game.current()` | An unknown game stops the start-up |
+
+`www/game.py` and `tests/test_game.py` are new files, written so that they can be proposed to EDRefCard unchanged.
+
+## Templates overridden
+
+None yet.
