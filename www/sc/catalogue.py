@@ -1,0 +1,112 @@
+"""Star Citizen actions, as entries of the engine's command catalogue.
+
+The engine expects, for each command, the fields of controlsData.controls:
+Group (card group, filtered and coloured), Category (the other colouring),
+Order, Name (the text drawn), Type and HideIfSameAs.
+
+The action list and labels come from data/actions.json
+(tools/sc_build_catalogue.py). The game's 49 actionmaps are folded here into
+the groups a card shows.
+"""
+import json
+from functools import cache
+from pathlib import Path
+
+DATA = Path(__file__).resolve().parent / 'data' / 'actions.json'
+
+# Card group -> (actionmaps, category, colour). Order = order of the groups
+# on the upload form and in the legend.
+GROUPS = {
+    'Flight':           (('spaceship_movement', 'IFCS_controls'), 'Navigation', '#66BB6A'),
+    'Quantum & docking': (('spaceship_quantum', 'spaceship_docking'), 'Navigation', '#26C6DA'),
+    'Weapons':          (('spaceship_weapons', 'spaceship_missiles', 'spaceship_auto_weapons',
+                          'turret_movement', 'turret_advanced'), 'Combat', '#EF5350'),
+    'Targeting':        (('spaceship_targeting', 'spaceship_targeting_advanced',
+                          'spaceship_target_hailing', 'spaceship_radar'), 'Combat', '#FFA726'),
+    'Power & defence':  (('spaceship_power', 'spaceship_defensive'), 'Combat', '#42A5F5'),
+    'Scanning':         (('spaceship_scanning',), 'General', '#D4E157'),
+    'Mining & salvage': (('spaceship_mining', 'spaceship_salvage', 'mining', 'tractor_beam'),
+                         'General', '#FFCA28'),
+    'Cockpit':          (('seat_general', 'spaceship_general', 'vehicle_mfd', 'spaceship_hud',
+                          'lights_controller', 'vehicle_mobiglas'), 'General', '#26A69A'),
+    'Camera':           (('spaceship_view', 'flycam', 'view_director_mode', 'spectator',
+                          'player_input_optical_tracking'), 'UI', '#FF7043'),
+    'Ground vehicle':   (('vehicle_general', 'vehicle_driver'), 'Navigation', '#29B6F6'),
+    'On foot':          (('player', 'prone', 'zero_gravity_eva', 'zero_gravity_traversal',
+                          'incapacitated', 'player_emotes', 'player_choice', 'hacking',
+                          'stopwatch'), 'General', '#F48FB1'),
+    'Interface':        (('mapui', 'default', 'ui_textfield', 'ui_notification',
+                          'character_customizer'), 'UI', '#AB47BC'),
+    'Misc':             ((), 'General', '#78909C'),
+}
+
+GROUP_OF_MAP = {m: group for group, (maps, _, _) in GROUPS.items() for m in maps}
+ALL_GROUPS = tuple(GROUPS)
+
+# Actions read as an axis even when bound to a button pair elsewhere
+_AXIS_WORDS = ('pitch', 'yaw', 'roll', 'strafe_lateral', 'strafe_vertical',
+               'strafe_longitudinal', 'throttle_abs', '_abs')
+
+
+@cache
+def _actions():
+    return json.loads(DATA.read_text('utf-8'))['actions']
+
+
+def _entry(name, info):
+    group = GROUP_OF_MAP.get(info.get('map'), 'Misc')
+    analogue = any(word in name for word in _AXIS_WORDS) and not name.endswith(('_up', '_down',
+                                                                                 '_left', '_right'))
+    return {
+        'Group': group,
+        'Category': GROUPS[group][1],
+        'Order': info.get('order', 9999),
+        'Name': info.get('label') or name,
+        'Type': 'Analogue' if analogue else 'Digital',
+        'HideIfSameAs': [],
+    }
+
+
+class Catalogue(dict):
+    """Command entries by action name; an action missing from the list (renamed
+    or added by a patch) still gets an entry, in Misc, under a label made from
+    its name, and is remembered in .unknown."""
+
+    def __init__(self):
+        super().__init__((name, _entry(name, info)) for name, info in _actions().items())
+        self.unknown = set()
+
+    def get(self, name, default=None):
+        if name in self:
+            return self[name]
+        if not name:
+            return default
+        self.unknown.add(name)
+        return {'Group': 'Misc', 'Category': 'General', 'Order': 9999,
+                'Name': label_from_name(name), 'Type': 'Digital', 'HideIfSameAs': []}
+
+
+def label_from_name(name):
+    """Same rule as tools/sc_build_catalogue.py, for actions the list does not know."""
+    for prefix in ('v_', 'pc_', 'ui_', 'foip_', 'mobiglas_'):
+        if name.startswith(prefix):
+            name = name[len(prefix):]
+            break
+    text = ' '.join(w for w in name.split('_') if w) or name
+    return text[0].upper() + text[1:]
+
+
+@cache
+def catalogue():
+    return Catalogue()
+
+
+def register_styles():
+    """Give the shared renderer a colour for each Star Citizen group."""
+    from wand.color import Color
+
+    from scripts.styles import groupStyles
+    from scripts.utils import getFontPath
+    for group, (_, _, colour) in GROUPS.items():
+        groupStyles.setdefault(group, {'Color': Color(colour),
+                                       'Font': getFontPath('Regular', 'Normal')})
