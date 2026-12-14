@@ -119,6 +119,9 @@ WORDS = {
 }
 
 
+PRESS_WORDS = {'short': 'tap', 'long': 'long press'}
+
+
 def label_from_name(name):
     """A readable label from an action name: v_toggle_landing_system -> Toggle landing system.
 
@@ -127,10 +130,16 @@ def label_from_name(name):
         if name.startswith(prefix):
             name = name[len(prefix):]
             break
-    words = [WORDS.get(w, w) for w in name.split('_') if w]
+    words = [w for w in name.split('_') if w]
     if not words:
         return name
-    text = ' '.join(words)
+    # Actions split by press length end with short / long (mfd_..._long)
+    press = PRESS_WORDS.get(words[-1]) if len(words) > 1 else None
+    if press:
+        words = words[:-1]
+    text = ' '.join(WORDS.get(w, w) for w in words)
+    if press:
+        text = f'{text} ({press})'
     return text[0].upper() + text[1:]
 
 

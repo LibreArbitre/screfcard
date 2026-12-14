@@ -209,192 +209,192 @@
   "v_mfd_interact_cycle_forwards_short": {
    "map": "vehicle_mfd",
    "order": 42,
-   "label": "MFD interact cycle forwards short"
+   "label": "MFD interact cycle forwards (tap)"
   },
   "v_mfd_interact_cycle_forwards_long": {
    "map": "vehicle_mfd",
    "order": 43,
-   "label": "MFD interact cycle forwards long"
+   "label": "MFD interact cycle forwards (long press)"
   },
   "v_mfd_interact_cycle_backwards_short": {
    "map": "vehicle_mfd",
    "order": 44,
-   "label": "MFD interact cycle backwards short"
+   "label": "MFD interact cycle backwards (tap)"
   },
   "v_mfd_interact_cycle_backwards_long": {
    "map": "vehicle_mfd",
    "order": 45,
-   "label": "MFD interact cycle backwards long"
+   "label": "MFD interact cycle backwards (long press)"
   },
   "v_mfd_movement_up_short": {
    "map": "vehicle_mfd",
    "order": 46,
-   "label": "MFD movement up short"
+   "label": "MFD movement up (tap)"
   },
   "v_mfd_movement_up_long": {
    "map": "vehicle_mfd",
    "order": 47,
-   "label": "MFD movement up long"
+   "label": "MFD movement up (long press)"
   },
   "v_mfd_movement_down_short": {
    "map": "vehicle_mfd",
    "order": 48,
-   "label": "MFD movement down short"
+   "label": "MFD movement down (tap)"
   },
   "v_mfd_movement_down_long": {
    "map": "vehicle_mfd",
    "order": 49,
-   "label": "MFD movement down long"
+   "label": "MFD movement down (long press)"
   },
   "v_mfd_movement_left_short": {
    "map": "vehicle_mfd",
    "order": 50,
-   "label": "MFD movement left short"
+   "label": "MFD movement left (tap)"
   },
   "v_mfd_movement_left_long": {
    "map": "vehicle_mfd",
    "order": 51,
-   "label": "MFD movement left long"
+   "label": "MFD movement left (long press)"
   },
   "v_mfd_movement_right_short": {
    "map": "vehicle_mfd",
    "order": 52,
-   "label": "MFD movement right short"
+   "label": "MFD movement right (tap)"
   },
   "v_mfd_movement_right_long": {
    "map": "vehicle_mfd",
    "order": 53,
-   "label": "MFD movement right long"
+   "label": "MFD movement right (long press)"
   },
   "v_mfd_soft_select_mfd_primary_short": {
    "map": "vehicle_mfd",
    "order": 54,
-   "label": "MFD soft select MFD primary short"
+   "label": "MFD soft select MFD primary (tap)"
   },
   "v_mfd_soft_select_mfd_primary_long": {
    "map": "vehicle_mfd",
    "order": 55,
-   "label": "MFD soft select MFD primary long"
+   "label": "MFD soft select MFD primary (long press)"
   },
   "v_mfd_soft_select_cast_left_short": {
    "map": "vehicle_mfd",
    "order": 56,
-   "label": "MFD soft select cast left short"
+   "label": "MFD soft select cast left (tap)"
   },
   "v_mfd_soft_select_cast_left_long": {
    "map": "vehicle_mfd",
    "order": 57,
-   "label": "MFD soft select cast left long"
+   "label": "MFD soft select cast left (long press)"
   },
   "v_mfd_soft_select_cast_right_short": {
    "map": "vehicle_mfd",
    "order": 58,
-   "label": "MFD soft select cast right short"
+   "label": "MFD soft select cast right (tap)"
   },
   "v_mfd_soft_select_cast_right_long": {
    "map": "vehicle_mfd",
    "order": 59,
-   "label": "MFD soft select cast right long"
+   "label": "MFD soft select cast right (long press)"
   },
   "v_mfd_soft_select_mfd_1_short": {
    "map": "vehicle_mfd",
    "order": 60,
-   "label": "MFD soft select MFD 1 short"
+   "label": "MFD soft select MFD 1 (tap)"
   },
   "v_mfd_soft_select_mfd_1_long": {
    "map": "vehicle_mfd",
    "order": 61,
-   "label": "MFD soft select MFD 1 long"
+   "label": "MFD soft select MFD 1 (long press)"
   },
   "v_mfd_soft_select_mfd_2_short": {
    "map": "vehicle_mfd",
    "order": 62,
-   "label": "MFD soft select MFD 2 short"
+   "label": "MFD soft select MFD 2 (tap)"
   },
   "v_mfd_soft_select_mfd_2_long": {
    "map": "vehicle_mfd",
    "order": 63,
-   "label": "MFD soft select MFD 2 long"
+   "label": "MFD soft select MFD 2 (long press)"
   },
   "v_mfd_soft_select_mfd_3_short": {
    "map": "vehicle_mfd",
    "order": 64,
-   "label": "MFD soft select MFD 3 short"
+   "label": "MFD soft select MFD 3 (tap)"
   },
   "v_mfd_soft_select_mfd_3_long": {
    "map": "vehicle_mfd",
    "order": 65,
-   "label": "MFD soft select MFD 3 long"
+   "label": "MFD soft select MFD 3 (long press)"
   },
   "v_mfd_soft_select_mfd_4_short": {
    "map": "vehicle_mfd",
    "order": 66,
-   "label": "MFD soft select MFD 4 short"
+   "label": "MFD soft select MFD 4 (tap)"
   },
   "v_mfd_soft_select_mfd_4_long": {
    "map": "vehicle_mfd",
    "order": 67,
-   "label": "MFD soft select MFD 4 long"
+   "label": "MFD soft select MFD 4 (long press)"
   },
   "v_mfd_soft_select_mfd_5_short": {
    "map": "vehicle_mfd",
    "order": 68,
-   "label": "MFD soft select MFD 5 short"
+   "label": "MFD soft select MFD 5 (tap)"
   },
   "v_mfd_soft_select_mfd_5_long": {
    "map": "vehicle_mfd",
    "order": 69,
-   "label": "MFD soft select MFD 5 long"
+   "label": "MFD soft select MFD 5 (long press)"
   },
   "v_mfd_soft_select_mfd_6_short": {
    "map": "vehicle_mfd",
    "order": 70,
-   "label": "MFD soft select MFD 6 short"
+   "label": "MFD soft select MFD 6 (tap)"
   },
   "v_mfd_soft_select_mfd_6_long": {
    "map": "vehicle_mfd",
    "order": 71,
-   "label": "MFD soft select MFD 6 long"
+   "label": "MFD soft select MFD 6 (long press)"
   },
   "v_mfd_soft_select_mfd_7_short": {
    "map": "vehicle_mfd",
    "order": 72,
-   "label": "MFD soft select MFD 7 short"
+   "label": "MFD soft select MFD 7 (tap)"
   },
   "v_mfd_soft_select_mfd_7_long": {
    "map": "vehicle_mfd",
    "order": 73,
-   "label": "MFD soft select MFD 7 long"
+   "label": "MFD soft select MFD 7 (long press)"
   },
   "v_mfd_soft_select_mfd_8_short": {
    "map": "vehicle_mfd",
    "order": 74,
-   "label": "MFD soft select MFD 8 short"
+   "label": "MFD soft select MFD 8 (tap)"
   },
   "v_mfd_soft_select_mfd_8_long": {
    "map": "vehicle_mfd",
    "order": 75,
-   "label": "MFD soft select MFD 8 long"
+   "label": "MFD soft select MFD 8 (long press)"
   },
   "v_mfd_soft_select_mfd_9_short": {
    "map": "vehicle_mfd",
    "order": 76,
-   "label": "MFD soft select MFD 9 short"
+   "label": "MFD soft select MFD 9 (tap)"
   },
   "v_mfd_soft_select_mfd_9_long": {
    "map": "vehicle_mfd",
    "order": 77,
-   "label": "MFD soft select MFD 9 long"
+   "label": "MFD soft select MFD 9 (long press)"
   },
   "v_mfd_soft_select_mfd_10_short": {
    "map": "vehicle_mfd",
    "order": 78,
-   "label": "MFD soft select MFD 10 short"
+   "label": "MFD soft select MFD 10 (tap)"
   },
   "v_mfd_soft_select_mfd_10_long": {
    "map": "vehicle_mfd",
    "order": 79,
-   "label": "MFD soft select MFD 10 long"
+   "label": "MFD soft select MFD 10 (long press)"
   },
   "v_mfd_quick_action_repair_all": {
    "map": "vehicle_mfd",
@@ -404,82 +404,82 @@
   "v_mfd_select_view_self_status_short": {
    "map": "vehicle_mfd",
    "order": 81,
-   "label": "MFD select view self status short"
+   "label": "MFD select view self status (tap)"
   },
   "v_mfd_select_view_self_status_long": {
    "map": "vehicle_mfd",
    "order": 82,
-   "label": "MFD select view self status long"
+   "label": "MFD select view self status (long press)"
   },
   "v_mfd_select_view_target_status_short": {
    "map": "vehicle_mfd",
    "order": 83,
-   "label": "MFD select view target status short"
+   "label": "MFD select view target status (tap)"
   },
   "v_mfd_select_view_target_status_long": {
    "map": "vehicle_mfd",
    "order": 84,
-   "label": "MFD select view target status long"
+   "label": "MFD select view target status (long press)"
   },
   "v_mfd_select_view_scanning_short": {
    "map": "vehicle_mfd",
    "order": 85,
-   "label": "MFD select view scanning short"
+   "label": "MFD select view scanning (tap)"
   },
   "v_mfd_select_view_scanning_long": {
    "map": "vehicle_mfd",
    "order": 86,
-   "label": "MFD select view scanning long"
+   "label": "MFD select view scanning (long press)"
   },
   "v_mfd_select_view_configuration_short": {
    "map": "vehicle_mfd",
    "order": 87,
-   "label": "MFD select view configuration short"
+   "label": "MFD select view configuration (tap)"
   },
   "v_mfd_select_view_configuration_long": {
    "map": "vehicle_mfd",
    "order": 88,
-   "label": "MFD select view configuration long"
+   "label": "MFD select view configuration (long press)"
   },
   "v_mfd_select_view_comms_short": {
    "map": "vehicle_mfd",
    "order": 89,
-   "label": "MFD select view comms short"
+   "label": "MFD select view comms (tap)"
   },
   "v_mfd_select_view_comms_long": {
    "map": "vehicle_mfd",
    "order": 90,
-   "label": "MFD select view comms long"
+   "label": "MFD select view comms (long press)"
   },
   "v_mfd_select_view_ifcs_short": {
    "map": "vehicle_mfd",
    "order": 91,
-   "label": "MFD select view IFCS short"
+   "label": "MFD select view IFCS (tap)"
   },
   "v_mfd_select_view_ifcs_long": {
    "map": "vehicle_mfd",
    "order": 92,
-   "label": "MFD select view IFCS long"
+   "label": "MFD select view IFCS (long press)"
   },
   "v_mfd_select_view_diagnostics_short": {
    "map": "vehicle_mfd",
    "order": 93,
-   "label": "MFD select view diagnostics short"
+   "label": "MFD select view diagnostics (tap)"
   },
   "v_mfd_select_view_diagnostics_long": {
    "map": "vehicle_mfd",
    "order": 94,
-   "label": "MFD select view diagnostics long"
+   "label": "MFD select view diagnostics (long press)"
   },
   "v_mfd_select_view_resource_network_short": {
    "map": "vehicle_mfd",
    "order": 95,
-   "label": "MFD select view resource network short"
+   "label": "MFD select view resource network (tap)"
   },
   "v_mfd_select_view_resource_network_long": {
    "map": "vehicle_mfd",
    "order": 96,
-   "label": "MFD select view resource network long"
+   "label": "MFD select view resource network (long press)"
   },
   "v_view_yaw_left": {
    "map": "spaceship_view",
@@ -759,42 +759,42 @@
   "v_strafe_trim_set_long": {
    "map": "spaceship_movement",
    "order": 152,
-   "label": "Strafe trim set long"
+   "label": "Strafe trim set (long press)"
   },
   "v_strafe_trim_set_short": {
    "map": "spaceship_movement",
    "order": 153,
-   "label": "Strafe trim set short"
+   "label": "Strafe trim set (tap)"
   },
   "v_strafe_trim_set_100_long": {
    "map": "spaceship_movement",
    "order": 154,
-   "label": "Strafe trim set 100 long"
+   "label": "Strafe trim set 100 (long press)"
   },
   "v_strafe_trim_set_100_short": {
    "map": "spaceship_movement",
    "order": 155,
-   "label": "Strafe trim set 100 short"
+   "label": "Strafe trim set 100 (tap)"
   },
   "v_strafe_trim_set_50_long": {
    "map": "spaceship_movement",
    "order": 156,
-   "label": "Strafe trim set 50 long"
+   "label": "Strafe trim set 50 (long press)"
   },
   "v_strafe_trim_set_50_short": {
    "map": "spaceship_movement",
    "order": 157,
-   "label": "Strafe trim set 50 short"
+   "label": "Strafe trim set 50 (tap)"
   },
   "v_strafe_trim_reset_long": {
    "map": "spaceship_movement",
    "order": 158,
-   "label": "Strafe trim reset long"
+   "label": "Strafe trim reset (long press)"
   },
   "v_strafe_trim_reset_short": {
    "map": "spaceship_movement",
    "order": 159,
-   "label": "Strafe trim reset short"
+   "label": "Strafe trim reset (tap)"
   },
   "v_ifcs_vector_decoupling_toggle": {
    "map": "spaceship_movement",
@@ -994,7 +994,7 @@
   "v_master_mode_cycle_long": {
    "map": "spaceship_movement",
    "order": 199,
-   "label": "Master mode cycle long"
+   "label": "Master mode cycle (long press)"
   },
   "v_master_mode_set_nav": {
    "map": "spaceship_movement",
@@ -1159,32 +1159,32 @@
   "v_auto_targeting_toggle_long": {
    "map": "spaceship_targeting",
    "order": 232,
-   "label": "Auto targeting toggle long"
+   "label": "Auto targeting toggle (long press)"
   },
   "v_auto_targeting_toggle_short": {
    "map": "spaceship_targeting",
    "order": 233,
-   "label": "Auto targeting toggle short"
+   "label": "Auto targeting toggle (tap)"
   },
   "v_auto_targeting_enable_short": {
    "map": "spaceship_targeting",
    "order": 234,
-   "label": "Auto targeting enable short"
+   "label": "Auto targeting enable (tap)"
   },
   "v_auto_targeting_enable_long": {
    "map": "spaceship_targeting",
    "order": 235,
-   "label": "Auto targeting enable long"
+   "label": "Auto targeting enable (long press)"
   },
   "v_auto_targeting_disable_short": {
    "map": "spaceship_targeting",
    "order": 236,
-   "label": "Auto targeting disable short"
+   "label": "Auto targeting disable (tap)"
   },
   "v_auto_targeting_disable_long": {
    "map": "spaceship_targeting",
    "order": 237,
-   "label": "Auto targeting disable long"
+   "label": "Auto targeting disable (long press)"
   },
   "v_target_toggle_lock_index_1": {
    "map": "spaceship_targeting",
