@@ -472,7 +472,9 @@ PROBE = textwrap.dedent('''
     client = appmod.app.test_client()
     page = client.get('/convert')
     out['form'] = [page.status_code, 'name="bindings"' in page.text, 'Elite Dangerous' in page.text,
-                   '<title>Convert Elite Dangerous bindings to Star Citizen' in page.text]
+                   '<title>Convert Elite Dangerous bindings to Star Citizen' in page.text,
+                   # the keyboard box is there, and off unless the player ticks it
+                   'name="keyboard">' in page.text and 'name="keyboard" checked' not in page.text]
     out['home_link'] = 'href="/convert"' in client.get('/').text
     data = open(preset, 'rb').read()
     sent = post(client, data, keyboard='on', profile='My HOTAS')
@@ -519,7 +521,7 @@ class PageTests(unittest.TestCase):
         cls.out = json.loads(lines[-1][len('RESULT '):])
 
     def test_form(self):
-        self.assertEqual(self.out['form'], [200, True, True, True])
+        self.assertEqual(self.out['form'], [200, True, True, True, True])
         self.assertTrue(self.out['home_link'])
 
     def test_conversion_goes_through_the_ordinary_upload(self):

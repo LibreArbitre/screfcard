@@ -155,8 +155,8 @@ msgstr "Buchstaben, Ziffern, Unterstrich und Bindestrich. Unter diesem Namen wä
 msgid "Convert the keyboard and mouse bindings too"
 msgstr "Auch die Tastatur- und Mausbelegung umwandeln"
 
-msgid "Star Citizen already uses nearly every key. Untick to convert your sticks, throttles and pedals only and keep the keyboard as the game sets it."
-msgstr "Star Citizen belegt schon fast jede Taste. Entferne das Häkchen, um nur Sticks, Schubhebel und Pedale umzuwandeln und die Tastatur so zu lassen, wie das Spiel sie einrichtet."
+msgid "Star Citizen already uses nearly every key, so a converted key will often double one the game binds by default. Left unticked, only your sticks, throttles and pedals are converted and the keyboard stays as the game sets it."
+msgstr "Star Citizen belegt schon fast jede Taste: Eine umgewandelte Taste löst deshalb oft zusätzlich etwas aus, das das Spiel standardmäßig belegt. Ohne Häkchen werden nur Sticks, Schubhebel und Pedale umgewandelt, und die Tastatur bleibt so, wie das Spiel sie einrichtet."
 
 msgid "Convert my bindings"
 msgstr "Meine Belegung umwandeln"
@@ -282,8 +282,8 @@ msgid "%(input)s is on several actions: %(actions)s."
 msgstr "%(input)s liegt auf mehreren Aktionen: %(actions)s."
 
 #, python-format
-msgid "As asked, the %(count)s keyboard and mouse bindings of your file were left out."
-msgstr "Wie gewünscht wurden die %(count)s Tastatur- und Mausbelegungen deiner Datei ausgelassen."
+msgid "The %(count)s keyboard and mouse bindings of your file were left out. To convert them too, tick the keyboard box when you send the file."
+msgstr "Die %(count)s Tastatur- und Mausbelegungen deiner Datei wurden ausgelassen. Um sie auch umzuwandeln, setze beim Senden der Datei das Häkchen bei der Tastatur."
 
 msgid "Reference cards of the converted profile"
 msgstr "Referenzkarten des umgewandelten Profils"

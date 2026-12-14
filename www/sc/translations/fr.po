@@ -155,8 +155,8 @@ msgstr "Lettres, chiffres, tiret bas et trait d’union. C’est le nom que vous
 msgid "Convert the keyboard and mouse bindings too"
 msgstr "Convertir aussi les commandes du clavier et de la souris"
 
-msgid "Star Citizen already uses nearly every key. Untick to convert your sticks, throttles and pedals only and keep the keyboard as the game sets it."
-msgstr "Star Citizen utilise déjà presque toutes les touches. Décochez pour ne convertir que vos manches, manettes des gaz et palonniers et garder le clavier tel que le jeu le règle."
+msgid "Star Citizen already uses nearly every key, so a converted key will often double one the game binds by default. Left unticked, only your sticks, throttles and pedals are converted and the keyboard stays as the game sets it."
+msgstr "Star Citizen utilise déjà presque toutes les touches : une touche convertie fera souvent doublon avec une commande que le jeu assigne par défaut. Case décochée, seuls vos manches, manettes des gaz et palonniers sont convertis et le clavier reste tel que le jeu le règle."
 
 msgid "Convert my bindings"
 msgstr "Convertir mes commandes"
@@ -282,8 +282,8 @@ msgid "%(input)s is on several actions: %(actions)s."
 msgstr "%(input)s porte plusieurs actions : %(actions)s."
 
 #, python-format
-msgid "As asked, the %(count)s keyboard and mouse bindings of your file were left out."
-msgstr "Comme demandé, les %(count)s commandes clavier et souris de votre fichier ont été laissées de côté."
+msgid "The %(count)s keyboard and mouse bindings of your file were left out. To convert them too, tick the keyboard box when you send the file."
+msgstr "Les %(count)s commandes clavier et souris de votre fichier ont été laissées de côté. Pour les convertir aussi, cochez la case du clavier à l’envoi du fichier."
 
 msgid "Reference cards of the converted profile"
 msgstr "Cartes de référence du profil converti"
