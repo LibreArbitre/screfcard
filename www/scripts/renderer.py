@@ -27,6 +27,30 @@ except ImportError as e:
 from .models import Config
 from . import card_language
 from .utils import getFontPath, transKey, logError
+
+# Looked at before res/ for a card background (keyboard.jpg...), for a site
+# built on this one: folders, or functions name -> path or None (screfcard:
+# sc/titles.py, the backgrounds without "Elite: Dangerous" in their title).
+TEMPLATE_OVERRIDES = []
+
+
+def _template_override(name):
+    """Path of a background given by TEMPLATE_OVERRIDES, None otherwise."""
+    from pathlib import Path as _Path
+    for entry in TEMPLATE_OVERRIDES:
+        if callable(entry):
+            try:
+                found = entry(name)
+            except Exception as e:  # a broken override must not stop the card
+                logError(f'template override failed for {name}: {e}\n')
+                found = None
+            if found:
+                return str(found)
+            continue
+        candidate = _Path(entry) / name
+        if candidate.is_file():
+            return str(candidate)
+    return None
 from .mapping_runtime import matches_input, normalize_input
 
 # Import data files
@@ -111,7 +135,7 @@ def createKeyboardImage(physicalKeys, modifiers, source, imageDevices,
     if filePath.exists():
         return True
     
-    with Image(filename='../res/' + source + '.jpg') as sourceImg:
+    with Image(filename=_template_override(source + '.jpg') or '../res/' + source + '.jpg') as sourceImg:
         with Drawing() as context:
             # Font defaults
             context.font = getFontPath('Regular', 'Normal')
@@ -749,7 +773,8 @@ def createKeyboardLayoutImage(physicalKeys, modifiers, layout, config, styling):
 
     # Find the template image (white background with title)
     from pathlib import Path as _Path
-    for candidate in [
+    override = _template_override('keyboard-layout.jpg')
+    for candidate in ([_Path(override)] if override else []) + [
         _Path('../res/keyboard-layout.jpg'),
         _Path('res/keyboard-layout.jpg'),
         _Path('static/images/keyboard-layout.jpg'),
@@ -886,7 +911,8 @@ def createBlockImage(supportedDeviceKey, strokeColor='Red', fillColor='LightGree
     config.makeDir()
     filePath = config.pathWithSuffix('.jpg')
     
-    with Image(filename='../res/' + supportedDevice['Template'] + '.jpg') as sourceImg:
+    with Image(filename=_template_override(supportedDevice['Template'] + '.jpg')
+               or '../res/' + supportedDevice['Template'] + '.jpg') as sourceImg:
         with Drawing() as context:
             if not dryRun:        
                 context.font = getFontPath('Regular', 'Normal')

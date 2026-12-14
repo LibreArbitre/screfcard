@@ -56,6 +56,7 @@ Then:
 | `www/api.py` | Same as `web.py` for `/api/v1/generate` | Same |
 | `www/templates/index.html` | `accept` of the file field from `game.upload_suffixes` | `.xml` for Star Citizen |
 | `www/file-upload.js` | Checks the file name against the field's `accept` | Same |
+| `www/scripts/renderer.py` | `TEMPLATE_OVERRIDES`: folders or functions looked at before `res/` for a card background | Legacy card titles without "Elite: Dangerous" (`www/sc/titles.py`, registered by `sc.site.setup`) |
 | `www/i18n.py` | `OVERLAYS`: folders of `<lang>.po` read over the main catalogue | French and German pages in Star Citizen words (`www/sc/translations`, loaded by `sc.site.setup`) |
 
 `www/game.py` and `tests/test_game.py` are new files, written so that they can be proposed to EDRefCard unchanged.
@@ -77,6 +78,8 @@ In `www/sc/templates/`, loaded first when `GAME=sc`. After each merge, look at w
 |---|---|---|
 | `index.html` | `www/templates/index.html` | Star Citizen texts, action groups instead of Elite's categories, no transpose or search tools, no game image yet, fan site notice |
 | `base.html` | `www/templates/base.html` | Title, description, footer notice, `sc/static/sc-theme.css` after every page's styles |
+
+`www/sc/titles.py` takes "Elite: Dangerous" out of the title drawn in 52 legacy card backgrounds (`www/res/*.jpg`), keeping the leader lines in place; the result is cached in `configs/sc-cache/templates`. `PREFIXES` pins each checked image by hash and `NO_PREFIX` lists the VIRPIL and Winwing ones whose title has no Elite: `tests/sc/test_titles.py` fails when EDRefCard adds or changes a template, look at its title then update the table.
 
 `www/sc/translations/<lang>.po` translates the texts of the Star Citizen templates and the action groups, and replaces EDRefCard's translations that speak of Elite (`en.po` only for texts the page rewrite does not cover). `tests/sc/test_translations.py` fails when EDRefCard rewords one of them, or when a new text of the Star Citizen templates has no French or German. The fan site and trademark notices stay in English.
 
