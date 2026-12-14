@@ -1,0 +1,117 @@
+"""Copy of the published photo cards between two sites (tools/photo_cards.py)."""
+import importlib.util
+import json
+import sqlite3
+import tempfile
+import unittest
+from contextlib import closing, contextmanager, redirect_stdout
+from io import StringIO
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+spec = importlib.util.spec_from_file_location('photo_cards', ROOT / 'tools' / 'photo_cards.py')
+photo_cards = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(photo_cards)
+
+SCHEMA = '''
+CREATE TABLE controller_mappings (
+    id INTEGER PRIMARY KEY AUTOINCREMENT, device_id TEXT NOT NULL UNIQUE,
+    device_name TEXT NOT NULL, template_name TEXT NOT NULL, image_filename TEXT NOT NULL,
+    image_width INTEGER NOT NULL, image_height INTEGER NOT NULL, mapping_json TEXT NOT NULL,
+    created_at TIMESTAMP, updated_at TIMESTAMP, status TEXT, updated_by TEXT,
+    published_snapshot TEXT, has_draft INTEGER NOT NULL DEFAULT 0);
+CREATE TABLE legacy_device_aliases (
+    device_id TEXT PRIMARY KEY, legacy_key TEXT NOT NULL, created_at TIMESTAMP, created_by TEXT);
+'''
+
+
+@contextmanager
+def connect(db):
+    """A connection that commits and closes (Windows keeps open files locked)."""
+    with closing(sqlite3.connect(db)) as conn, conn:
+        yield conn
+
+
+def site(folder):
+    folder.mkdir()
+    (folder / 'controllers').mkdir()
+    db = folder / 'site.db'
+    with connect(db) as conn:
+        conn.executescript(SCHEMA)
+    return db, folder / 'controllers'
+
+
+def add_mapping(db, device_id, status='published', image='stick'):
+    mapping = json.dumps({'title': device_id, 'image': image, 'boxes': []})
+    snapshot = json.dumps({'mapping_json': mapping}) if status == 'published' else None
+    with connect(db) as conn:
+        conn.execute('INSERT INTO controller_mappings (device_id, device_name, template_name, '
+                     'image_filename, image_width, image_height, mapping_json, status, '
+                     'published_snapshot, has_draft) VALUES (?,?,?,?,?,?,?,?,?,?)',
+                     (device_id, device_id, image, f'{image}.jpg', 10, 10, mapping, status,
+                      snapshot, 1))
+
+
+def device_ids(db):
+    with connect(db) as conn:
+        return sorted(r[0] for r in conn.execute('SELECT device_id FROM controller_mappings'))
+
+
+class PhotoCardCopyTests(unittest.TestCase):
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        root = Path(self.tmp.name)
+        self.src_db, self.src_images = site(root / 'source')
+        self.dst_db, self.dst_images = site(root / 'target')
+        self.archive = root / 'cards.tar.gz'
+        add_mapping(self.src_db, '231D0129', image='gunfighter')
+        add_mapping(self.src_db, '231D9999', status='draft', image='draft')
+        (self.src_images / 'gunfighter.jpg').write_bytes(b'jpeg')
+        (self.src_images / 'draft.jpg').write_bytes(b'draft')
+        with connect(self.src_db) as conn:
+            conn.execute("INSERT INTO legacy_device_aliases VALUES ('231D0200', 'Gladiator', NULL, 'admin')")
+
+    def tearDown(self):
+        self.tmp.cleanup()
+
+    def run_tool(self, *args):
+        with redirect_stdout(StringIO()) as out:
+            self.assertEqual(photo_cards.main([str(a) for a in args]), 0)
+        return out.getvalue()
+
+    def copy(self, *extra):
+        self.run_tool('export', '--db', self.src_db, '--images', self.src_images, self.archive)
+        return self.run_tool('import', '--db', self.dst_db, '--images', self.dst_images,
+                             *extra, self.archive)
+
+    def test_published_cards_and_images_are_copied_drafts_are_not(self):
+        self.copy()
+        self.assertEqual(device_ids(self.dst_db), ['231D0129'])
+        self.assertEqual((self.dst_images / 'gunfighter.jpg').read_bytes(), b'jpeg')
+        self.assertFalse((self.dst_images / 'draft.jpg').exists())
+        with connect(self.dst_db) as conn:
+            self.assertEqual(conn.execute('SELECT has_draft FROM controller_mappings').fetchone()[0], 0)
+            self.assertEqual(conn.execute('SELECT legacy_key FROM legacy_device_aliases').fetchone()[0],
+                             'Gladiator')
+
+    def test_existing_cards_are_kept_unless_replaced(self):
+        add_mapping(self.dst_db, '231d0129', image='mine')
+        self.assertIn('kept 1', self.copy())
+        with connect(self.dst_db) as conn:
+            self.assertEqual(conn.execute('SELECT template_name FROM controller_mappings').fetchone()[0],
+                             'mine')
+        self.assertIn('replaced 1', self.copy('--replace'))
+
+    def test_import_twice_adds_nothing(self):
+        self.copy()
+        self.assertIn('imported 0 mappings', self.copy())
+        self.assertEqual(device_ids(self.dst_db), ['231D0129'])
+
+    def test_export_never_writes_the_source(self):
+        before = self.src_db.read_bytes()
+        self.run_tool('export', '--db', self.src_db, '--images', self.src_images, self.archive)
+        self.assertEqual(self.src_db.read_bytes(), before)
+
+
+if __name__ == '__main__':
+    unittest.main()

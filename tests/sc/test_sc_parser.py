@@ -95,6 +95,14 @@ class LayoutTests(unittest.TestCase):
         self.assertIn('33448390::1', found)
         self.assertEqual(found['33444390::0']['Template'], 'vpc-alpha-prime-right')
 
+    def test_photo_card_controllers_and_virtual_joystick(self):
+        (_, _, found), _ = parse((FIXTURES / 'layout_19APR2025_exported.xml').read_text('utf-8'))
+        self.assertIn('231D012E::0', found)  # STECS Modern Throttle Max (photo card on the site)
+        self.assertIn('231D0125::0', found)  # Gunfighter
+        self.assertIn('044FB351::0', found)  # F16 MFD 1, drawn on the Cougar MFD template
+        (_, _, found), _ = parse((FIXTURES / 'layout_OSAM_BINDINGS_exported.xml').read_text('utf-8'))
+        self.assertIn('231D3205::0', found)  # Gladiator NXT EVO Omni Throttle Left + SEM
+
     def test_keyboard_bindings(self):
         (physical, _, found), _ = parse(VIRPIL.read_text('utf-8'))
         self.assertIn('Keyboard::0', found)
