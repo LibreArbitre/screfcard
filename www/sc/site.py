@@ -53,9 +53,17 @@ def _title(match):
     return f'<title>{text}</title>'
 
 
+# The stored layout keeps the internal name <id>.binds; the browser saves it
+# under the name the game gives exported layouts.
+DOWNLOAD = ('refcard.html', 'href="{{ binds_url }}" class="btn-secondary" download>')
+_DOWNLOAD = re.compile(r'href="([^"]*/([^"/]+)\.binds)" class="btn-secondary" download>')
+
+
 def rewrite(html):
     """The page with its Elite Dangerous words written for Star Citizen."""
     html = _TITLE.sub(_title, html, count=1)
+    html = _DOWNLOAD.sub(lambda m: f'href="{m.group(1)}" class="btn-secondary" '
+                                   f'download="layout_{m.group(2)}_exported.xml">', html)
     for pattern, replacement in _COMPILED:
         html = pattern.sub(replacement.replace('\\', '\\\\'), html)
     return html

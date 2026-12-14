@@ -14,6 +14,12 @@ class RewriteTests(unittest.TestCase):
             source = (TEMPLATES / template).read_text('utf-8')
             self.assertIn(text, ' '.join(source.split()), f'{template}: {text!r}')
 
+    def test_download_keeps_the_game_file_name(self):
+        template, text = site.DOWNLOAD
+        self.assertIn(text, (TEMPLATES / template).read_text('utf-8'))
+        html = '<a href="https://x/configs/ab/ab-card.binds" class="btn-secondary" download>'
+        self.assertIn('download="layout_ab-card_exported.xml"', site.rewrite(html))
+
     def test_title_and_words(self):
         html = ('<title>EDRefCard - Elite: Dangerous Reference Card Generator</title>'
                 '<h1>EDRefCard</h1><a href="x">💾 Download .binds</a>')
