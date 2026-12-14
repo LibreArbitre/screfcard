@@ -25,6 +25,7 @@ from flask import (Blueprint, abort, current_app, redirect, render_template,
 from flask_limiter.util import get_remote_address
 from itsdangerous import BadSignature, URLSafeTimedSerializer
 
+import game
 import i18n
 from extensions import limiter
 from i18n import _
@@ -33,6 +34,9 @@ contact_bp = Blueprint('contact', __name__)
 
 FORUM_URL = 'https://forums.frontier.co.uk/threads/627609/'
 CARD_URL = 'https://edrefcard.info/binds/{}'
+# Star Citizen: the mails name their site, so one mailbox can sort them
+# ([SCRefCard] subject, CONTACT_TO=support+sc@...), and link to its cards.
+CARD_URLS = {'sc': 'https://sc.edrefcard.info/binds/{}'}
 
 SUBJECTS = {
     'controller': 'Missing controller',
@@ -149,11 +153,12 @@ def _header_safe(value):
 def build_message(values, settings, ip, user_agent):
     """The mail to the maintainers. Only validated values reach the headers."""
     msg = EmailMessage()
-    subject = f'[EDRefCard] {SUBJECTS[values["subject"]]}'
+    site = game.current()
+    subject = f'[{site.site_name}] {SUBJECTS[values["subject"]]}'
     if values['card']:
         subject += f' ({values["card"]})'
     msg['Subject'] = subject
-    msg['From'] = formataddr(('EDRefCard contact form', settings['user']))
+    msg['From'] = formataddr((f'{site.site_name} contact form', settings['user']))
     msg['To'] = settings['to']
     msg['Message-ID'] = make_msgid(domain=settings['user'].rpartition('@')[2] or None)
     if values['email']:
@@ -170,7 +175,7 @@ def build_message(values, settings, ip, user_agent):
         f'Language: {i18n.current()}',
     ]
     if values['card']:
-        lines.append(f'Card: {CARD_URL.format(values["card"])}')
+        lines.append(f'Card: {CARD_URLS.get(site.id, CARD_URL).format(values["card"])}')
     lines += [
         '',
         values['message'],
