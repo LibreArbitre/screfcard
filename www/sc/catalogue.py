@@ -40,6 +40,19 @@ GROUPS = {
     'Misc':             ((), 'General', '#78909C'),
 }
 
+# How an activation mode is written after the action's label on the card.
+# Modes absent from this table (press, all, the 'quicker' variants...) are
+# the usual press and add nothing.
+MODE_LABELS = {
+    'tap': 'tap', 'tap_quicker': 'tap',
+    'double_tap': 'double tap', 'double_tap_nonblocking': 'double tap',
+    'delayed_press': 'long press', 'delayed_press_medium': 'long press',
+    'delayed_press_long': 'long press',
+    'hold': 'hold', 'hold_no_retrigger': 'hold', 'delayed_hold': 'hold',
+    'delayed_hold_long': 'hold', 'delayed_hold_no_retrigger': 'hold',
+    'hold_toggle': 'hold toggle', 'smart_toggle': 'toggle',
+}
+
 GROUP_OF_MAP = {m: group for group, (maps, _, _) in GROUPS.items() for m in maps}
 ALL_GROUPS = tuple(GROUPS)
 
@@ -77,13 +90,20 @@ class Catalogue(dict):
         self.unknown = set()
 
     def get(self, name, default=None):
-        if name in self:
-            return self[name]
+        """Entry of an action; 'action.mode' gives the action's entry with the
+        activation mode after its label (sc/parser.py)."""
         if not name:
             return default
-        self.unknown.add(name)
-        return {'Group': 'Misc', 'Category': 'General', 'Order': 9999,
-                'Name': label_from_name(name), 'Type': 'Digital', 'HideIfSameAs': []}
+        action, _, mode = name.partition('.')
+        if action in self:
+            entry = self[action]
+        else:
+            self.unknown.add(action)
+            entry = {'Group': 'Misc', 'Category': 'General', 'Order': 9999,
+                     'Name': label_from_name(action), 'Type': 'Digital', 'HideIfSameAs': []}
+        if mode:
+            entry = {**entry, 'Name': f"{entry['Name']} ({MODE_LABELS.get(mode, mode.replace('_', ' '))})"}
+        return entry
 
 
 PREFIXES = ('v_', 'pc_', 'ui_', 'foip_', 'mobiglas_')

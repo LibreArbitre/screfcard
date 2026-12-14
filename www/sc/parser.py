@@ -19,9 +19,9 @@ from scripts.parser import parseBindings
 
 from . import catalogue, devices, inputs
 
-# Activation modes drawn like Elite Dangerous "hold" bindings
-HOLD_MODES = frozenset({'hold', 'delayed_hold', 'delayed_hold_long', 'delayed_hold_no_retrigger',
-                        'hold_no_retrigger', 'hold_toggle'})
+# Separates an action from its activation mode in the element names of the
+# rewritten document: v_eject.double_tap (catalogue.Catalogue.get reads it)
+MODE_SEPARATOR = '.'
 
 _PARSER = etree.XMLParser(resolve_entities=False, no_network=True, huge_tree=False)
 
@@ -65,13 +65,11 @@ def joysticks(root):
     return found
 
 
-def _binding(device, index, key, modifiers, hold):
+def _binding(device, index, key, modifiers):
     element = etree.Element('Binding', Device=device, DeviceIndex=str(index), Key=key)
     for mod_device, mod_index, mod_key in modifiers:
         etree.SubElement(element, 'Modifier', Device=mod_device, DeviceIndex=str(mod_index),
                          Key=mod_key)
-    if hold:
-        etree.SubElement(element, 'Hold')
     return element
 
 
@@ -104,7 +102,7 @@ def to_binds(xml):
             name = action.get('name')
             if not name:
                 continue
-            bindings = []
+            bindings = {}  # element name -> bindings, one element per activation mode
             for rebind in action.iter('rebind'):
                 split = inputs.split_input(rebind.get('input'))
                 if split is None:
@@ -115,10 +113,10 @@ def to_binds(xml):
                     continue
                 device, index, key, modifiers = translated
                 mode = rebind.get('activationMode') or action.get('activationMode') or ''
-                bindings.append(_binding(device, index, key, modifiers, mode in HOLD_MODES))
-            if bindings:
-                element = etree.SubElement(out, name)
-                element.extend(bindings)
+                tag = f'{name}{MODE_SEPARATOR}{mode}' if mode in catalogue.MODE_LABELS else name
+                bindings.setdefault(tag, []).append(_binding(device, index, key, modifiers))
+            for tag, elements in bindings.items():
+                etree.SubElement(out, tag).extend(elements)
     return out
 
 
@@ -133,5 +131,17 @@ def parse(run_id, xml, display_groups, errors):
         from scripts.utils import logError
         logError(f'{run_id}: unreadable Star Citizen layout: {e}\n')
         return {}, {}, {}
+    unknown = unknown_actions(document)
+    if unknown:
+        from scripts.utils import logError
+        logError(f'{run_id}: Star Citizen actions not in the catalogue: {", ".join(unknown)}\n')
     text = etree.tostring(document, encoding='unicode')
     return parseBindings(run_id, text, display_groups, errors, catalogue=catalogue.catalogue())
+
+
+def unknown_actions(document):
+    """Bound actions of a rewritten document that the catalogue does not list
+    (added or renamed by a patch since the catalogue was built)."""
+    known = catalogue.catalogue()
+    names = {element.tag.partition(MODE_SEPARATOR)[0] for element in document}
+    return sorted(name for name in names if name not in known)

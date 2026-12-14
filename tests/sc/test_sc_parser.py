@@ -122,12 +122,24 @@ class LayoutTests(unittest.TestCase):
         self.assertIn('Key_LeftAlt', modifier_key)
         self.assertIn('Keyboard::0::Key_LeftAlt', modifiers)
 
-    def test_hold_is_drawn_like_elite_hold(self):
+    def test_activation_mode_follows_the_label(self):
         xml = layout({1: 'S {0200231D-0000-0000-0000-504944564944}'},
-                     [('v_eject', 'js1_button3', 'hold')])
+                     [('v_eject', 'js1_button3', 'double_tap'), ('v_brake', 'js1_button4', 'press'),
+                      ('v_afterburner', 'js1_button5', 'delayed_hold')])
         (physical, _, _), _ = parse(xml)
-        (modifier_key,) = physical['231D0200::0::Joy_3']['Binds']
-        self.assertIn('HOLD', modifier_key)
+        def names(key):
+            return [c['Name'] for c in physical[key]['Binds']['Unmodified']['Controls'].values()]
+        self.assertTrue(names('231D0200::0::Joy_3')[0].endswith('(double tap)'))
+        self.assertNotIn('(', names('231D0200::0::Joy_4')[0])  # press is the usual mode
+        self.assertTrue(names('231D0200::0::Joy_5')[0].endswith('(hold)'))
+
+    def test_same_action_in_two_modes(self):
+        xml = layout({1: 'S {0200231D-0000-0000-0000-504944564944}'}, [])
+        xml = xml.replace('</actionmap>', '<action name="v_eject"><rebind input="js1_button3"/>'
+                          '<rebind input="js1_button4" activationMode="double_tap"/></action></actionmap>')
+        (physical, _, _), _ = parse(xml)
+        self.assertIn('v_eject', commands(physical, '231D0200::0::Joy_3'))
+        self.assertIn('v_eject.double_tap', commands(physical, '231D0200::0::Joy_4'))
 
     def test_unknown_action_keeps_a_readable_label(self):
         xml = layout({1: 'S {0200231D-0000-0000-0000-504944564944}'},
@@ -136,6 +148,26 @@ class LayoutTests(unittest.TestCase):
         control = physical['231D0200::0::Joy_2']['Binds']['Unmodified']['Controls']['v_brand_new_action']
         self.assertEqual(control['Group'], 'Misc')
         self.assertEqual(control['Name'], 'Brand new action')
+
+    def test_unknown_actions_are_listed(self):
+        xml = layout({1: 'S {0200231D-0000-0000-0000-504944564944}'},
+                     [('v_brand_new_action', 'js1_button2', 'double_tap'), ('v_pitch', 'js1_y', None)])
+        self.assertEqual(sc_parser.unknown_actions(sc_parser.to_binds(xml)), ['v_brand_new_action'])
+
+    def test_unknown_action_report(self):
+        import tempfile
+        from sc import unknown_actions
+        with tempfile.TemporaryDirectory() as tmp:
+            folder = Path(tmp) / 'ab'
+            folder.mkdir()
+            xml = layout({1: 'S {0200231D-0000-0000-0000-504944564944}'},
+                         [('v_brand_new_action', 'js1_button2', None)])
+            (folder / 'ab-one.binds').write_text(xml, 'utf-8')
+            (folder / 'ab-two.binds').write_text(xml, 'utf-8')
+            (folder / 'ab-elite.binds').write_text('<Root PresetName="x"/>', 'utf-8')
+            counts, layouts = unknown_actions.scan(tmp)
+        self.assertEqual(layouts, 2)
+        self.assertEqual(counts['v_brand_new_action'], 2)
 
     def test_unreadable_file(self):
         (physical, _, found), errors = parse('this is not xml')
