@@ -24,6 +24,7 @@
       <a class="on" href="{{ url_for('web.index') }}" aria-current="page">{{ _('Generate') }}</a>
       <a href="{{ url_for('web.list_configs') }}">{{ _('Published cards') }}</a>
       <a href="{{ url_for('web.list_devices') }}">{{ _('Supported devices') }}</a>
+      <a href="{{ url_for('sc_convert') }}">{{ _('From Elite Dangerous') }}</a>
       <a href="{{ url_for('web.stats') }}">{{ _('Stats') }}</a>
       <a href="{{ url_for('contact.contact_form') }}">{{ _('Contact') }}</a>
     </nav>
@@ -32,6 +33,7 @@
       <nav aria-label="{{ _('Main') }}">
         <a href="{{ url_for('web.list_configs') }}">{{ _('Published cards') }}</a>
         <a href="{{ url_for('web.list_devices') }}">{{ _('Supported devices') }}</a>
+        <a href="{{ url_for('sc_convert') }}">{{ _('From Elite Dangerous') }}</a>
         <a href="{{ url_for('web.stats') }}">{{ _('Stats') }}</a>
         <a href="{{ url_for('contact.contact_form') }}">{{ _('Contact') }}</a>
       </nav>
@@ -88,6 +90,7 @@
         <input id="fileupload" name="bindings" type="file" accept="{{ game.upload_suffixes|join(',') if game else '.binds' }}" required>
       </div>
       <p class="path">{{ _('Found in') }} <code>StarCitizen\LIVE\user\client\0\controls\mappings</code>, <code>layout_&lt;name&gt;_exported.xml</code></p>
+      <p class="path sc-from-elite">{% trans url=url_for('sc_convert') %}Coming from Elite Dangerous? <a href="{{ url }}">Convert your .binds file</a> into a Star Citizen profile.{% endtrans %}</p>
     </div></div>
 
     <div class="panel cham"><div class="in">

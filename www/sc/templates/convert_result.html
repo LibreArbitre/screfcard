@@ -1,0 +1,160 @@
+{% extends "base.html" %}
+
+{% block title %}{{ _('Your Star Citizen profile, converted from Elite Dangerous - SCRefCard') }}{% endblock %}
+
+{% block head %}
+<link rel="stylesheet" type="text/css" href="{{ url_for('web.serve_static', filename='sc/static/sc-convert.css') }}">
+{% endblock %}
+
+{% macro code(text) %}<code>{{ text }}</code>{% endmacro %}
+
+{% block content %}
+<div id="container">
+    <div id="banner">
+        <h1>{{ _('Your Star Citizen profile') }}</h1>
+        <p class="text-muted">{{ _('%(done)s bindings converted, %(todo)s to bind again in game, %(none)s without a Star Citizen equivalent.', done=report.converted|length, todo=report.todo|length, none=report.none|length) }}</p>
+        <a href="{{ url_for('web.index') }}" class="banner-home-link" title="{{ _('Return to homepage') }}">✕</a>
+    </div>
+
+    <div id="content" class="text-left convert-page">
+        <p class="convert-actions">
+            <a class="btn-primary" href="{{ layout_url }}" download="{{ layout_name }}">{{ _('Download the profile') }}</a>
+            <a class="btn-secondary" href="{{ url_for('web.show_binds', run_id=run_id) }}">{{ _('Open the card page') }}</a>
+        </p>
+        <p class="field-help">{{ code(layout_name) }}. {{ _('Keep the address of this page to come back to this list while you set up the game.') }}</p>
+
+        <section>
+            <h2>{{ _('Load it in Star Citizen') }}</h2>
+            <ol class="convert-steps">
+                <li>{% trans folder='<code>StarCitizen\\LIVE\\user\\client\\0\\controls\\mappings</code>'|safe %}Put the file in {{ folder }} (create the mappings folder if it is missing).{% endtrans %}</li>
+                <li>{% trans profile=report.profile %}In game, open <b>Options › Keybindings › Control Profiles</b> and choose <b>{{ profile }}</b>.{% endtrans %}</li>
+                {% if report.joysticks %}
+                <li>{{ _('Match each joystick of the profile to your controller:') }}
+                    <table class="convert-table convert-devices">
+                        <thead><tr><th>{{ _('In the profile') }}</th><th>{{ _('Your controller') }}</th><th>{{ _('Bindings') }}</th></tr></thead>
+                        <tbody>
+                        {% for stick in report.joysticks %}
+                        <tr><td>{{ _('Joystick %(number)s', number=stick.instance) }} {{ code('js' ~ stick.instance) }}</td>
+                            <td>{{ stick.name }}{% if stick.index %} ({{ _('number %(n)s of this model', n=stick.index + 1) }}){% endif %}{% if not stick.vid_pid %} <span class="text-muted">{{ _('(hardware ids unknown)') }}</span>{% endif %}</td>
+                            <td>{{ stick.binds }}</td></tr>
+                        {% endfor %}
+                        </tbody>
+                    </table>
+                </li>
+                {% endif %}
+                <li>{{ _('Load the profile, then fly it somewhere quiet before you need it.') }}</li>
+            </ol>
+        </section>
+
+        <section>
+            <h2>{{ _('Check in game') }}</h2>
+            <ul class="convert-checks">
+                <li>{{ _('Default bindings: this site does not know them yet, so a converted button can also trigger an action the game binds by default. Look at each of your buttons in the Keybindings screen and clear what doubles.') }}</li>
+                {% if report.joysticks %}
+                <li>{{ _('Controllers: whether the game recognises each controller by itself when it loads the profile has not been confirmed yet. If a stick does nothing, it is matched to the wrong joystick number.') }}</li>
+                {% endif %}
+                {% if report.has_axes %}
+                <li>{{ _('Axis directions: the inversion of each flight axis was carried over with a rule worked out from the Thrustmaster T.16000M presets of both games. Move each axis once; if one goes the wrong way, invert it in the game options.') }}</li>
+                {% endif %}
+                {% if report.has_sliders %}
+                <li>{{ _('Throttle and sliders: the U and V axes of Elite Dangerous become slider1 and slider2. If a lever does nothing, bind it again in game.') }}</li>
+                {% endif %}
+                {% if report.has_keys and report.keyboard_by_place %}
+                <li>{{ _('Keyboard: your file was written on a %(layout)s keyboard. Star Citizen names a key by its place on a US keyboard, so the same physical keys were kept: the game will show US letters for them.', layout=report.keyboard_layout) }}</li>
+                {% elif report.has_keys and not report.keyboard_known %}
+                <li>{{ _('Keyboard: this site does not know the %(layout)s keyboard layout. Keys were converted by name; some letters and signs may sit on another key in Star Citizen.', layout=report.keyboard_layout or '?') }}</li>
+                {% endif %}
+                {% for input, labels in report.shared.items() %}
+                <li>{{ _('%(input)s is on several actions: %(actions)s.', input=input, actions=labels|join(', ')) }}</li>
+                {% endfor %}
+                {% if report.keyboard_left_out %}
+                <li>{{ _('As asked, the %(count)s keyboard and mouse bindings of your file were left out.', count=report.keyboard_left_out) }}</li>
+                {% endif %}
+            </ul>
+        </section>
+
+        {% if card and (card.created_images or card.data_driven_images or card.keyboard_layout_image) %}
+        <section>
+            <h2>{{ _('Reference cards of the converted profile') }}</h2>
+            {% set dir = card.image_dir|default(run_id[:2]) %}
+            {% for image in card.created_images %}
+            {% set parts = image.split('::') %}
+            {% set template = card.supported_devices[parts[0]]['Template'] %}
+            {% set index = parts[1]|int if parts|length > 1 else 0 %}
+            <a href="{{ url_for('web.show_binds', run_id=run_id) }}"><img class="refcard-image" loading="lazy"
+                src="{{ url_for('web.serve_config', path=dir ~ '/' ~ run_id ~ '-' ~ template ~ ('-' ~ index if index else '') ~ '.jpg') }}"
+                alt="{{ _('%(device)s reference card', device=parts[0]) }}"></a>
+            {% endfor %}
+            {% for base in card.data_driven_images %}
+            <a href="{{ url_for('web.show_binds', run_id=run_id) }}"><img class="refcard-image" loading="lazy"
+                src="{{ url_for('web.serve_config', path=dir ~ '/' ~ run_id ~ '-' ~ base ~ '.jpg') }}"
+                alt="{{ _('Controller reference card') }}"></a>
+            {% endfor %}
+            {% if card.keyboard_layout_image %}
+            <a href="{{ url_for('web.show_binds', run_id=run_id) }}"><img class="refcard-image" loading="lazy"
+                src="{{ url_for('web.serve_config', path=dir ~ '/' ~ run_id ~ '-keyboard-layout.jpg') }}"
+                alt="{{ _('Keyboard visual layout') }}"></a>
+            {% endif %}
+        </section>
+        {% endif %}
+
+        {% if report.todo %}
+        <section>
+            <h2>{{ _('To bind again in game') }}</h2>
+            <p>{{ _('These commands have a Star Citizen equivalent, but their binding could not be written in the profile.') }}</p>
+            <div class="convert-scroll">
+            <table class="convert-table">
+                <thead><tr><th>{{ _('Elite Dangerous command') }}</th><th>{{ _('Your binding') }}</th><th>{{ _('Star Citizen action') }}</th><th>{{ _('Why') }}</th></tr></thead>
+                <tbody>
+                {% for entry in report.todo %}
+                <tr><td>{{ entry.label }}</td>
+                    <td>{{ entry.device }}<br><span class="convert-input">{{ entry.input }}</span></td>
+                    <td>{{ entry.action_label }}<br><span class="text-muted">{{ _(entry.action_group) }}</span></td>
+                    <td>{{ _(reasons[entry.reason]) }}{% if entry.other %} ({{ entry.other }}){% endif %}</td></tr>
+                {% endfor %}
+                </tbody>
+            </table>
+            </div>
+        </section>
+        {% endif %}
+
+        <section>
+            <h2>{{ _('Converted') }}</h2>
+            <div class="convert-scroll">
+            <table class="convert-table">
+                <thead><tr><th>{{ _('Elite Dangerous command') }}</th><th>{{ _('Your binding') }}</th><th>{{ _('Star Citizen action') }}</th><th>{{ _('In the profile') }}</th></tr></thead>
+                <tbody>
+                {% for entry in report.converted %}
+                <tr><td>{{ entry.label }}</td>
+                    <td>{{ entry.device }}<br><span class="convert-input">{{ entry.input }}</span></td>
+                    <td>{{ entry.action_label }}<br><span class="text-muted">{{ _(entry.action_group) }}</span>
+                        {% if entry.note and notes[entry.note] %}<br><span class="convert-note">{{ _(notes[entry.note]) }}</span>{% endif %}</td>
+                    <td>{{ code(entry.sc_input) }}{% if entry.inverted %}<br><span class="convert-note">{{ _('inverted') }}</span>{% endif %}</td></tr>
+                {% endfor %}
+                </tbody>
+            </table>
+            </div>
+        </section>
+
+        {% if report.none %}
+        <section>
+            <h2>{{ _('Without a Star Citizen equivalent') }}</h2>
+            <p>{{ _('Bound in your file, left out of the profile. Their buttons are free for Star Citizen actions that Elite Dangerous does not have.') }}</p>
+            {% for group, entries in none_groups %}
+            <details class="convert-group">
+                <summary>{{ group }} <span class="text-muted">({{ entries|length }})</span></summary>
+                <ul>
+                    {% for entry in entries %}
+                    <li>{{ entry.label }}: <span class="convert-input">{{ entry.device }}, {{ entry.input }}</span>{% if entry.reason == 'context' %} <span class="text-muted">{{ _(reasons[entry.reason]) }}</span>{% endif %}</li>
+                    {% endfor %}
+                </ul>
+            </details>
+            {% endfor %}
+        </section>
+        {% endif %}
+
+        <p class="field-help">{% trans contact=url_for('contact.contact_form', card=run_id) %}Something came out wrong, or a command should have an equivalent? <a href="{{ contact }}">Tell us</a>: your card reference is filled in for you.{% endtrans %}
+            <a href="{{ url_for('sc_convert') }}">{{ _('Convert another file') }}</a></p>
+    </div>
+</div>
+{% endblock %}

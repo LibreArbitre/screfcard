@@ -39,6 +39,22 @@ def _sc_template_ids():
     return {msg if isinstance(msg, str) else msg[0] for _, _, msg, _, _ in found}
 
 
+def _converter_ids():
+    """Texts of the converter from Elite Dangerous: its two pages, its link on
+    the home page, its messages and the notes of its table. They name Elite
+    Dangerous and its .binds files on purpose."""
+    from babel.messages.extract import extract_from_file
+    from sc import convert_site
+    ids = set(convert_site.texts())
+    found = extract_from_file('python', str(WWW / 'sc' / 'convert_site.py'), keywords={'_': None})
+    ids |= {msg if isinstance(msg, str) else msg[0] for _, msg, _, _ in found}
+    for name in ('convert.html', 'convert_result.html'):
+        found = extract_from_file('jinja2', str(WWW / 'sc' / 'templates' / name),
+                                  options={'extensions': 'jinja2.ext.i18n', 'trimmed': 'true'})
+        ids |= {msg if isinstance(msg, str) else msg[0] for _, msg, _, _ in found}
+    return ids | {text for text in _sc_template_ids() if 'Elite Dangerous' in text}
+
+
 def _notice_ids():
     """Texts of the card page notices (www/notices.py), translated at display time."""
     from babel.messages.extract import extract_from_file
@@ -50,15 +66,17 @@ class OverlayTests(unittest.TestCase):
     def test_every_entry_still_matches_a_text_of_the_site(self):
         # Fails when EDRefCard rewords one of these texts: update the .po then.
         known = {m.id for m in _main('fr') if m.id} | _sc_template_ids() | set(GROUPS) | _notice_ids()
+        known |= _converter_ids()
         for lang in LANGS + ('en',):
             for message in _overlay(lang):
                 if message.id:
                     self.assertIn(message.id, known, f'{lang}: {message.id!r}')
 
     def test_no_elite_words_left(self):
+        converter = _converter_ids()
         for lang in LANGS + ('en',):
             for message in _overlay(lang):
-                if message.id and message.id != CREDIT:
+                if message.id and message.id != CREDIT and message.id not in converter:
                     self.assertIsNone(ELITE.search(message.string), f'{lang}: {message.string!r}')
 
     def test_placeholders_kept(self):
@@ -72,7 +90,7 @@ class OverlayTests(unittest.TestCase):
         for lang in LANGS:
             done = {m.id for m in _main(lang) if m.id and m.string}
             done |= {m.id for m in _overlay(lang) if m.id and m.string}
-            for text in _sc_template_ids() | set(GROUPS):
+            for text in _sc_template_ids() | set(GROUPS) | _converter_ids():
                 if not text.startswith(ENGLISH_ONLY):
                     self.assertIn(text, done, f'{lang}: {text!r}')
 

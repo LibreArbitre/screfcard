@@ -128,3 +128,302 @@ msgstr "Contrôleur sans carte photo"
 msgid "%(names)s: no photo card yet, so its bindings are listed below. Report it with the link below (your card reference \"%(ref)s\" is filled in for you) and we will try to make one."
 msgstr "%(names)s : pas encore de carte photo, ses commandes sont donc listées ci-dessous. Signalez-le avec le lien ci-dessous (la référence de votre carte, « %(ref)s », est déjà remplie) et nous essaierons d’en faire une."
 
+# Converter from Elite Dangerous (sc/templates/convert*.html, sc/convert_site.py, sc/data/ed_to_sc.json)
+
+msgid "Convert Elite Dangerous bindings to Star Citizen - SCRefCard"
+msgstr "Convertir ses commandes Elite Dangerous pour Star Citizen - SCRefCard"
+
+msgid "From Elite Dangerous to Star Citizen"
+msgstr "D’Elite Dangerous à Star Citizen"
+
+msgid "Send your Elite Dangerous bindings and get a Star Citizen control profile with the same buttons, with its reference cards."
+msgstr "Envoyez vos commandes Elite Dangerous et recevez un profil de commandes Star Citizen sur les mêmes boutons, avec ses cartes de référence."
+
+msgid "Your Elite Dangerous bindings file (.binds)"
+msgstr "Votre fichier de commandes Elite Dangerous (.binds)"
+
+#, python-format
+msgid "Found in %(folder)s: usually the most recent Custom file."
+msgstr "Il se trouve dans %(folder)s : en général le fichier Custom le plus récent."
+
+msgid "Name of the Star Citizen profile"
+msgstr "Nom du profil Star Citizen"
+
+msgid "Letters, digits, underscore and hyphen. It is the name you will pick in the game."
+msgstr "Lettres, chiffres, tiret bas et trait d’union. C’est le nom que vous choisirez dans le jeu."
+
+msgid "Convert the keyboard and mouse bindings too"
+msgstr "Convertir aussi les commandes du clavier et de la souris"
+
+msgid "Star Citizen already uses nearly every key. Untick to convert your sticks, throttles and pedals only and keep the keyboard as the game sets it."
+msgstr "Star Citizen utilise déjà presque toutes les touches. Décochez pour ne convertir que vos manches, manettes des gaz et palonniers et garder le clavier tel que le jeu le règle."
+
+msgid "Convert my bindings"
+msgstr "Convertir mes commandes"
+
+msgid "What is converted"
+msgstr "Ce qui est converti"
+
+msgid "The commands that have a clear Star Citizen equivalent: flight axes and thrusters, throttle, boost, weapon groups, targeting, power distribution, countermeasures, landing gear, lights, frame shift drive to quantum drive."
+msgstr "Les commandes qui ont un équivalent net dans Star Citizen : axes de vol et propulseurs, gaz, boost, groupes d’armes, ciblage, répartition de l’énergie, contre-mesures, train d’atterrissage, phares, moteur FSD vers moteur quantique."
+
+msgid "The same buttons, hats and axes on the same controllers, and the same physical keys on the keyboard."
+msgstr "Les mêmes boutons, chapeaux et axes sur les mêmes contrôleurs, et les mêmes touches physiques au clavier."
+
+msgid "Shift, Ctrl and Alt held with a key, and the inversion of the flight axes."
+msgstr "Maj, Ctrl et Alt tenues avec une touche, et l’inversion des axes de vol."
+
+msgid "What is not"
+msgstr "Ce qui ne l’est pas"
+
+msgid "Commands Star Citizen has nothing like: SRV, galaxy map, fighters, multicrew, exploration scanners, on foot. They are listed, never guessed."
+msgstr "Les commandes sans rien de comparable dans Star Citizen : SRV, carte galactique, chasseurs embarqués, équipage, scanners d’exploration, à pied. Elles sont listées, jamais devinées."
+
+msgid "A controller button held as a modifier, and half an axis used as a button. Star Citizen has neither: they are listed for you to bind again in game."
+msgstr "Un bouton de contrôleur tenu comme modificateur, et une moitié d’axe utilisée comme bouton. Star Citizen n’a ni l’un ni l’autre : ces commandes sont listées pour que vous les assigniez de nouveau en jeu."
+
+msgid "Curves and dead zones."
+msgstr "Les courbes et les zones mortes."
+
+msgid "Before you rely on it"
+msgstr "Avant de vous y fier"
+
+msgid "This site does not know Star Citizen's default bindings yet. A converted button can also trigger an action the game binds by default: check your buttons in the Keybindings screen after loading the profile."
+msgstr "Ce site ne connaît pas encore les commandes par défaut de Star Citizen. Un bouton converti peut aussi déclencher une action que le jeu assigne par défaut : vérifiez vos boutons dans l’écran Keybindings après avoir chargé le profil."
+
+msgid "When you load the profile, check that each joystick of the profile is matched to the right controller. Whether the game matches them by itself has not been confirmed yet."
+msgstr "Au chargement du profil, vérifiez que chaque joystick du profil correspond au bon contrôleur. Nous n’avons pas encore confirmé que le jeu les reconnaît de lui-même."
+
+#, python-format
+msgid "The converter is new and has been flown on few controllers. If something comes out wrong, <a href=\"%(contact)s\">tell us</a>."
+msgstr "Le convertisseur est récent et n’a été essayé en vol que sur peu de contrôleurs. Si un résultat est faux, <a href=\"%(contact)s\">dites-le-nous</a>."
+
+msgid "Your Star Citizen profile, converted from Elite Dangerous - SCRefCard"
+msgstr "Votre profil Star Citizen, converti depuis Elite Dangerous - SCRefCard"
+
+msgid "Your Star Citizen profile"
+msgstr "Votre profil Star Citizen"
+
+#, python-format
+msgid "%(done)s bindings converted, %(todo)s to bind again in game, %(none)s without a Star Citizen equivalent."
+msgstr "%(done)s commandes converties, %(todo)s à assigner de nouveau en jeu, %(none)s sans équivalent dans Star Citizen."
+
+msgid "Download the profile"
+msgstr "Télécharger le profil"
+
+msgid "Open the card page"
+msgstr "Ouvrir la page des cartes"
+
+msgid "Keep the address of this page to come back to this list while you set up the game."
+msgstr "Gardez l’adresse de cette page pour revenir à cette liste pendant vos réglages en jeu."
+
+msgid "Load it in Star Citizen"
+msgstr "Le charger dans Star Citizen"
+
+#, python-format
+msgid "Put the file in %(folder)s (create the mappings folder if it is missing)."
+msgstr "Placez le fichier dans %(folder)s (créez le dossier mappings s’il n’existe pas)."
+
+#, python-format
+msgid "In game, open <b>Options › Keybindings › Control Profiles</b> and choose <b>%(profile)s</b>."
+msgstr "En jeu, ouvrez <b>Options › Keybindings › Control Profiles</b> et choisissez <b>%(profile)s</b>."
+
+msgid "Match each joystick of the profile to your controller:"
+msgstr "Faites correspondre chaque joystick du profil à votre contrôleur :"
+
+msgid "In the profile"
+msgstr "Dans le profil"
+
+msgid "Your controller"
+msgstr "Votre contrôleur"
+
+msgid "Bindings"
+msgstr "Commandes"
+
+#, python-format
+msgid "Joystick %(number)s"
+msgstr "Joystick %(number)s"
+
+#, python-format
+msgid "number %(n)s of this model"
+msgstr "numéro %(n)s de ce modèle"
+
+msgid "(hardware ids unknown)"
+msgstr "(identifiants matériels inconnus)"
+
+msgid "Load the profile, then fly it somewhere quiet before you need it."
+msgstr "Chargez le profil, puis essayez-le en vol dans un endroit calme avant d’en avoir besoin."
+
+msgid "Check in game"
+msgstr "À vérifier en jeu"
+
+msgid "Default bindings: this site does not know them yet, so a converted button can also trigger an action the game binds by default. Look at each of your buttons in the Keybindings screen and clear what doubles."
+msgstr "Commandes par défaut : ce site ne les connaît pas encore, un bouton converti peut donc aussi déclencher une action que le jeu assigne par défaut. Regardez chacun de vos boutons dans l’écran Keybindings et retirez ce qui fait doublon."
+
+msgid "Controllers: whether the game recognises each controller by itself when it loads the profile has not been confirmed yet. If a stick does nothing, it is matched to the wrong joystick number."
+msgstr "Contrôleurs : nous n’avons pas encore confirmé que le jeu reconnaît chaque contrôleur de lui-même au chargement du profil. Si un manche ne répond pas, il est associé au mauvais numéro de joystick."
+
+msgid "Axis directions: the inversion of each flight axis was carried over with a rule worked out from the Thrustmaster T.16000M presets of both games. Move each axis once; if one goes the wrong way, invert it in the game options."
+msgstr "Sens des axes : l’inversion de chaque axe de vol a été reprise selon une règle déduite des préréglages Thrustmaster T.16000M des deux jeux. Bougez chaque axe une fois ; si l’un part dans le mauvais sens, inversez-le dans les options du jeu."
+
+msgid "Throttle and sliders: the U and V axes of Elite Dangerous become slider1 and slider2. If a lever does nothing, bind it again in game."
+msgstr "Gaz et curseurs : les axes U et V d’Elite Dangerous deviennent slider1 et slider2. Si un levier ne répond pas, assignez-le de nouveau en jeu."
+
+#, python-format
+msgid "Keyboard: your file was written on a %(layout)s keyboard. Star Citizen names a key by its place on a US keyboard, so the same physical keys were kept: the game will show US letters for them."
+msgstr "Clavier : votre fichier a été écrit sur un clavier %(layout)s. Star Citizen nomme une touche d’après sa place sur un clavier américain ; les mêmes touches physiques ont donc été gardées, et le jeu les affichera avec les lettres américaines."
+
+#, python-format
+msgid "Keyboard: this site does not know the %(layout)s keyboard layout. Keys were converted by name; some letters and signs may sit on another key in Star Citizen."
+msgstr "Clavier : ce site ne connaît pas la disposition de clavier %(layout)s. Les touches ont été converties par leur nom ; certaines lettres et certains signes peuvent se trouver sur une autre touche dans Star Citizen."
+
+#, python-format
+msgid "%(input)s is on several actions: %(actions)s."
+msgstr "%(input)s porte plusieurs actions : %(actions)s."
+
+#, python-format
+msgid "As asked, the %(count)s keyboard and mouse bindings of your file were left out."
+msgstr "Comme demandé, les %(count)s commandes clavier et souris de votre fichier ont été laissées de côté."
+
+msgid "Reference cards of the converted profile"
+msgstr "Cartes de référence du profil converti"
+
+msgid "To bind again in game"
+msgstr "À assigner de nouveau en jeu"
+
+msgid "These commands have a Star Citizen equivalent, but their binding could not be written in the profile."
+msgstr "Ces commandes ont un équivalent dans Star Citizen, mais leur assignation n’a pas pu être écrite dans le profil."
+
+msgid "Elite Dangerous command"
+msgstr "Commande Elite Dangerous"
+
+msgid "Your binding"
+msgstr "Votre assignation"
+
+msgid "Star Citizen action"
+msgstr "Action Star Citizen"
+
+msgid "Why"
+msgstr "Pourquoi"
+
+msgid "Converted"
+msgstr "Converties"
+
+msgid "inverted"
+msgstr "inversé"
+
+msgid "Without a Star Citizen equivalent"
+msgstr "Sans équivalent dans Star Citizen"
+
+msgid "Bound in your file, left out of the profile. Their buttons are free for Star Citizen actions that Elite Dangerous does not have."
+msgstr "Assignées dans votre fichier, absentes du profil. Leurs boutons sont libres pour les actions de Star Citizen qu’Elite Dangerous n’a pas."
+
+#, python-format
+msgid "Something came out wrong, or a command should have an equivalent? <a href=\"%(contact)s\">Tell us</a>: your card reference is filled in for you."
+msgstr "Un résultat est faux, ou une commande devrait avoir un équivalent ? <a href=\"%(contact)s\">Dites-le-nous</a> : la référence de votre carte est déjà remplie."
+
+msgid "Convert another file"
+msgstr "Convertir un autre fichier"
+
+msgid "From Elite Dangerous"
+msgstr "Depuis Elite Dangerous"
+
+#, python-format
+msgid "Coming from Elite Dangerous? <a href=\"%(url)s\">Convert your .binds file</a> into a Star Citizen profile."
+msgstr "Vous venez d’Elite Dangerous ? <a href=\"%(url)s\">Convertissez votre fichier .binds</a> en profil Star Citizen."
+
+msgid "A toggle in Star Citizen, not a held button."
+msgstr "Une bascule dans Star Citizen, pas un bouton à tenir."
+
+msgid "Check the direction of this axis in game: the look axes have no known inversion setting to carry over."
+msgstr "Vérifiez le sens de cet axe en jeu : nous ne connaissons pas de réglage d’inversion à reprendre pour les axes de vue."
+
+msgid "Cycles the camera views, third person included."
+msgstr "Fait défiler les vues de caméra, vue extérieure comprise."
+
+msgid "Cycles through the ships attacking you."
+msgstr "Fait défiler les vaisseaux qui vous attaquent."
+
+msgid "Decoupled mode is Star Citizen's closest equivalent of flight assist off."
+msgstr "Le mode découplé est ce que Star Citizen a de plus proche de l’assistance de vol coupée."
+
+msgid "Fires weapon group 1."
+msgstr "Tire avec le groupe d’armes 1."
+
+msgid "Fires weapon group 2."
+msgstr "Tire avec le groupe d’armes 2."
+
+msgid "No heat sinks in Star Citizen: this launches a decoy (flare), its defence against heat-seeking missiles."
+msgstr "Pas de dissipateur thermique dans Star Citizen : cette action lance un leurre (flare), sa défense contre les missiles à guidage thermique."
+
+msgid "Noise is Star Citizen's chaff."
+msgstr "Le brouillage (noise) est l’équivalent des paillettes dans Star Citizen."
+
+msgid "Opens the star map."
+msgstr "Ouvre la carte stellaire."
+
+msgid "Star Citizen has a single forward control for throttle and forward thrust."
+msgstr "Star Citizen n’a qu’une commande d’avance, pour les gaz comme pour la poussée avant."
+
+msgid "Star Citizen has no hardpoints to deploy: this switches between combat (SCM) and travel (NAV) modes."
+msgstr "Star Citizen n’a pas de points d’emport à déployer : cette action bascule entre le mode combat (SCM) et le mode voyage (NAV)."
+
+msgid "Star Citizen has no set-speed keys: this is the space brake, which brakes while held."
+msgstr "Star Citizen n’a pas de touches de vitesse fixe : c’est le frein spatial, qui freine tant qu’il est tenu."
+
+msgid "Star Citizen has one drive for travel: every frame shift command becomes the quantum drive."
+msgstr "Star Citizen n’a qu’un moteur de voyage : toutes les commandes du FSD deviennent le moteur quantique."
+
+msgid "Star Citizen's power triangle has shields where Elite Dangerous has systems."
+msgstr "Le triangle d’énergie de Star Citizen a les boucliers là où Elite Dangerous a les systèmes."
+
+msgid "Star Citizen's weapon presets play the part of fire groups."
+msgstr "Les préréglages d’armes de Star Citizen tiennent le rôle des groupes de tir."
+
+msgid "Switches to scanning mode."
+msgstr "Passe en mode scan."
+
+msgid "Targets the ship under your reticle."
+msgstr "Cible le vaisseau sous votre réticule."
+
+msgid "No equivalent in Star Citizen."
+msgstr "Pas d’équivalent dans Star Citizen."
+
+msgid "Star Citizen has a single set of flight controls: nothing separate for landing or for alternate controls."
+msgstr "Star Citizen n’a qu’un jeu de commandes de vol : rien de séparé pour l’atterrissage ni pour les commandes alternatives."
+
+msgid "Uses a held button as a modifier. Star Citizen only knows Shift, Ctrl and Alt held with a key."
+msgstr "Utilise un bouton tenu comme modificateur. Star Citizen ne connaît que Maj, Ctrl et Alt tenues avec une touche."
+
+msgid "Star Citizen keeps one joystick binding and one keyboard or mouse binding per action. The other binding of this command was kept."
+msgstr "Star Citizen garde une assignation joystick et une assignation clavier ou souris par action. L’autre assignation de cette commande a été gardée."
+
+msgid "Its Star Citizen action already went to another of your commands."
+msgstr "Son action Star Citizen est déjà prise par une autre de vos commandes."
+
+msgid "Half an axis used as a button: Star Citizen cannot do that."
+msgstr "Une moitié d’axe utilisée comme bouton : Star Citizen ne sait pas le faire."
+
+msgid "Mouse axes are not converted: Star Citizen already flies with the mouse."
+msgstr "Les axes de la souris ne sont pas convertis : Star Citizen se pilote déjà à la souris."
+
+msgid "Gamepad bindings are not converted yet."
+msgstr "Les commandes de manette de jeu ne sont pas encore converties."
+
+msgid "This key has no known name in Star Citizen."
+msgstr "Cette touche n’a pas de nom connu dans Star Citizen."
+
+msgid "No file received: choose your Elite Dangerous .binds file."
+msgstr "Aucun fichier reçu : choisissez votre fichier .binds d’Elite Dangerous."
+
+msgid "Only .binds files are accepted here."
+msgstr "Seuls les fichiers .binds sont acceptés ici."
+
+msgid "This does not look like an Elite Dangerous bindings file."
+msgstr "Ce fichier ne ressemble pas à un fichier de commandes Elite Dangerous."
+
+msgid "Nothing to convert: none of the commands bound in this file has a Star Citizen equivalent this page can write."
+msgstr "Rien à convertir : aucune des commandes assignées dans ce fichier n’a d’équivalent Star Citizen que cette page sache écrire."
+
+msgid "The conversion could not be stored. Please try again."
+msgstr "La conversion n’a pas pu être enregistrée. Réessayez."

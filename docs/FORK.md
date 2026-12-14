@@ -87,6 +87,18 @@ python photo_cards.py export --db /app/www/configs/edrefcard.db --images /app/ww
 python photo_cards.py import --db /app/www/configs/edrefcard.db --images /app/www/configs/controllers /tmp/cards.tar.gz
 ```
 
+## Converter from Elite Dangerous
+
+`/convert` (`www/sc/convert.py`, `www/sc/convert_site.py`, `www/sc/data/ed_to_sc.json`, templates `convert.html` and `convert_result.html`) turns an Elite Dangerous `.binds` file into a Star Citizen layout file. It touches no shared file, but leans on three things of EDRefCard, each watched by `tests/sc/test_convert.py`:
+
+| It uses | How | After a merge |
+|---|---|---|
+| `web.generate`, `web.show_binds` | The layout it writes is handed to the ordinary upload as the uploaded file (`convert_site._uploaded`), and the cards are read from the context of the `refcard.html` page those views render (`convert_site._rendered`) | `PageTests` fails when the upload form's fields or the page's context change |
+| `www/templates/refcard.html` | `convert_result.html` shows the card images with the same addresses | `TemplateTests` fails when those addresses change |
+| `scripts/keyboardLayouts.py`, `scripts/controlsData.py`, `bindings/Defaults 3.3/` | Place of each key on French and German keyboards, names of Elite's commands, Elite's device names with their hardware ids, and Elite's presets as test files | `InputTests`, `TableTests`, `RoundTripTests` |
+
+Next to a converted card's files, the configs volume holds `<id>-convert.json` (the report its result page shows) and `<id>-elite.xml` (the file that was sent). Neither is served; both are deleted with the card (`Config.ownedFiles`).
+
 ## Templates overridden
 
 In `www/sc/templates/`, loaded first when `GAME=sc`. After each merge, look at what EDRefCard changed in the original and carry it over when it applies.

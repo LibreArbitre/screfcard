@@ -1,0 +1,21 @@
+/* The /convert pages (sc/templates/convert.html, convert_result.html). */
+.convert-page h2 { margin: 2rem 0 .75rem; font-size: 1.25rem; }
+.convert-page section > p { margin: 0 0 .75rem; }
+.convert-page code { font-size: .9em; overflow-wrap: anywhere; }
+.convert-form input[type="file"], .convert-form input[type="text"] { font-size: 16px; max-width: 100%; }
+.convert-check { display: flex; align-items: flex-start; gap: .6rem; cursor: pointer; }
+.convert-check input { width: 1.15rem; height: 1.15rem; margin-top: .15rem; flex: none; }
+.convert-actions { display: flex; flex-wrap: wrap; gap: .75rem; margin: 0 0 .5rem; }
+.convert-actions .btn-primary, .convert-actions .btn-secondary { display: inline-flex; align-items: center; justify-content: center; width: auto; flex: 1 1 14rem; margin: 0; padding: .9rem 1.2rem; font-size: 1rem; text-align: center; }
+.convert-steps { padding-left: 1.4rem; }
+.convert-steps > li { margin-bottom: .6rem; }
+.convert-scroll { overflow-x: auto; }
+.convert-table { width: 100%; border-collapse: collapse; font-size: .92rem; margin: .5rem 0; }
+.convert-table th, .convert-table td { padding: .5rem .65rem; text-align: left; vertical-align: top; border-bottom: 1px solid var(--border-color); }
+.convert-table th { color: var(--text-secondary); font-weight: 600; white-space: nowrap; }
+.convert-devices { max-width: 44rem; }
+.convert-input { color: var(--ed-orange-light); }
+.convert-note { color: var(--text-secondary); font-size: .85rem; }
+.convert-group { margin: .35rem 0; }
+.convert-group summary { cursor: pointer; padding: .35rem 0; }
+.convert-page .refcard-image { display: block; max-width: 100%; height: auto; margin: 0 0 1rem; }

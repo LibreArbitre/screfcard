@@ -139,6 +139,9 @@ def setup(app):
         return send_from_directory(_assets_dir(), name, max_age=86400)
 
     app.add_url_rule('/sc-assets/<path:name>', 'sc_asset', sc_asset)
+
+    from . import convert_site
+    convert_site.register(app)
     app.jinja_env.globals.update(sc_hero=hero, sc_asset=asset_url)
 
     @app.before_request
@@ -151,6 +154,8 @@ def setup(app):
 
     @app.after_request
     def _sc_words(response):
+        if request.endpoint in convert_site.ENDPOINTS:
+            return response   # these pages speak of Elite Dangerous on purpose
         if response.mimetype == 'text/html' and not response.direct_passthrough:
             response.set_data(rewrite(response.get_data(as_text=True)))
         return response

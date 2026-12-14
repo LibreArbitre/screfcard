@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+
+{% block title %}{{ _('Convert Elite Dangerous bindings to Star Citizen - SCRefCard') }}{% endblock %}
+
+{% block head %}
+<link rel="stylesheet" type="text/css" href="{{ url_for('web.serve_static', filename='sc/static/sc-convert.css') }}">
+{% endblock %}
+
+{% block content %}
+<div id="container">
+    <div id="banner">
+        <h1>{{ _('From Elite Dangerous to Star Citizen') }}</h1>
+        <p class="text-muted">{{ _('Send your Elite Dangerous bindings and get a Star Citizen control profile with the same buttons, with its reference cards.') }}</p>
+        <a href="{{ url_for('web.index') }}" class="banner-home-link" title="{{ _('Return to homepage') }}">✕</a>
+    </div>
+
+    <div id="content" class="text-left convert-page">
+        {% if error %}
+        <div class="alert alert-error" role="alert"><p>{{ error }}</p></div>
+        {% endif %}
+
+        <form method="post" action="{{ url_for('sc_convert') }}" enctype="multipart/form-data" class="contact-form convert-form">
+            <div class="form-section">
+                <div class="field">
+                    <label for="bindings">{{ _('Your Elite Dangerous bindings file (.binds)') }}</label>
+                    <input type="file" id="bindings" name="bindings" accept=".binds" required>
+                    <p class="field-help">{% trans folder='<code>%LOCALAPPDATA%\\Frontier Developments\\Elite Dangerous\\Options\\Bindings</code>'|safe %}Found in {{ folder }}: usually the most recent Custom file.{% endtrans %}</p>
+                </div>
+                <div class="field">
+                    <label for="profile">{{ _('Name of the Star Citizen profile') }} <span class="text-muted">{{ _('(optional)') }}</span></label>
+                    <input type="text" id="profile" name="profile" maxlength="40" pattern="[A-Za-z0-9_\-]*" placeholder="Elite_Custom" autocomplete="off" spellcheck="false">
+                    <p class="field-help">{{ _('Letters, digits, underscore and hyphen. It is the name you will pick in the game.') }}</p>
+                </div>
+                <div class="field">
+                    <label class="convert-check"><input type="checkbox" name="keyboard" checked> <span>{{ _('Convert the keyboard and mouse bindings too') }}</span></label>
+                    <p class="field-help">{{ _('Star Citizen already uses nearly every key. Untick to convert your sticks, throttles and pedals only and keep the keyboard as the game sets it.') }}</p>
+                </div>
+            </div>
+            <button type="submit" class="btn-primary">{{ _('Convert my bindings') }}</button>
+        </form>
+
+        <section class="convert-notes">
+            <h2>{{ _('What is converted') }}</h2>
+            <ul>
+                <li>{{ _('The commands that have a clear Star Citizen equivalent: flight axes and thrusters, throttle, boost, weapon groups, targeting, power distribution, countermeasures, landing gear, lights, frame shift drive to quantum drive.') }}</li>
+                <li>{{ _('The same buttons, hats and axes on the same controllers, and the same physical keys on the keyboard.') }}</li>
+                <li>{{ _('Shift, Ctrl and Alt held with a key, and the inversion of the flight axes.') }}</li>
+            </ul>
+
+            <h2>{{ _('What is not') }}</h2>
+            <ul>
+                <li>{{ _('Commands Star Citizen has nothing like: SRV, galaxy map, fighters, multicrew, exploration scanners, on foot. They are listed, never guessed.') }}</li>
+                <li>{{ _('A controller button held as a modifier, and half an axis used as a button. Star Citizen has neither: they are listed for you to bind again in game.') }}</li>
+                <li>{{ _('Curves and dead zones.') }}</li>
+            </ul>
+
+            <h2>{{ _('Before you rely on it') }}</h2>
+            <ul>
+                <li>{{ _('This site does not know Star Citizen\'s default bindings yet. A converted button can also trigger an action the game binds by default: check your buttons in the Keybindings screen after loading the profile.') }}</li>
+                <li>{{ _('When you load the profile, check that each joystick of the profile is matched to the right controller. Whether the game matches them by itself has not been confirmed yet.') }}</li>
+                <li>{% trans contact=url_for('contact.contact_form') %}The converter is new and has been flown on few controllers. If something comes out wrong, <a href="{{ contact }}">tell us</a>.{% endtrans %}</li>
+            </ul>
+        </section>
+    </div>
+</div>
+{% endblock %}
