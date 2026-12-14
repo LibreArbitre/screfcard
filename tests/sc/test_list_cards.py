@@ -173,5 +173,53 @@ class CatalogueTests(unittest.TestCase):
         self.assertIn('not keyboard_layout_image', inspect.getsource(web.generate))
 
 
+
+class GameOnCardTests(unittest.TestCase):
+    def test_address_line(self):
+        saved = renderer.CARD_GAME_LABEL
+        try:
+            renderer.CARD_GAME_LABEL = None
+            self.assertEqual(renderer.cardUrlLine('https://x/binds/a'), 'https://x/binds/a')
+            renderer.CARD_GAME_LABEL = 'Star Citizen'
+            self.assertEqual(renderer.cardUrlLine('https://x/binds/a'), 'Star Citizen \u00b7 https://x/binds/a')
+        finally:
+            renderer.CARD_GAME_LABEL = saved
+
+    def test_every_kind_of_card_writes_it(self):
+        import inspect
+        for function in (renderer.writeUrlToDrawing, renderer.createKeyboardLayoutImage,
+                         renderer.createDataDrivenImage if hasattr(renderer, 'createDataDrivenImage') else None):
+            if function is not None:
+                self.assertIn('cardUrlLine(', inspect.getsource(function), function.__name__)
+        source = inspect.getsource(renderer)
+        self.assertNotIn('body=config.refcardURL()', source)
+
+
+class CropTests(unittest.TestCase):
+    def test_a_short_list_is_cut_below_its_last_line(self):
+        import tempfile
+        from PIL import Image, ImageDraw
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / 'card.jpg'
+            img = Image.new('RGB', (3840, 2160), 'white')
+            ImageDraw.Draw(img).rectangle((30, 40, 900, 900), fill='black')
+            img.save(path)
+            renderer._cropToContent(path)
+            width, height = Image.open(path).size
+            self.assertEqual(width, 3840)
+            self.assertAlmostEqual(height, 980, delta=4)   # JPEG blurs the edge by a pixel
+
+    def test_a_full_card_keeps_its_size(self):
+        import tempfile
+        from PIL import Image, ImageDraw
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / 'card.jpg'
+            img = Image.new('RGB', (3840, 2160), 'white')
+            ImageDraw.Draw(img).rectangle((30, 40, 900, 2150), fill='black')
+            img.save(path)
+            renderer._cropToContent(path)
+            self.assertEqual(Image.open(path).size, (3840, 2160))
+
+
 if __name__ == '__main__':
     unittest.main()

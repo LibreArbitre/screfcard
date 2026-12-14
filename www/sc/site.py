@@ -122,6 +122,7 @@ def setup(app):
     from scripts import renderer
     from scripts.models import Config
     from . import titles
+    renderer.CARD_GAME_LABEL = 'Star Citizen'
     if not any(getattr(hook, 'sc_titles', False) for hook in renderer.TEMPLATE_OVERRIDES):
         hook = titles.template_for(Config.configsPath() / TITLES_CACHE)
         hook.sc_titles = True
