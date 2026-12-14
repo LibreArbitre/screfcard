@@ -93,3 +93,37 @@ def keyboard_key(name):
 
 def is_axis(key):
     return key.endswith('Axis')
+
+
+# Mouse and gamepad: no picture of them, they go on a list card, so their key
+# is already the label the card writes (scripts.renderer.inputLabel, Text_).
+MOUSE_LABELS = {
+    'mouse1': 'Left button', 'mouse2': 'Right button', 'mouse3': 'Middle button',
+    'mouse4': 'Button 4', 'mouse5': 'Button 5',
+    'mwheel_up': 'Wheel up', 'mwheel_down': 'Wheel down',
+    'mwheel_left': 'Wheel left', 'mwheel_right': 'Wheel right',
+    'maxis_x': 'X axis', 'maxis_y': 'Y axis', 'maxis_z': 'Wheel axis',
+}
+PAD_LABELS = {
+    'a': 'A', 'b': 'B', 'x': 'X', 'y': 'Y', 'back': 'Back', 'start': 'Start',
+    'shoulderl': 'LB', 'shoulderr': 'RB', 'triggerl_btn': 'LT', 'triggerr_btn': 'RT',
+    'triggerl': 'LT axis', 'triggerr': 'RT axis',
+    'thumbl': 'Left stick press', 'thumbr': 'Right stick press',
+    'thumblx': 'Left stick X', 'thumbly': 'Left stick Y',
+    'thumbrx': 'Right stick X', 'thumbry': 'Right stick Y',
+    'thumbl_up': 'Left stick up', 'thumbl_down': 'Left stick down',
+    'thumbl_left': 'Left stick left', 'thumbl_right': 'Left stick right',
+    'thumbr_up': 'Right stick up', 'thumbr_down': 'Right stick down',
+    'thumbr_left': 'Right stick left', 'thumbr_right': 'Right stick right',
+    'dpad_up': 'D-pad up', 'dpad_down': 'D-pad down', 'dpad_left': 'D-pad left', 'dpad_right': 'D-pad right',
+}
+
+
+def mouse_key(name):
+    """'Text_Middle button' for mouse3."""
+    return 'Text_' + MOUSE_LABELS.get(name, name.replace('_', ' '))
+
+
+def pad_key(name):
+    """'Text_D-pad up' for dpad_up."""
+    return 'Text_' + PAD_LABELS.get(name, name.replace('_', ' '))

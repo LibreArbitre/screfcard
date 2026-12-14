@@ -277,6 +277,8 @@ def inputLabel(key):
     Joy_POV1Up); keyboard keys as on the keyboard card."""
     if key is None:
         return ''
+    if key.startswith('Text_'):          # already the label (a site's own inputs)
+        return key[len('Text_'):]
     bare, sign = key, ''
     for prefix, mark in (('Neg_', ' -'), ('Pos_', ' +')):
         if bare.startswith(prefix):

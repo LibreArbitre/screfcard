@@ -289,7 +289,7 @@ def render_list_cards(physical_keys, modifiers, devices, config, public, display
                                      display_groups, config, public):
                 created.append(base)
                 if listed is not None:
-                    listed.append(title)
+                    listed[device_key] = title
         except Exception as e:
             logError(f'list card failed for {device_key}: {e}\n')
     return created
@@ -303,11 +303,35 @@ def _listed_controller_warning(run_id, names):
             'and we will try to make one.')
 
 
-def _unknown_warning(run_id, devices, handled_dd, listed):
-    """The listed-controller notice when every unknown controller has its list card."""
-    if listed and len(listed) == len(_unknown_device_keys(devices, handled_dd)):
-        return _listed_controller_warning(run_id, listed)
+def _noticed_unknown(devices, handled_dd, list_only=()):
+    """Device keys without a card that the page tells about (not the mouse of a
+    game whose mouse only ever gets a list card)."""
+    return [key for key in _unknown_device_keys(devices, handled_dd)
+            if key.split('::')[0] not in list_only]
+
+
+def _unknown_warning(run_id, devices, handled_dd, listed, list_only=()):
+    """'' when nothing is unknown; the listed-controller notice when every unknown
+    controller has its list card; the unknown-controller notice otherwise."""
+    noticed = _noticed_unknown(devices, handled_dd, list_only)
+    if not noticed:
+        return ''
+    listed = listed or {}
+    if all(key in listed for key in noticed):
+        return _listed_controller_warning(run_id, [listed[key] for key in noticed])
     return _unknown_controller_warning(run_id)
+
+
+def _catalogue_devices(devices, listed, list_only=()):
+    """The devices stored with a configuration: a listed controller under its
+    name (\"VKB-Sim Gladiator\"), so that the catalogue shows it."""
+    import re
+    stored = {}
+    for key, info in devices.items():
+        if info is None and key in (listed or {}) and key.split('::')[0] not in list_only:
+            info = {'Template': re.sub(r' \((?:js|gp)\d+\)$', '', listed[key])}
+        stored[key] = info
+    return stored
 
 
 def _unknown_controller_warning(run_id):
@@ -690,7 +714,7 @@ def generate():
     unsupported_devices = []
     keyboard_layout_image = False
     devices = {}
-    listed = []          # controllers drawn as a list card
+    listed = {}          # controllers drawn as a list card: device key -> name
 
     try:
         (physical_keys, modifiers, devices) = game.read(run_id, xml, display_groups, errors)
@@ -734,7 +758,7 @@ def generate():
         traceback.print_exc()
         errors.errors = '<h1>Unexpected System Error</h1><p>An unexpected error occurred while processing your request. Please try again later.</p>'
     
-    for device_key in _unknown_device_keys(devices, handled_dd):
+    for device_key in _noticed_unknown(devices, handled_dd, game.list_only):
         logError(f'{run_id}: found unsupported device {device_key} '
                  f'-> scaffold: /admin/mapping-editor?device={device_key.split("::")[0]}&from={run_id}\n')
         # Feed the admin triage queue (/admin/controllers); ping Discord
@@ -751,10 +775,12 @@ def generate():
                     pass
         except Exception as e:
             logError(f'{run_id}: cannot record unknown device sighting: {e}\n')
-        if errors.unhandledDevicesWarnings == '':
-            errors.unhandledDevicesWarnings = _unknown_warning(run_id, devices, handled_dd, listed)
     
-    if len(created_images) == 0 and len(data_driven_images) == 0 and not errors.misconfigurationWarnings and not errors.unhandledDevicesWarnings and not errors.errors:
+    if errors.unhandledDevicesWarnings == '':
+        errors.unhandledDevicesWarnings = _unknown_warning(run_id, devices, handled_dd, listed,
+                                                           game.list_only)
+
+    if len(created_images) == 0 and len(data_driven_images) == 0 and not keyboard_layout_image and not errors.misconfigurationWarnings and not errors.unhandledDevicesWarnings and not errors.errors:
         errors.errors = '<h1>The file supplied does not have any bindings for a supported controller or keyboard.</h1>'
     
     # Store configuration in SQLite database (no longer using .replay pickle files)
@@ -765,7 +791,7 @@ def generate():
             description=description,
             styling=styling,
             display_groups=display_groups,
-            devices=devices,
+            devices=_catalogue_devices(devices, listed, game.list_only),
             keyboard_display=keyboard_display,
             unhandled_warnings=errors.unhandledDevicesWarnings,
             device_warnings=errors.deviceWarnings,
@@ -1036,14 +1062,15 @@ def show_binds(run_id):
                 created_images, unsupported_devices = generate_legacy_images(
                     physical_keys, modifiers, devices, images, True, styling,
                     errors.misconfigurationWarnings, handled_dd)
-                listed = []
+                listed = {}
                 if _game().has('list_cards'):
                     data_driven_images.extend(render_list_cards(
                         physical_keys, modifiers, devices, images, True, display_groups,
                         handled_dd, _game().device_names(xml), listed))
                 # Same notice as on upload (the sighting itself was recorded then)
-                if _unknown_device_keys(devices, handled_dd) and not errors.unhandledDevicesWarnings:
-                    errors.unhandledDevicesWarnings = _unknown_warning(run_id, devices, handled_dd, listed)
+                if not errors.unhandledDevicesWarnings:
+                    errors.unhandledDevicesWarnings = _unknown_warning(run_id, devices, handled_dd, listed,
+                                                                       _game().list_only)
 
                 if devices.get('Keyboard::0') is not None:
                     keyboard_display = db_config.get('keyboard_display', 'text') if db_config else 'text'

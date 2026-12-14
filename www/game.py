@@ -50,6 +50,7 @@ class GameProfile:
     setup: str = ''             # 'module:function' run once at start-up
     templates: str = ''         # folder of templates overriding www/templates
     namer: str = ''             # 'module:function', bindings text -> {'device::index': name}
+    list_only: tuple = ()       # devices that only ever get a list card (no notice, no report)
 
     def accepts(self, filename):
         """True when a bindings file of this name can be read for this game."""
@@ -133,6 +134,7 @@ SC = GameProfile(
     setup='sc.site:setup',
     templates='sc/templates',
     namer='sc.parser:device_names',
+    list_only=('SCMouse', 'SCGamepad'),
 )
 
 PROFILES = {profile.id: profile for profile in (ED, SC)}

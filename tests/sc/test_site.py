@@ -62,3 +62,14 @@ class HeroTests(unittest.TestCase):
     def test_no_image_no_banner(self):
         import datetime
         self.assertIsNone(site.hero_of(datetime.date.today(), []))
+
+
+class ElitePagesTests(unittest.TestCase):
+    def test_elite_only_pages_and_links(self):
+        self.assertEqual(site.ELITE_ONLY_PAGES, {'/changelog', '/transpose', '/search'})
+        base = (TEMPLATES.parent / 'sc' / 'templates' / 'base.html').read_text('utf-8')
+        self.assertNotIn('/changelog', base)
+        # the shared links to them hang on the game's features
+        self.assertIn("game.has('card_search')", (TEMPLATES / 'list.html').read_text('utf-8'))
+        self.assertIn("game.has('transpose')", (TEMPLATES / 'refcard.html').read_text('utf-8'))
+
