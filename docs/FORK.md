@@ -56,6 +56,9 @@ Then:
 | `www/api.py` | Same as `web.py` for `/api/v1/generate` | Same |
 | `www/templates/index.html` | `accept` of the file field from `game.upload_suffixes` | `.xml` for Star Citizen |
 | `www/file-upload.js` | Checks the file name against the field's `accept` | Same |
+| `www/scripts/renderer.py` | `createDeviceListImage`, `deviceListEntries`, `inputLabel` (new) | List card of a controller that no card draws |
+| `www/web.py`, `www/api.py` | `render_list_cards` after the legacy cards, when the game has `list_cards` | Star Citizen: unknown sticks and vJoy devices get a card |
+| `www/game.py` | `namer` / `device_names(text)`; `list_cards` feature for Star Citizen | Controller names on the list cards |
 | `www/scripts/renderer.py` | `TEMPLATE_OVERRIDES`: folders or functions looked at before `res/` for a card background | Legacy card titles without "Elite: Dangerous" (`www/sc/titles.py`, registered by `sc.site.setup`) |
 | `www/i18n.py` | `OVERLAYS`: folders of `<lang>.po` read over the main catalogue | French and German pages in Star Citizen words (`www/sc/translations`, loaded by `sc.site.setup`) |
 

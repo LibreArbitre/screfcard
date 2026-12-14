@@ -65,6 +65,14 @@ def joysticks(root):
     return found
 
 
+def device_names(xml):
+    """{'device::index': 'vJoy Device (js1)'} for each joystick of the profile."""
+    names = {}
+    for instance, (device, index, name) in joysticks(_root(xml)).items():
+        names[f'{device}::{index}'] = f'{name or device} (js{instance})'
+    return names
+
+
 def _binding(device, index, key, modifiers):
     element = etree.Element('Binding', Device=device, DeviceIndex=str(index), Key=key)
     for mod_device, mod_index, mod_key in modifiers:

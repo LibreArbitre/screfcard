@@ -99,7 +99,7 @@ def generate_api():
         # 3. Generation Logic (shared with the web UI, see web.generate_legacy_images)
         (physical_keys, modifiers, devices) = game.read(run_id, xml, display_groups, errors)
 
-        from web import generate_legacy_images, render_data_driven
+        from web import generate_legacy_images, render_data_driven, render_list_cards
 
         # Data-driven controllers (from controller_mappings), same path as the
         # web UI: first, so that a published mapping replaces a legacy template.
@@ -113,6 +113,10 @@ def generate_api():
         created_images, unsupported_devices = generate_legacy_images(
             physical_keys, modifiers, devices, config, True, styling,
             errors.misconfigurationWarnings, handled_dd)
+
+        if game.has('list_cards'):
+            dd_created.extend(render_list_cards(physical_keys, modifiers, devices, config, True,
+                                                display_groups, handled_dd, game.device_names(xml)))
 
         if devices.get('Keyboard::0') is not None:
             appendKeyboardImage(created_images, physical_keys, modifiers, display_groups, run_id, True)

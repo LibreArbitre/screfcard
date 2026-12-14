@@ -265,6 +265,117 @@ def _fitKeyboardFontSize(context, img, entries, biggestFontSize):
     return size
 
 
+_JOY_AXES = {
+    'XAxis': 'X axis', 'YAxis': 'Y axis', 'ZAxis': 'Z axis',
+    'RXAxis': 'X rotation', 'RYAxis': 'Y rotation', 'RZAxis': 'Z rotation',
+    'UAxis': 'Slider 1', 'VAxis': 'Slider 2',
+}
+
+
+def inputLabel(key):
+    """'Button 5', 'X axis', 'Hat 1 up' for a controller input (Joy_5, Joy_XAxis,
+    Joy_POV1Up); keyboard keys as on the keyboard card."""
+    if key is None:
+        return ''
+    bare, sign = key, ''
+    for prefix, mark in (('Neg_', ' -'), ('Pos_', ' +')):
+        if bare.startswith(prefix):
+            bare, sign = bare[len(prefix):], mark
+    if not bare.startswith('Joy_'):
+        return transKey(key)
+    rest = bare[4:]
+    if rest.isdigit():
+        return f'Button {rest}{sign}'
+    if rest in _JOY_AXES:
+        return _JOY_AXES[rest] + sign
+    match = re.fullmatch(r'POV(\d+)(Up|Down|Left|Right)', rest)
+    if match:
+        return f'Hat {match.group(1)} {match.group(2).lower()}{sign}'
+    return rest + sign
+
+
+def deviceListEntries(physicalKeys, modifiers, device, deviceIndex, displayGroups):
+    """What a list card writes, in order: (text, is_title, surround, newLine)."""
+    rows = {group: [] for group in displayGroups}
+    for physicalKey in physicalKeys.values():
+        if physicalKey.get('Device') != device or str(physicalKey.get('DeviceIndex')) != str(deviceIndex):
+            continue
+        for modifier, bind in physicalKey.get('Binds').items():
+            held = []
+            if modifier != 'Unmodified':
+                for modifierControls in modifiers.values():
+                    for modifierControl in modifierControls:
+                        if modifierControl.get('ModifierKey') == modifier and modifierControl.get('Key') is not None:
+                            held.append(modifierControl.get('Key'))
+            for control in bind.get('Controls').values():
+                if control['Group'] in rows:
+                    rows[control['Group']].append((control.get('Order', 999), inputLabel(physicalKey.get('Key')),
+                                                   held, control))
+    if not any(rows.values()):
+        return []
+
+    entries = []
+    for group in displayGroups:
+        if not rows[group]:
+            continue
+        entries.append((card_language.group(group), True, False, True))
+        for _, label, held, control in sorted(rows[group], key=lambda row: (row[0], row[1])):
+            for key in held:
+                entries.append((inputLabel(key), False, True, False))
+            entries.append((label, False, True, False))
+            entries.append((card_language.label(control), False, False, True))
+    return entries
+
+
+def createDeviceListImage(physicalKeys, modifiers, device, deviceIndex, title, name,
+                          displayGroups, config, public, biggestFontSize=40):
+    """A card listing the bindings of one controller that no card draws.
+
+    For a controller without a photo card or a template (an unknown stick,
+    a vJoy device): its title, then each group with its inputs and actions,
+    laid out in columns like the text keyboard card. One line for each
+    action and input, so an action bound to two buttons shows both.
+    Returns True when the card exists, False when the controller has no
+    binding in the chosen groups.
+    """
+    if Drawing is None:
+        raise RuntimeError("Image generation library (ImageMagick/Wand) is not installed or failed to load.")
+    _init_styles()
+    filePath = config.pathWithNameAndSuffix(name, '.jpg')
+    if filePath.exists():
+        return True
+
+    entries = deviceListEntries(physicalKeys, modifiers, device, deviceIndex, displayGroups)
+    if not entries:
+        return False
+
+    with Image(width=CARD_WIDTH, height=2160, background=Color('White')) as sourceImg:
+        with Drawing() as context:
+            context.text_antialias = True
+            context.fill_opacity = 1
+            context.fill_color = Color('Black')
+            context.font = getFontPath('SemiBold', 'Normal')
+            context.font_size = 140
+            context.text(x=32, y=170, body=title)
+            context.font = getFontPath('Regular', 'Normal')
+            context.font_style = 'normal'
+            context.stroke_width = 1
+            writeUrlToDrawing(config, context, public)
+
+            with Drawing() as measure:
+                fontSize = _fitKeyboardFontSize(measure, sourceImg, entries, biggestFontSize)
+            (font, groupTitleFont) = _keyboardFonts(fontSize)
+            context.stroke_color = Color('Black')
+            context.fill_opacity = 0
+            screenState = _keyboardScreenState(fontSize / biggestFontSize)
+            for text, isTitle, surround, newLine in entries:
+                writeText(context, sourceImg, text, screenState,
+                          groupTitleFont if isTitle else font, surround, newLine)
+            context.draw(sourceImg)
+            sourceImg.save(filename=str(filePath))
+    return True
+
+
 def appendKeyboardImage(createdImages, physicalKeys, modifiers, displayGroups, runId, public):
     """Create and append a keyboard image to the list of created images.
     
