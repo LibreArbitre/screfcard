@@ -1,0 +1,14 @@
+{
+ "_source": "Actions found in players' exported layouts but missing from actions.json (renamed or added by a patch), with the actionmap of their siblings. Kept apart so that rebuilding actions.json (tools/sc_build_catalogue.py) does not lose them; actions.json wins when both have an action. List them with: python -m sc.unknown_actions",
+ "actions": {
+  "v_ifcs_toggle_vector_decoupling": {"map": "spaceship_movement", "order": 160, "label": "IFCS vector decoupling toggle"},
+  "v_toggle_vtol": {"map": "spaceship_movement", "order": 189, "label": "VTOL toggle"},
+  "v_toggle_docking_request": {"map": "spaceship_docking", "order": 229, "label": "Toggle docking request"},
+  "turret_change_firemode": {"map": "turret_advanced", "order": 355, "label": "Turret change fire mode"},
+  "v_weapon_change_firemode": {"map": "spaceship_weapons", "order": 359, "label": "Weapon change fire mode"},
+  "v_weapon_gimbal_mode_cycle_all": {"map": "spaceship_weapons", "order": 362, "label": "Weapon gimbal mode cycle (all)"},
+  "v_weapon_gimbal_mode_cycle_fixed_auto": {"map": "spaceship_weapons", "order": 362, "label": "Weapon gimbal mode cycle (fixed, auto)"},
+  "v_light_amplification_on": {"map": "lights_controller", "order": 496, "label": "Light amplification on"},
+  "v_light_amplification_off": {"map": "lights_controller", "order": 497, "label": "Light amplification off"}
+ }
+}

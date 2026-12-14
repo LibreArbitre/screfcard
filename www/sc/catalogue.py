@@ -13,6 +13,7 @@ from functools import cache
 from pathlib import Path
 
 DATA = Path(__file__).resolve().parent / 'data' / 'actions.json'
+EXTRA = DATA.with_name('actions_extra.json')
 
 # Card group -> (actionmaps, category, colour). Order = order of the groups
 # on the upload form and in the legend.
@@ -63,7 +64,11 @@ _AXIS_WORDS = ('pitch', 'yaw', 'roll', 'strafe_lateral', 'strafe_vertical',
 
 @cache
 def _actions():
-    return json.loads(DATA.read_text('utf-8'))['actions']
+    """actions.json, plus the actions players' layouts use that it lacks
+    (data/actions_extra.json, kept apart so a rebuild does not lose them)."""
+    actions = dict(json.loads(EXTRA.read_text('utf-8'))['actions'])
+    actions.update(json.loads(DATA.read_text('utf-8'))['actions'])
+    return actions
 
 
 def _entry(name, info):

@@ -186,6 +186,15 @@ class CatalogueTests(unittest.TestCase):
         ignored = {'RemoteRigidEntityController', 'server_renderer'}
         self.assertEqual(sorted(maps - set(catalogue.GROUP_OF_MAP) - ignored), [])
 
+    def test_actions_missing_from_the_game_list_have_a_group(self):
+        extra = json.loads(catalogue.EXTRA.read_text('utf-8'))['actions']
+        self.assertTrue(extra)
+        for name, info in extra.items():
+            self.assertIn(info['map'], catalogue.GROUP_OF_MAP, name)
+            self.assertNotEqual(catalogue.catalogue()[name]['Group'], 'Misc', name)
+        self.assertEqual(catalogue.catalogue()['v_toggle_vtol']['Group'], 'Flight')
+        self.assertEqual(catalogue.catalogue()['v_light_amplification_on']['Name'], 'Light amplification on')
+
     def test_entries_have_the_engine_fields(self):
         entry = catalogue.catalogue()['v_pitch']
         self.assertEqual(entry['Group'], 'Flight')
