@@ -60,6 +60,21 @@ class RetitleTests(unittest.TestCase):
                          renderer.createHOTASImage):
             self.assertIn('_template_override(', inspect.getsource(function), function.__name__)
 
+    def test_keyboard_legend_lists_star_citizen_groups(self):
+        import inspect
+        from sc import catalogue
+        self.assertIn('LEGEND_GROUPS', inspect.getsource(renderer._writeKeyboardLayout))
+        saved = renderer.LEGEND_GROUPS, renderer.LEGEND_CATEGORIES
+        try:
+            try:
+                catalogue.register_styles()
+            except ImportError:   # no ImageMagick here: the lists are set from the same table
+                self.skipTest('wand not available')
+            self.assertEqual(renderer.LEGEND_GROUPS, list(catalogue.GROUPS) + ['Modifier'])
+            self.assertNotIn('SRV', renderer.LEGEND_GROUPS)
+        finally:
+            renderer.LEGEND_GROUPS, renderer.LEGEND_CATEGORIES = saved
+
     def test_renderer_uses_a_hook_first(self):
         saved = list(renderer.TEMPLATE_OVERRIDES)
         try:

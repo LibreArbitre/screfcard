@@ -33,6 +33,11 @@ from .utils import getFontPath, transKey, logError
 # sc/titles.py, the backgrounds without "Elite: Dangerous" in their title).
 TEMPLATE_OVERRIDES = []
 
+# Groups and categories listed in the legend of the visual keyboard; None:
+# every one the renderer knows (a site built on this one shows its own).
+LEGEND_GROUPS = None
+LEGEND_CATEGORIES = None
+
 
 def _template_override(name):
     """Path of a background given by TEMPLATE_OVERRIDES, None otherwise."""
@@ -689,9 +694,13 @@ def _writeKeyboardLayout(context, sourceImg, physicalKeys, modifiers, styling, l
     capConfig['capFontSize'] = 24
     if styling == 'Category':
         legendEntries = categoryStyles.items()
+        shown = LEGEND_CATEGORIES
     else:
         # 'Group', 'Modifier', 'None' all use group colours in the visual keyboard
         legendEntries = groupStyles.items()
+        shown = LEGEND_GROUPS
+    if shown is not None:
+        legendEntries = [(label, style) for label, style in legendEntries if label in shown]
 
     capConfig['x'] = legendX
     capConfig['y'] = legendY
