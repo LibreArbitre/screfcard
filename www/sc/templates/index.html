@@ -38,20 +38,31 @@
     </details>
   </header>
 
-  <!-- canopy: a real game image goes here (screenshot or official fan kit image), none yet -->
-  <section class="canopy cham" aria-label="{{ _('Introduction') }}">
-    <div class="in sc-noimage">
-      <span class="brk tl"></span><span class="brk tr"></span><span class="brk bl"></span><span class="brk br"></span>
-      <div class="hero-txt">
-        <h1>{% trans %}Every binding.<br><em>One printed sheet.</em>{% endtrans %}</h1>
-        <p>{% trans %}Upload the control profile Star Citizen exports and get a reference card for each of your controllers, ready to print and pin next to your HOTAS.{% endtrans %}</p>
+  <!-- canopy: text on the left, today's ship from the RSI Fankit on the right, shown
+       untouched as the Fankit asks (no overlay, its watermark kept bottom right) -->
+  {% set hero = sc_hero() %}
+  <section class="canopy cham sc-canopy{% if not hero %} sc-noimage{% endif %}" aria-label="{{ _('Introduction') }}">
+    <div class="in">
+      <span class="brk tl"></span><span class="brk bl"></span>
+      <div class="sc-hero-text">
+        <div class="hero-txt">
+          <h1>{% trans %}Every binding.<br><em>One printed sheet.</em>{% endtrans %}</h1>
+          <p>{% trans %}Upload the control profile Star Citizen exports and get a reference card for each of your controllers, ready to print and pin next to your HOTAS.{% endtrans %}</p>
+        </div>
+        {% if home.total is not none %}
+        <dl class="readouts">
+          <div><dt>{{ _('cards generated') }}</dt><dd>{{ fmt(home.total) }}</dd></div>
+          <div><dt>{{ _('shared by citizens') }}</dt><dd>{{ fmt(home.public) }}</dd></div>
+          <div><dt>{{ _('controllers') }}</dt><dd>{{ home.controllers }}</dd></div>
+        </dl>
+        {% endif %}
       </div>
-      {% if home.total is not none %}
-      <dl class="readouts">
-        <div><dt>{{ _('cards generated') }}</dt><dd>{{ fmt(home.total) }}</dd></div>
-        <div><dt>{{ _('shared by citizens') }}</dt><dd>{{ fmt(home.public) }}</dd></div>
-        <div><dt>{{ _('controllers') }}</dt><dd>{{ home.controllers }}</dd></div>
-      </dl>
+      {% if hero %}
+      <figure class="sc-hero-img">
+        <img src="{{ hero.url }}" alt="{{ hero.alt }}" width="1920" height="1080">
+        {% set mbtc = sc_asset('made-by-the-community.png') %}
+        {% if mbtc %}<img class="mbtc" src="{{ mbtc }}" alt="Made by the Community">{% endif %}
+      </figure>
       {% endif %}
     </div>
   </section>
@@ -167,7 +178,8 @@
 {% block footer %}
 <footer class="home-footer">
   <div class="wrap">
-    <p>SCRefCard {{ version }} · {{ _('open source, built on EDRefCard') }}<br>{{ _('This is an unofficial Star Citizen fan site, not affiliated with the Cloud Imperium group of companies. All content on this site not authored by its host or users are property of their respective owners.') }}</p>
+    <p>SCRefCard {{ version }} · {{ _('open source, built on EDRefCard') }}<br>{{ _('This is an unofficial Star Citizen fan site, not affiliated with the Cloud Imperium group of companies. All content on this site not authored by its host or users are property of their respective owners.') }}<br>
+    This site is not endorsed by or affiliated with the Cloud Imperium or Roberts Space Industries group of companies. All game content and materials are copyright Cloud Imperium Rights LLC and Cloud Imperium Rights Ltd.. Star Citizen®, Squadron 42®, Roberts Space Industries®, and Cloud Imperium® are registered trademarks of Cloud Imperium Rights LLC. All rights reserved.</p>
     <div class="home-footer-links">
     <p><a href="{{ url_for('contact.contact_form') }}">{{ _('Contact') }}</a> · <a href="{{ url_for('web.privacy') }}">{{ _('Privacy & legal notice') }}</a> · <a href="https://robertsspaceindustries.com/">{{ _('Official Star Citizen site') }}</a> · <a href="https://edrefcard.info/">EDRefCard</a> · <a href="https://github.com/LibreArbitre/screfcard">GitHub</a></p>
     {% include "_lang_switch.html" %}

@@ -47,3 +47,18 @@ class RewriteTests(unittest.TestCase):
 
 if __name__ == '__main__':
     unittest.main()
+
+
+class HeroTests(unittest.TestCase):
+    def test_one_image_a_day_in_turn(self):
+        import datetime
+        names = ['a.jpg', 'b.jpg', 'c.jpg']
+        day = datetime.date(2026, 12, 14)
+        picks = [site.hero_of(day + datetime.timedelta(days=i), names) for i in range(6)]
+        self.assertEqual(sorted(set(picks)), names)
+        self.assertEqual(picks[:3], picks[3:])
+        self.assertEqual(site.hero_of(day, names), site.hero_of(day, names))
+
+    def test_no_image_no_banner(self):
+        import datetime
+        self.assertIsNone(site.hero_of(datetime.date.today(), []))

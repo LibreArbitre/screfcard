@@ -10,12 +10,21 @@ an Elite word on the Star Citizen site.
 The home and base templates, which differ throughout, are copies in
 sc/templates/ (docs/FORK.md).
 """
+import datetime
 import re
 from pathlib import Path
 
-from flask import request, send_from_directory
+from flask import abort, request, send_from_directory, url_for
 
 STATIC = Path(__file__).resolve().parent / 'static'
+
+# Official images from the RSI Fankit (banner ships, Made by the Community
+# logo) are not in the public repository: re-publishing them there would hand
+# them out for download. They live in the site's data volume, in
+# configs/sc-assets/ (hero/*.jpg, made-by-the-community.png), copied by hand.
+ASSETS = 'sc-assets'
+_ASSET_TYPES = {'.jpg', '.jpeg', '.png'}
+HERO_ALT = 'Star Citizen ship, official artwork from the RSI Fankit'
 
 # (shared template, text as it is in that template, regex on the rendered page, replacement)
 REWRITES = [
@@ -69,10 +78,47 @@ def rewrite(html):
     return html
 
 
+def _assets_dir():
+    from scripts.models import Config
+    return Config.configsPath() / ASSETS
+
+
+def hero_images():
+    """Banner images present in the data volume, in name order."""
+    folder = _assets_dir() / 'hero'
+    return sorted(p.name for p in folder.glob('*.jpg')) if folder.is_dir() else []
+
+
+def hero_of(day, names):
+    """The banner image of a day: the same for everyone all day, a new one each day."""
+    return names[day.toordinal() % len(names)] if names else None
+
+
+def hero():
+    """{url, alt} of today's banner image, None when the volume holds none."""
+    name = hero_of(datetime.date.today(), hero_images())
+    if name is None:
+        return None
+    return {'url': url_for('sc_asset', name=f'hero/{name}'), 'alt': HERO_ALT}
+
+
+def asset_url(name):
+    """Address of a file of configs/sc-assets/, None when it is missing."""
+    return url_for('sc_asset', name=name) if (_assets_dir() / name).is_file() else None
+
+
 def setup(app):
     """Start-up work of the Star Citizen site (game.SC.setup)."""
     from .catalogue import register_styles
     register_styles()
+
+    def sc_asset(name):
+        if Path(name).suffix.lower() not in _ASSET_TYPES:
+            abort(404)
+        return send_from_directory(_assets_dir(), name, max_age=86400)
+
+    app.add_url_rule('/sc-assets/<path:name>', 'sc_asset', sc_asset)
+    app.jinja_env.globals.update(sc_hero=hero, sc_asset=asset_url)
 
     @app.before_request
     def _sc_favicon():
