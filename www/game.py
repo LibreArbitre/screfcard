@@ -48,6 +48,7 @@ class GameProfile:
     form_groups: str = ''       # 'module:function', upload form -> display groups
     all_groups: str = ''        # 'module:NAME', every display group
     setup: str = ''             # 'module:function' run once at start-up
+    templates: str = ''         # folder of templates overriding www/templates
 
     def accepts(self, filename):
         """True when a bindings file of this name can be read for this game."""
@@ -86,9 +87,13 @@ def ed_title(text):
 
 
 def sc_form_groups(form):
-    """Every Star Citizen group: the upload form has no group choice yet."""
+    """Star Citizen groups ticked on the upload form (scgroup), every group
+    when the form has no such field (API, older form)."""
     from sc.catalogue import ALL_GROUPS
-    return list(ALL_GROUPS)
+    if not hasattr(form, 'getlist') or 'scgroup' not in form:
+        return list(ALL_GROUPS)
+    chosen = set(form.getlist('scgroup'))
+    return [group for group in ALL_GROUPS if group in chosen]
 
 
 ED = GameProfile(
@@ -114,6 +119,7 @@ SC = GameProfile(
     form_groups='game:sc_form_groups',
     all_groups='sc.catalogue:ALL_GROUPS',
     setup='sc.catalogue:register_styles',
+    templates='sc/templates',
 )
 
 PROFILES = {profile.id: profile for profile in (ED, SC)}

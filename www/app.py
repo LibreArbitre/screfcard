@@ -109,6 +109,12 @@ print(f"Application configured with Web Root: {web_root}")
 import game  # noqa: E402
 app.config['GAME'] = game.current()
 app.config['GAME'].prepare()
+if app.config['GAME'].templates:
+    # The game's own templates first, the shared ones for every other page
+    from jinja2 import ChoiceLoader, FileSystemLoader  # noqa: E402
+    app.jinja_loader = ChoiceLoader([
+        FileSystemLoader(str(Path(__file__).resolve().parent / app.config['GAME'].templates)),
+        app.jinja_loader])
 
 # Initialize SQLite database
 with app.app_context():

@@ -203,6 +203,13 @@ class GameProfileTests(unittest.TestCase):
         self.assertEqual(sc.every_group(), GROUPS)
         self.assertFalse(sc.has('card_search'))
 
+    def test_group_choice_from_the_form(self):
+        from werkzeug.datastructures import MultiDict
+        sc = game.profile_for('sc')
+        self.assertEqual(sc.display_groups(MultiDict([('scgroup', 'Weapons'), ('scgroup', 'Flight'),
+                                                      ('scgroup', 'Nonsense')])), ['Flight', 'Weapons'])
+        self.assertEqual(sc.display_groups(MultiDict()), GROUPS)  # no field: every group
+
     def test_elite_title_rules_unchanged(self):
         self.assertEqual(game.ED.title('<Root PresetName="My HOTAS">'), 'My HOTAS')
         self.assertIsNone(game.ED.title('<Root PresetName="Custom">'))

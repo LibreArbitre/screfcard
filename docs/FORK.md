@@ -49,6 +49,7 @@ Then:
 | `.gitattributes` | `README.md merge=ours` | Keeps our README on merges |
 | `www/app.py` | Reads `GAME` at start-up through `game.current()` | An unknown game stops the start-up |
 | `docker-compose.prod.yml` | Passes `GAME` (default `ed`) | The container only receives the variables listed there |
+| `www/app.py` | Loads `game.templates` (`www/sc/templates`) before `www/templates` | The game's own pages |
 | `www/app.py` | Runs `game.prepare()`, gives templates `game` | Colours of the game's groups; accepted file type on the form |
 | `www/scripts/parser.py` | `parseBindings(..., catalogue=None)` | Another game's commands, read in the Elite Dangerous format |
 | `www/web.py` | `generate` and `show_binds` read, title and validate through `_game()`; unbound commands and similar cards only when the game has them | One code path for every game |
@@ -69,4 +70,11 @@ python photo_cards.py import --db /app/www/configs/edrefcard.db --images /app/ww
 
 ## Templates overridden
 
-None yet.
+In `www/sc/templates/`, loaded first when `GAME=sc`. After each merge, look at what EDRefCard changed in the original and carry it over when it applies.
+
+| Template | Copied from | What differs |
+|---|---|---|
+| `index.html` | `www/templates/index.html` | Star Citizen texts, action groups instead of Elite's categories, no transpose or search tools, no game image yet, fan site notice |
+| `base.html` | `www/templates/base.html` | Title, description, footer notice, `sc/static/sc-theme.css` after every page's styles |
+
+`www/sc/static/sc-theme.css` recolours EDRefCard's design (home.css, ed.css) in Star Citizen colours.

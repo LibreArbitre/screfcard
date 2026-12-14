@@ -1,0 +1,50 @@
+/* SCRefCard theme: EDRefCard's design in Star Citizen colours.
+ * Loaded after home.css and ed.css (sc/templates/base.html). The layout,
+ * chamfered panels and brackets stay EDRefCard's; what changes is the game's
+ * look: the holographic blue of the in-game interface instead of Elite's
+ * orange, a squarer display face (Oxanium) instead of Anybody, no italics.
+ */
+:root {
+  /* home.css */
+  --void: #03070D;
+  --hull: #08121D;
+  --hull-2: #0D1B2A;
+  --orange: #4DB8FF;      /* holographic blue, the strong colour */
+  --orange-2: #A9DCFF;    /* lit text */
+  --holo: rgba(77, 184, 255, .14);
+  --line: rgba(77, 184, 255, .45);
+  --shield: #F2B23A;      /* amber, used sparingly: community controllers, toggles */
+  --text: #E4ECF4;
+  --muted: #8796A8;
+  --display: "Oxanium", "Arial", sans-serif;
+
+  /* ed.css */
+  --ed-orange: #4DB8FF;
+  --ed-orange-light: #A9DCFF;
+  --ed-orange-dark: #2E8FD6;
+  --ed-cyan: #F2B23A;
+  --bg-primary: #03070D;
+  --bg-secondary: #0D1B2A;
+  --bg-card: rgba(13, 27, 42, .8);
+  --bg-glass: rgba(77, 184, 255, .05);
+  --border-color: rgba(77, 184, 255, .22);
+  --border-glow: rgba(77, 184, 255, .45);
+}
+
+/* Oxanium has neither italics nor widths: never fake them */
+.home, .home * { font-synthesis: none; font-stretch: normal; }
+.home h1, .home h2, .home h3 { letter-spacing: .01em; }
+
+/* the hard-coded orange of home.css */
+body.home { background-image: repeating-linear-gradient(0deg, rgba(77, 184, 255, .03) 0 1px, transparent 1px 4px); }
+.sw input:checked { box-shadow: 0 0 8px rgba(77, 184, 255, .6); }
+.field { border-color: rgba(77, 184, 255, .3); }
+.hero-txt h1 { text-transform: uppercase; letter-spacing: .02em; }
+
+/* no game image yet: deep space with a faint planet rim, drawn in CSS */
+.canopy .in.sc-noimage {
+  background:
+    radial-gradient(ellipse 70% 120% at 100% 120%, rgba(77, 184, 255, .22) 0, rgba(77, 184, 255, .06) 38%, transparent 39%),
+    radial-gradient(circle at 78% 30%, rgba(169, 220, 255, .10) 0, transparent 35%),
+    linear-gradient(180deg, #050C16 0%, #03070D 100%);
+}
