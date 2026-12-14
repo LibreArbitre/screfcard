@@ -58,6 +58,15 @@ Then:
 
 `www/game.py` and `tests/test_game.py` are new files, written so that they can be proposed to EDRefCard unchanged.
 
+`tools/photo_cards.py` (copy of the published photo cards between two sites) is new too, and meant for EDRefCard as well. Run it after each new photo card on edrefcard.info:
+
+```
+# in the edrefcard.info container
+python photo_cards.py export --db /app/www/configs/edrefcard.db --images /app/www/configs/controllers /tmp/cards.tar.gz
+# in the screfcard container
+python photo_cards.py import --db /app/www/configs/edrefcard.db --images /app/www/configs/controllers /tmp/cards.tar.gz
+```
+
 ## Templates overridden
 
 None yet.
