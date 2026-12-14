@@ -89,5 +89,44 @@ class RenderListCardsTests(unittest.TestCase):
             self.assertEqual(web.render_list_cards({}, {}, {'X::0': None}, SimpleNamespace(), True, []), [])
 
 
+
+class NoticeTests(unittest.TestCase):
+    def test_listed_controllers_get_their_own_notice(self):
+        import web
+        devices = {'231D0120::0': None, 'Keyboard::0': {'Template': 'keyboard'}}
+        text = web._unknown_warning('ref-1', devices, set(), ['VKB-Sim Gladiator (js1)'])
+        self.assertIn('Controller without a photo card', text)
+        self.assertIn('VKB-Sim Gladiator (js1)', text)
+        self.assertNotIn('not supported', text)
+
+    def test_a_controller_left_without_a_card_keeps_the_old_notice(self):
+        import web
+        devices = {'231D0120::0': None, '33448390::0': None}
+        text = web._unknown_warning('ref-1', devices, set(), ['VKB-Sim Gladiator (js1)'])
+        self.assertIn('Unknown controller detected', text)
+
+    def test_the_notice_is_translated(self):
+        import web
+        import i18n
+        import notices
+        from flask import Flask, g
+        from sc import site
+        stored = web._unknown_warning('ref-1', {'X::0': None}, set(), ['vJoy Device (js1)'])
+        saved = list(i18n.OVERLAYS)
+        app = Flask(__name__)
+        try:
+            i18n.OVERLAYS[:] = [site.TRANSLATIONS]
+            i18n._catalog.cache_clear()
+            with app.test_request_context('/'):
+                g.lang = 'fr'
+                shown = str(notices.localize(stored))
+        finally:
+            i18n.OVERLAYS[:] = saved
+            i18n._catalog.cache_clear()
+        self.assertIn('Contrôleur sans carte photo', shown)
+        self.assertIn('vJoy Device (js1)', shown)
+        self.assertIn('ref-1', shown)
+
+
 if __name__ == '__main__':
     unittest.main()

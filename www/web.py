@@ -269,7 +269,7 @@ def _unknown_device_keys(devices, handled_dd=()):
 
 
 def render_list_cards(physical_keys, modifiers, devices, config, public, display_groups,
-                      handled_dd=(), names=None):
+                      handled_dd=(), names=None, listed=None):
     """Base names of the list cards drawn for the controllers no card draws.
 
     Only for a game with the list_cards feature (Star Citizen: an unknown
@@ -288,9 +288,26 @@ def render_list_cards(physical_keys, modifiers, devices, config, public, display
             if createDeviceListImage(physical_keys, modifiers, device, index or '0', title, base,
                                      display_groups, config, public):
                 created.append(base)
+                if listed is not None:
+                    listed.append(title)
         except Exception as e:
             logError(f'list card failed for {device_key}: {e}\n')
     return created
+
+
+def _listed_controller_warning(run_id, names):
+    """Notice when every controller without a card got a list card (game with list_cards)."""
+    return ('<h1>Controller without a photo card</h1>'
+            f'{escape(", ".join(names))}: no photo card yet, so its bindings are listed below. '
+            f'Report it with the link below (your card reference "{run_id}" is filled in for you) '
+            'and we will try to make one.')
+
+
+def _unknown_warning(run_id, devices, handled_dd, listed):
+    """The listed-controller notice when every unknown controller has its list card."""
+    if listed and len(listed) == len(_unknown_device_keys(devices, handled_dd)):
+        return _listed_controller_warning(run_id, listed)
+    return _unknown_controller_warning(run_id)
 
 
 def _unknown_controller_warning(run_id):
@@ -673,6 +690,7 @@ def generate():
     unsupported_devices = []
     keyboard_layout_image = False
     devices = {}
+    listed = []          # controllers drawn as a list card
 
     try:
         (physical_keys, modifiers, devices) = game.read(run_id, xml, display_groups, errors)
@@ -690,7 +708,7 @@ def generate():
         if game.has('list_cards'):
             data_driven_images.extend(render_list_cards(
                 physical_keys, modifiers, devices, config, public, display_groups,
-                handled_dd, game.device_names(xml)))
+                handled_dd, game.device_names(xml), listed))
 
         if devices.get('Keyboard::0') is not None:
             layout = _VISUAL_KEYBOARD_LAYOUTS.get(keyboard_display)
@@ -734,7 +752,7 @@ def generate():
         except Exception as e:
             logError(f'{run_id}: cannot record unknown device sighting: {e}\n')
         if errors.unhandledDevicesWarnings == '':
-            errors.unhandledDevicesWarnings = _unknown_controller_warning(run_id)
+            errors.unhandledDevicesWarnings = _unknown_warning(run_id, devices, handled_dd, listed)
     
     if len(created_images) == 0 and len(data_driven_images) == 0 and not errors.misconfigurationWarnings and not errors.unhandledDevicesWarnings and not errors.errors:
         errors.errors = '<h1>The file supplied does not have any bindings for a supported controller or keyboard.</h1>'
@@ -1018,13 +1036,14 @@ def show_binds(run_id):
                 created_images, unsupported_devices = generate_legacy_images(
                     physical_keys, modifiers, devices, images, True, styling,
                     errors.misconfigurationWarnings, handled_dd)
+                listed = []
                 if _game().has('list_cards'):
                     data_driven_images.extend(render_list_cards(
                         physical_keys, modifiers, devices, images, True, display_groups,
-                        handled_dd, _game().device_names(xml)))
+                        handled_dd, _game().device_names(xml), listed))
                 # Same notice as on upload (the sighting itself was recorded then)
                 if _unknown_device_keys(devices, handled_dd) and not errors.unhandledDevicesWarnings:
-                    errors.unhandledDevicesWarnings = _unknown_controller_warning(run_id)
+                    errors.unhandledDevicesWarnings = _unknown_warning(run_id, devices, handled_dd, listed)
 
                 if devices.get('Keyboard::0') is not None:
                     keyboard_display = db_config.get('keyboard_display', 'text') if db_config else 'text'

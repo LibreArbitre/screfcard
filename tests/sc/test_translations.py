@@ -39,10 +39,17 @@ def _sc_template_ids():
     return {msg if isinstance(msg, str) else msg[0] for _, _, msg, _, _ in found}
 
 
+def _notice_ids():
+    """Texts of the card page notices (www/notices.py), translated at display time."""
+    from babel.messages.extract import extract_from_file
+    found = extract_from_file('python', str(WWW / 'notices.py'), keywords={'gettext': None})
+    return {msg if isinstance(msg, str) else msg[0] for _, msg, _, _ in found}
+
+
 class OverlayTests(unittest.TestCase):
     def test_every_entry_still_matches_a_text_of_the_site(self):
         # Fails when EDRefCard rewords one of these texts: update the .po then.
-        known = {m.id for m in _main('fr') if m.id} | _sc_template_ids() | set(GROUPS)
+        known = {m.id for m in _main('fr') if m.id} | _sc_template_ids() | set(GROUPS) | _notice_ids()
         for lang in LANGS + ('en',):
             for message in _overlay(lang):
                 if message.id:

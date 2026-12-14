@@ -121,3 +121,10 @@ msgstr "Benutzeroberfläche"
 msgid "Misc"
 msgstr "Sonstiges"
 
+msgid "Controller without a photo card"
+msgstr "Controller ohne Fotokarte"
+
+#, python-format
+msgid "%(names)s: no photo card yet, so its bindings are listed below. Report it with the link below (your card reference \"%(ref)s\" is filled in for you) and we will try to make one."
+msgstr "%(names)s: noch keine Fotokarte, deshalb ist die Belegung unten aufgelistet. Melde ihn über den Link unten (deine Kartenreferenz „%(ref)s“ ist schon eingetragen), dann versuchen wir, eine zu erstellen."
+
