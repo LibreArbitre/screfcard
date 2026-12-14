@@ -18,7 +18,10 @@ class RewriteTests(unittest.TestCase):
         template, text = site.DOWNLOAD
         self.assertIn(text, (TEMPLATES / template).read_text('utf-8'))
         html = '<a href="https://x/configs/ab/ab-card.binds" class="btn-secondary" download>'
-        self.assertIn('download="layout_ab-card_exported.xml"', site.rewrite(html))
+        self.assertIn('download="layout_ab-card_exported.xml">', site.rewrite(html))
+        tracked = html.replace(' download>', ' download data-umami-event="download-binds">')
+        self.assertIn('download="layout_ab-card_exported.xml" data-umami-event="download-binds">',
+                      site.rewrite(tracked))
 
     def test_title_and_words(self):
         html = ('<title>EDRefCard - Elite: Dangerous Reference Card Generator</title>'
