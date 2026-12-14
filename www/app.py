@@ -108,7 +108,7 @@ print(f"Application configured with Web Root: {web_root}")
 # value stops the start-up here instead of serving the wrong game.
 import game  # noqa: E402
 app.config['GAME'] = game.current()
-app.config['GAME'].prepare()
+app.config['GAME'].prepare(app)
 if app.config['GAME'].templates:
     # The game's own templates first, the shared ones for every other page
     from jinja2 import ChoiceLoader, FileSystemLoader  # noqa: E402

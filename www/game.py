@@ -72,10 +72,11 @@ class GameProfile:
     def every_group(self):
         return list(_resolve(self.all_groups))
 
-    def prepare(self):
-        """Start-up work of this game (colours of its card groups...)."""
+    def prepare(self, app):
+        """Start-up work of this game on the application (colours of its card
+        groups, its own favicon...)."""
         if self.setup:
-            _resolve(self.setup)()
+            _resolve(self.setup)(app)
 
 
 def ed_title(text):
@@ -118,7 +119,7 @@ SC = GameProfile(
     titler='sc.parser:profile_name',
     form_groups='game:sc_form_groups',
     all_groups='sc.catalogue:ALL_GROUPS',
-    setup='sc.catalogue:register_styles',
+    setup='sc.site:setup',
     templates='sc/templates',
 )
 

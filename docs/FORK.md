@@ -50,7 +50,7 @@ Then:
 | `www/app.py` | Reads `GAME` at start-up through `game.current()` | An unknown game stops the start-up |
 | `docker-compose.prod.yml` | Passes `GAME` (default `ed`) | The container only receives the variables listed there |
 | `www/app.py` | Loads `game.templates` (`www/sc/templates`) before `www/templates` | The game's own pages |
-| `www/app.py` | Runs `game.prepare()`, gives templates `game` | Colours of the game's groups; accepted file type on the form |
+| `www/app.py` | Runs `game.prepare(app)`, gives templates `game` | Colours of the game's groups; accepted file type on the form |
 | `www/scripts/parser.py` | `parseBindings(..., catalogue=None)` | Another game's commands, read in the Elite Dangerous format |
 | `www/web.py` | `generate` and `show_binds` read, title and validate through `_game()`; unbound commands and similar cards only when the game has them | One code path for every game |
 | `www/api.py` | Same as `web.py` for `/api/v1/generate` | Same |
@@ -77,4 +77,6 @@ In `www/sc/templates/`, loaded first when `GAME=sc`. After each merge, look at w
 | `index.html` | `www/templates/index.html` | Star Citizen texts, action groups instead of Elite's categories, no transpose or search tools, no game image yet, fan site notice |
 | `base.html` | `www/templates/base.html` | Title, description, footer notice, `sc/static/sc-theme.css` after every page's styles |
 
-`www/sc/static/sc-theme.css` recolours EDRefCard's design (home.css, ed.css) in Star Citizen colours.
+`www/sc/static/sc-theme.css` recolours EDRefCard's design (home.css, ed.css) in Star Citizen colours. `www/sc/static/sc-ed-overrides.css` recolours the orange that ed.css writes in full: it is generated, run `python tools/sc_theme_overrides.py` after a merge that changes ed.css.
+
+The other shared pages are not copied: `www/sc/site.py` rewrites their few Elite Dangerous words in the HTML they produce (titles, the card page's download and share texts, the forum links...). `tests/sc/test_site.py` fails when EDRefCard changes one of those texts.

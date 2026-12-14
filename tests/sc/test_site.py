@@ -1,0 +1,43 @@
+"""The Star Citizen site rewrites the few Elite words of the shared pages."""
+import unittest
+from pathlib import Path
+
+from sc import site
+
+TEMPLATES = Path(__file__).resolve().parents[2] / 'www' / 'templates'
+
+
+class RewriteTests(unittest.TestCase):
+    def test_every_rewritten_text_is_still_in_its_shared_template(self):
+        # Fails when EDRefCard changes one of these texts: update sc/site.py then.
+        for template, text, _, _ in site.REWRITES:
+            source = (TEMPLATES / template).read_text('utf-8')
+            self.assertIn(text, ' '.join(source.split()), f'{template}: {text!r}')
+
+    def test_title_and_words(self):
+        html = ('<title>EDRefCard - Elite: Dangerous Reference Card Generator</title>'
+                '<h1>EDRefCard</h1><a href="x">💾 Download .binds</a>')
+        out = site.rewrite(html)
+        self.assertIn('<title>SCRefCard - Star Citizen Reference Card Generator</title>', out)
+        self.assertIn('<h1>SCRefCard</h1>', out)
+        self.assertIn('Download layout file', out)
+
+    def test_card_addresses_of_this_site_are_left_alone(self):
+        html = ('https://dev.sc.edrefcard.info/binds/abc and (edrefcard.info/binds/'
+                '<strong>custom</strong>)')
+        out = site.rewrite(html)
+        self.assertIn('https://dev.sc.edrefcard.info/binds/abc', out)
+        self.assertIn('(sc.edrefcard.info/binds/<strong>', out)
+
+    def test_backslashes_of_the_folder_survive(self):
+        out = site.rewrite('You can replace your existing custom binds file with the downloaded '
+                           '.binds file to use these\n                    controls.')
+        self.assertIn('StarCitizen\\LIVE\\user\\client\\0\\controls\\mappings', out)
+
+    def test_links_to_edrefcard_itself_are_kept(self):
+        html = '<a href="https://edrefcard.info/">EDRefCard</a> · built on EDRefCard'
+        self.assertEqual(site.rewrite(html), html)
+
+
+if __name__ == '__main__':
+    unittest.main()
