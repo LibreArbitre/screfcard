@@ -911,8 +911,7 @@ def createBlockImage(supportedDeviceKey, strokeColor='Red', fillColor='LightGree
     config.makeDir()
     filePath = config.pathWithSuffix('.jpg')
     
-    with Image(filename=_template_override(supportedDevice['Template'] + '.jpg')
-               or '../res/' + supportedDevice['Template'] + '.jpg') as sourceImg:
+    with Image(filename='../res/' + supportedDevice['Template'] + '.jpg') as sourceImg:
         with Drawing() as context:
             if not dryRun:        
                 context.font = getFontPath('Regular', 'Normal')
@@ -1015,6 +1014,7 @@ def createHOTASImage(physicalKeys, modifiers, source, imageDevices, biggestFontS
     template_path = Path('../res') / (source + '.jpg')
     if not template_path.exists():
         raise FileNotFoundError(f"Template image '../res/{source}.jpg' not found")
+    template_path = Path(_template_override(source + '.jpg') or template_path)
 
     with Image(filename=str(template_path)) as sourceImg:
 

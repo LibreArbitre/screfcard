@@ -54,6 +54,12 @@ class RetitleTests(unittest.TestCase):
             self.assertIsNone(hook('vpc-alpha-left.jpg'))      # no Elite in that title
             self.assertIsNone(hook('no-such-template.jpg'))
 
+    def test_every_card_drawn_on_a_template_asks_the_overrides(self):
+        import inspect
+        for function in (renderer.createKeyboardImage, renderer.createKeyboardLayoutImage,
+                         renderer.createHOTASImage):
+            self.assertIn('_template_override(', inspect.getsource(function), function.__name__)
+
     def test_renderer_uses_a_hook_first(self):
         saved = list(renderer.TEMPLATE_OVERRIDES)
         try:
