@@ -56,14 +56,25 @@ Then:
 | `www/api.py` | Same as `web.py` for `/api/v1/generate` | Same |
 | `www/templates/index.html` | `accept` of the file field from `game.upload_suffixes` | `.xml` for Star Citizen |
 | `www/file-upload.js` | Checks the file name against the field's `accept` | Same |
-| `www/scripts/renderer.py` | `createDeviceListImage`, `deviceListEntries`, `inputLabel` (new) | List card of a controller that no card draws |
 | `www/web.py`, `www/api.py` | `render_list_cards` after the legacy cards, when the game has `list_cards` | Star Citizen: unknown sticks and vJoy devices get a card |
 | `www/game.py` | `namer` / `device_names(text)`; `list_cards` feature and `list_only` devices (mouse, gamepad) for Star Citizen | Controller names on the list cards; no notice for a mouse |
-| `www/web.py` | `_unknown_warning` (listed-controller notice), `_catalogue_devices` (a listed controller stored under its name); the empty-file error also looks at the visual keyboard | A keyboard drawn only as the visual keyboard was reported as an empty file (EDRefCard too: to send upstream) |
+| `www/web.py` | `_unknown_warning` (listed-controller notice), `_catalogue_devices` (a listed controller stored under its name); the empty-file error also looks at the visual keyboard (now in EDRefCard too) | A keyboard drawn only as the visual keyboard was reported as an empty file |
 | `www/notices.py` | Pattern of the listed-controller notice | Translated at display time |
 | `www/templates/list.html`, `www/templates/refcard.html` | The search hint and the "New controller?" button only when the game has `card_search` / `transpose` | Star Citizen has neither (its pages answer 404, `sc.site.ELITE_ONLY_PAGES`) |
-| `www/scripts/renderer.py` | `TEMPLATE_OVERRIDES`: folders or functions looked at before `res/` for a card background | Legacy card titles without "Elite: Dangerous" (`www/sc/titles.py`, registered by `sc.site.setup`) |
-| `www/i18n.py` | `OVERLAYS`: folders of `<lang>.po` read over the main catalogue | French and German pages in Star Citizen words (`www/sc/translations`, loaded by `sc.site.setup`) |
+
+## Engine hooks now in EDRefCard
+
+`www/scripts/renderer.py`, `www/i18n.py` and `tests/test_engine_hooks.py` are EDRefCard's own again (edrefcard2 `07e098e`, on its `dev` branch, 2026-12-14). Their hooks are off in EDRefCard and set by `sc.site.setup` / `sc.catalogue.register_styles` here:
+
+| Hook | Set here to |
+|---|---|
+| `renderer.CARD_GAME_LABEL` | `'Star Citizen'`, written before the address on every card |
+| `renderer.TEMPLATE_OVERRIDES` | `www/sc/titles.py`: legacy backgrounds without "Elite: Dangerous" in their title |
+| `renderer.LEGEND_GROUPS` / `LEGEND_CATEGORIES` | The Star Citizen groups in the legend of the visual keyboard |
+| `renderer.createDeviceListImage` | List cards, called by `web.render_list_cards` |
+| `i18n.OVERLAYS` | `www/sc/translations`: French and German pages in Star Citizen words |
+
+A change to these hooks is made in EDRefCard first, never here.
 
 `www/game.py` and `tests/test_game.py` are new files, written so that they can be proposed to EDRefCard unchanged.
 

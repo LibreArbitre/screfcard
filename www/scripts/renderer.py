@@ -27,11 +27,22 @@ except ImportError as e:
 from .models import Config
 from . import card_language
 from .utils import getFontPath, transKey, logError
+from .mapping_runtime import matches_input, normalize_input
 
 # Looked at before res/ for a card background (keyboard.jpg...), for a site
 # built on this one: folders, or functions name -> path or None (screfcard:
 # sc/titles.py, the backgrounds without "Elite: Dangerous" in their title).
-TEMPLATE_OVERRIDES = []
+TEMPLATE_OVERRIDES: list = []
+
+# Game named on every card, before its address ("Star Citizen · https://...");
+# None: the address alone. A player who prints cards for two games tells them apart.
+CARD_GAME_LABEL = None
+
+
+def cardUrlLine(url):
+    """The address line of a card, with the game's name when the site sets one."""
+    return f'{CARD_GAME_LABEL} \u00b7 {url}' if CARD_GAME_LABEL else url
+
 
 # Groups and categories listed in the legend of the visual keyboard; None:
 # every one the renderer knows (a site built on this one shows its own).
@@ -56,7 +67,7 @@ def _template_override(name):
         if candidate.is_file():
             return str(candidate)
     return None
-from .mapping_runtime import matches_input, normalize_input
+
 
 # Import data files
 try:
@@ -107,7 +118,7 @@ def writeUrlToDrawing(config, drawing, public, source=None):
     drawing.push()
     drawing.font = getFontPath('SemiBold', 'Normal')
     drawing.font_size = 36
-    drawing.text(x=x, y=y, body=url)
+    drawing.text(x=x, y=y, body=cardUrlLine(url))
     drawing.pop()
 
 
@@ -298,7 +309,7 @@ def inputLabel(key):
 
 def deviceListEntries(physicalKeys, modifiers, device, deviceIndex, displayGroups):
     """What a list card writes, in order: (text, is_title, surround, newLine)."""
-    rows = {group: [] for group in displayGroups}
+    rows: dict = {group: [] for group in displayGroups}
     for physicalKey in physicalKeys.values():
         if physicalKey.get('Device') != device or str(physicalKey.get('DeviceIndex')) != str(deviceIndex):
             continue
@@ -375,7 +386,27 @@ def createDeviceListImage(physicalKeys, modifiers, device, deviceIndex, title, n
                           groupTitleFont if isTitle else font, surround, newLine)
             context.draw(sourceImg)
             sourceImg.save(filename=str(filePath))
+    _cropToContent(filePath)
     return True
+
+
+LIST_CARD_MIN_HEIGHT = 720      # a short list keeps a printable strip, not a sliver
+LIST_CARD_MARGIN = 80
+
+
+def _cropToContent(filePath):
+    """Cut a list card below its last line: one binding no longer takes a whole page."""
+    try:
+        from PIL import Image as PILImage, ImageOps
+        with PILImage.open(filePath) as img:
+            box = ImageOps.invert(img.convert('L')).point(lambda v: 255 if v > 40 else 0).getbbox()
+            if not box:
+                return
+            height = min(img.height, max(LIST_CARD_MIN_HEIGHT, box[3] + LIST_CARD_MARGIN))
+            if height < img.height:
+                img.crop((0, 0, img.width, height)).save(filePath, quality=92)
+    except Exception as e:
+        logError(f'list card not cropped ({filePath}): {e}\n')
 
 
 def appendKeyboardImage(createdImages, physicalKeys, modifiers, displayGroups, runId, public):
@@ -921,7 +952,7 @@ def createKeyboardLayoutImage(physicalKeys, modifiers, layout, config, styling):
 
             # Write URL at top
             context.font_size = 36
-            context.text(x=60, y=280, body=config.refcardURL())
+            context.text(x=60, y=280, body=cardUrlLine(config.refcardURL()))
 
             _writeKeyboardLayout(context, sourceImg, physicalKeys, modifiers, styling, layout)
 
@@ -2155,7 +2186,7 @@ def createDataDrivenImage(mapping, config, public, physicalKeys=None, modifiers=
             context.fill_color = Color(_LEADER_COLOR)
             url_x, url_y = mapping.get('url_xy', [44, 118])
             context.text(x=int(url_x), y=int(url_y),
-                         body=config.refcardURL() if public else Config.webRoot())
+                         body=cardUrlLine(config.refcardURL() if public else Config.webRoot()))
             context.pop()
 
             for text, hx, hy in headings:
