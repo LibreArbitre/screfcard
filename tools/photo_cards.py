@@ -16,7 +16,8 @@ export only reads (the database is opened read-only). import adds the
 mappings whose device id the target does not have yet, and the images it
 lacks; --newer also updates a mapping the source changed since (its
 updated_at is later), --replace overwrites every mapping the target already
-has, and --dry-run only prints what would change. Each added or updated
+has, --dry-run only prints what would change, and --validate (inside the
+target's container) refuses the cards its engine cannot draw. Each added or updated
 mapping is listed, for a report. Drafts and the edit history are never
 copied. The nightly copy from edrefcard.info to screfcard runs
 `import --newer` (docs/internal: sync of the photo cards).
@@ -89,7 +90,31 @@ def export(db, images, out):
     return 0
 
 
-def import_(db, images, archive, replace=False, newer=False, dry_run=False):
+def site_validator():
+    """Check a mapping with the engine of the site the tool runs in (inside its container):
+    None when the site can draw it, otherwise the reason. Only for --validate."""
+    sys.path.insert(0, '/app/www')
+    from scripts.mapping_lint import lint_mapping
+    from scripts.mapping_validation import validate_mapping
+
+    def check(mapping):
+        try:
+            validate_mapping(mapping)
+            errors = [i['message'] for i in lint_mapping(mapping) if i['level'] == 'error']
+        except Exception as e:  # a field this engine does not accept
+            return f'{type(e).__name__}: {e}'
+        return '; '.join(errors[:3]) or None
+    return check
+
+
+def _document(row):
+    """The published mapping of an exported row, as a dict."""
+    data = json.loads(row.get('published_snapshot') or row.get('mapping_json') or '{}')
+    mapping = data.get('mapping_json', data)
+    return json.loads(mapping) if isinstance(mapping, str) else mapping
+
+
+def import_(db, images, archive, replace=False, newer=False, dry_run=False, validator=None):
     images = Path(images)
     if not dry_run:
         images.mkdir(parents=True, exist_ok=True)
@@ -110,10 +135,16 @@ def import_(db, images, archive, replace=False, newer=False, dry_run=False):
             copied_images += 1
 
     conn = sqlite3.connect(str(db))
-    added = replaced = skipped = 0
+    added = replaced = skipped = refused = 0
     changes = []
     with conn:
         for mapping in manifest['mappings']:
+            if validator is not None:
+                reason = validator(_document(mapping))
+                if reason:
+                    refused += 1
+                    changes.append(f"  refused  {mapping['device_id']} {mapping.get('device_name') or ''}: {reason}")
+                    continue
             existing = conn.execute('SELECT id, updated_at FROM controller_mappings '
                                     'WHERE UPPER(device_id) = UPPER(?)', (mapping['device_id'],)).fetchone()
             values = [mapping.get(k) for k in MAPPING_COLUMNS]
@@ -146,7 +177,8 @@ def import_(db, images, archive, replace=False, newer=False, dry_run=False):
             aliases += cursor.rowcount
     conn.close()
     print(f'{"would import" if dry_run else "imported"} {added} mappings, replaced {replaced}, '
-          f'kept {skipped} already present; {aliases} aliases, {copied_images} images')
+          f'kept {skipped} already present{f", refused {refused}" if validator else ""}; '
+          f'{aliases} aliases, {copied_images} images')
     for line in changes:
         print(line)
     return 0
@@ -166,10 +198,13 @@ def main(argv=None):
             command.add_argument('--newer', action='store_true',
                                  help='update a mapping the source changed since (later updated_at)')
             command.add_argument('--dry-run', action='store_true', help='print what would change, write nothing')
+            command.add_argument('--validate', action='store_true',
+                                 help="refuse the cards this site's engine cannot draw (run inside its container)")
     args = parser.parse_args(argv)
     if args.command == 'export':
         return export(args.db, args.images, args.archive)
-    return import_(args.db, args.images, args.archive, args.replace, args.newer, args.dry_run)
+    return import_(args.db, args.images, args.archive, args.replace, args.newer, args.dry_run,
+                   site_validator() if args.validate else None)
 
 
 if __name__ == '__main__':
