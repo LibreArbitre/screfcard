@@ -102,6 +102,42 @@ class PhotoCardCopyTests(unittest.TestCase):
                              'mine')
         self.assertIn('replaced 1', self.copy('--replace'))
 
+    def touch(self, db, device_id, updated_at, image=None):
+        with connect(db) as conn:
+            conn.execute('UPDATE controller_mappings SET updated_at = ? WHERE device_id = ?',
+                         (updated_at, device_id))
+            if image:
+                conn.execute('UPDATE controller_mappings SET template_name = ? WHERE device_id = ?',
+                             (image, device_id))
+
+    def template(self):
+        with connect(self.dst_db) as conn:
+            return conn.execute('SELECT template_name FROM controller_mappings').fetchone()[0]
+
+    def test_newer_updates_a_card_the_source_changed_since(self):
+        self.touch(self.src_db, '231D0129', '2026-12-14 10:00:00')
+        self.copy()
+        self.touch(self.src_db, '231D0129', '2026-12-15 09:00:00', image='retouched')
+        out = self.copy('--newer')
+        self.assertIn('replaced 1', out)
+        self.assertIn('updated  231D0129', out)
+        self.assertEqual(self.template(), 'retouched')
+
+    def test_newer_keeps_a_card_the_source_did_not_change(self):
+        self.touch(self.src_db, '231D0129', '2026-12-14 10:00:00')
+        self.copy()
+        self.touch(self.dst_db, '231D0129', '2026-12-14 10:00:00', image='mine')
+        self.assertIn('replaced 0', self.copy('--newer'))
+        self.assertEqual(self.template(), 'mine')
+
+    def test_dry_run_lists_changes_and_writes_nothing(self):
+        before = self.dst_db.read_bytes()
+        out = self.copy('--dry-run')
+        self.assertIn('would import 1 mappings', out)
+        self.assertIn('added    231D0129', out)
+        self.assertEqual(self.dst_db.read_bytes(), before)
+        self.assertFalse((self.dst_images / 'gunfighter.jpg').exists())
+
     def test_import_twice_adds_nothing(self):
         self.copy()
         self.assertIn('imported 0 mappings', self.copy())

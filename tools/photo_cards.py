@@ -14,8 +14,12 @@ Standard library only, so it runs inside any container of the application:
 
 export only reads (the database is opened read-only). import adds the
 mappings whose device id the target does not have yet, and the images it
-lacks; --replace also overwrites the mappings it already has. Drafts and
-the edit history are never copied.
+lacks; --newer also updates a mapping the source changed since (its
+updated_at is later), --replace overwrites every mapping the target already
+has, and --dry-run only prints what would change. Each added or updated
+mapping is listed, for a report. Drafts and the edit history are never
+copied. The nightly copy from edrefcard.info to screfcard runs
+`import --newer` (docs/internal: sync of the photo cards).
 """
 import argparse
 import io
@@ -85,9 +89,10 @@ def export(db, images, out):
     return 0
 
 
-def import_(db, images, archive, replace=False):
+def import_(db, images, archive, replace=False, newer=False, dry_run=False):
     images = Path(images)
-    images.mkdir(parents=True, exist_ok=True)
+    if not dry_run:
+        images.mkdir(parents=True, exist_ok=True)
     with tarfile.open(archive, 'r:gz') as tar:
         manifest = json.loads(tar.extractfile(MANIFEST).read().decode('utf-8'))
         copied_images = 0
@@ -100,36 +105,50 @@ def import_(db, images, archive, replace=False):
             member = tar.getmember(f'images/{name}')
             if not member.isfile():
                 continue
-            target.write_bytes(tar.extractfile(member).read())
+            if not dry_run:
+                target.write_bytes(tar.extractfile(member).read())
             copied_images += 1
 
     conn = sqlite3.connect(str(db))
     added = replaced = skipped = 0
+    changes = []
     with conn:
         for mapping in manifest['mappings']:
-            existing = conn.execute('SELECT id FROM controller_mappings WHERE UPPER(device_id) = UPPER(?)',
-                                    (mapping['device_id'],)).fetchone()
+            existing = conn.execute('SELECT id, updated_at FROM controller_mappings '
+                                    'WHERE UPPER(device_id) = UPPER(?)', (mapping['device_id'],)).fetchone()
             values = [mapping.get(k) for k in MAPPING_COLUMNS]
+            label = f"{mapping['device_id']} {mapping.get('device_name') or ''}".strip()
             if existing is None:
-                conn.execute(f'INSERT INTO controller_mappings ({", ".join(MAPPING_COLUMNS)}) '
-                             f'VALUES ({", ".join("?" * len(MAPPING_COLUMNS))})', values)
+                if not dry_run:
+                    conn.execute(f'INSERT INTO controller_mappings ({", ".join(MAPPING_COLUMNS)}) '
+                                 f'VALUES ({", ".join("?" * len(MAPPING_COLUMNS))})', values)
                 added += 1
-            elif replace:
-                assignments = ', '.join(f'{k} = ?' for k in MAPPING_COLUMNS)
-                conn.execute(f'UPDATE controller_mappings SET {assignments} WHERE id = ?',
-                             values + [existing[0]])
+                changes.append(f'  added    {label}')
+            elif replace or (newer and str(mapping.get('updated_at') or '') > str(existing[1] or '')):
+                if not dry_run:
+                    assignments = ', '.join(f'{k} = ?' for k in MAPPING_COLUMNS)
+                    conn.execute(f'UPDATE controller_mappings SET {assignments} WHERE id = ?',
+                                 values + [existing[0]])
                 replaced += 1
+                changes.append(f'  updated  {label}')
             else:
                 skipped += 1
         aliases = 0
         for alias in manifest['aliases']:
+            if dry_run:
+                known = conn.execute('SELECT 1 FROM legacy_device_aliases WHERE device_id = ?',
+                                     (alias.get('device_id'),)).fetchone()
+                aliases += 0 if known else 1
+                continue
             cursor = conn.execute(f'INSERT OR IGNORE INTO legacy_device_aliases ({", ".join(ALIAS_COLUMNS)}) '
                                   f'VALUES ({", ".join("?" * len(ALIAS_COLUMNS))})',
                                   [alias.get(k) for k in ALIAS_COLUMNS])
             aliases += cursor.rowcount
     conn.close()
-    print(f'imported {added} mappings, replaced {replaced}, kept {skipped} already present; '
-          f'{aliases} aliases, {copied_images} images')
+    print(f'{"would import" if dry_run else "imported"} {added} mappings, replaced {replaced}, '
+          f'kept {skipped} already present; {aliases} aliases, {copied_images} images')
+    for line in changes:
+        print(line)
     return 0
 
 
@@ -144,10 +163,13 @@ def main(argv=None):
         if name == 'import':
             command.add_argument('--replace', action='store_true',
                                  help='overwrite the mappings the target already has')
+            command.add_argument('--newer', action='store_true',
+                                 help='update a mapping the source changed since (later updated_at)')
+            command.add_argument('--dry-run', action='store_true', help='print what would change, write nothing')
     args = parser.parse_args(argv)
     if args.command == 'export':
         return export(args.db, args.images, args.archive)
-    return import_(args.db, args.images, args.archive, args.replace)
+    return import_(args.db, args.images, args.archive, args.replace, args.newer, args.dry_run)
 
 
 if __name__ == '__main__':
