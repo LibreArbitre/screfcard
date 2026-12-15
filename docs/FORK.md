@@ -78,7 +78,7 @@ A change to these hooks is made in EDRefCard first, never here.
 
 `www/game.py` and `tests/test_game.py` are new files, written so that they can be proposed to EDRefCard unchanged.
 
-`tools/photo_cards.py` (copy of the published photo cards between two sites) is new too, and meant for EDRefCard as well. Run it after each new photo card on edrefcard.info:
+`tools/photo_cards.py` (copy of the published photo cards between two sites) is new too. The photo cards are data, not code: they are made once, on edrefcard.info (the source), and copied to sc.edrefcard.info every night at 05:15 UTC by `/usr/local/bin/screfcard-sync-cards.sh` on dp (`/etc/cron.d/screfcard-sync-cards`, log `/var/log/screfcard-sync-cards.log`). It runs `import --newer`: new cards are added, cards retouched on edrefcard.info are updated, a card only screfcard has is never touched. When something changed, or the copy failed, a `[SCRefCard]` mail goes to the contact mailbox. The script runs a copy of the tool, `/usr/local/lib/screfcard/photo_cards.py`: copy it again after changing `tools/photo_cards.py`. Not copied: a card unpublished or an alias removed on edrefcard.info. To copy at once, run the script by hand (`--dry-run` shows what would change), or the two commands:
 
 ```
 # in the edrefcard.info container
