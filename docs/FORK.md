@@ -60,6 +60,7 @@ Then:
 | `www/game.py` | `namer` / `device_names(text)`; `list_cards` feature and `list_only` devices (mouse, gamepad) for Star Citizen | Controller names on the list cards; no notice for a mouse |
 | `www/web.py` | `_unknown_warning` (listed-controller notice), `_catalogue_devices` (a listed controller stored under its name); the empty-file error also looks at the visual keyboard (now in EDRefCard too) | A keyboard drawn only as the visual keyboard was reported as an empty file |
 | `www/notices.py` | Pattern of the listed-controller notice | Translated at display time |
+| `www/contact.py` | Subject and sender name from `game.current().site_name`; `CARD_URLS` gives the Star Citizen card address | Both sites write to the same mailbox: `[SCRefCard]` in the subject, and `CONTACT_TO=support+sc@edrefcard.info` on this site, tell their mails apart |
 | `www/templates/list.html`, `www/templates/refcard.html` | The search hint and the "New controller?" button only when the game has `card_search` / `transpose` | Star Citizen has neither (its pages answer 404, `sc.site.ELITE_ONLY_PAGES`) |
 
 ## Engine hooks now in EDRefCard
@@ -78,7 +79,7 @@ A change to these hooks is made in EDRefCard first, never here.
 
 `www/game.py` and `tests/test_game.py` are new files, written so that they can be proposed to EDRefCard unchanged.
 
-`tools/photo_cards.py` (copy of the published photo cards between two sites) is new too. The photo cards are data, not code: they are made once, on edrefcard.info (the source), and copied to sc.edrefcard.info every night at 05:15 UTC by `/usr/local/bin/screfcard-sync-cards.sh` on dp (`/etc/cron.d/screfcard-sync-cards`, log `/var/log/screfcard-sync-cards.log`). It runs `import --newer`: new cards are added, cards retouched on edrefcard.info are updated, a card only screfcard has is never touched. When something changed, or the copy failed, a `[SCRefCard]` mail goes to the contact mailbox. The script runs a copy of the tool, `/usr/local/lib/screfcard/photo_cards.py`: copy it again after changing `tools/photo_cards.py`. Not copied: a card unpublished or an alias removed on edrefcard.info. To copy at once, run the script by hand (`--dry-run` shows what would change), or the two commands:
+`tools/photo_cards.py` (copy of the published photo cards between two sites) is new too. The photo cards are data, not code: they are made once, on edrefcard.info (the source), and copied to sc.edrefcard.info every night at 05:15 UTC by `/usr/local/bin/screfcard-sync-cards.sh` on dp (`/etc/cron.d/screfcard-sync-cards`, log `/var/log/screfcard-sync-cards.log`). It runs `import --newer --validate`: new cards are added, cards retouched on edrefcard.info are updated, a card only screfcard has is never touched, and a card this site's engine cannot draw is refused and named in the mail. When something changed, or the copy failed, a `[SCRefCard]` mail goes to the contact mailbox. The script runs a copy of the tool, `/usr/local/lib/screfcard/photo_cards.py`: copy it again after changing `tools/photo_cards.py`. Not copied: a card unpublished or an alias removed on edrefcard.info. To copy at once, run the script by hand (`--dry-run` shows what would change), or the two commands:
 
 ```
 # in the edrefcard.info container
