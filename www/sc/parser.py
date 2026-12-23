@@ -82,6 +82,17 @@ def device_names(xml):
     return names
 
 
+def hardware_ids(xml):
+    """Ids of the joysticks a layout names, as the photo cards and the aliases
+    know them: vendor and product, and the name the engine gives that stick."""
+    try:
+        sticks = joysticks(_root(xml)).values()
+        products = [option.get('Product') for option in _root(xml).iter('options')]
+    except (etree.XMLSyntaxError, ValueError):
+        return set()
+    return ({device for device, _, _ in sticks} | {devices.vendor_product(p) for p in products}) - {None}
+
+
 def _binding(device, index, key, modifiers):
     element = etree.Element('Binding', Device=device, DeviceIndex=str(index), Key=key)
     for mod_device, mod_index, mod_key in modifiers:

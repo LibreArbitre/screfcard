@@ -26,6 +26,9 @@ SYMBOLIC_NAMES = {
     '044FB687': 'T16000MTHROTTLE',  # Thrustmaster TWCS Throttle
 }
 
+# The longest name met in real layouts has 57 characters
+NAME_LENGTH = 80
+
 _GUID = re.compile(r'\{([0-9A-Fa-f]{4})([0-9A-Fa-f]{4})-0000-0000-0000-504944564944\}')
 
 
@@ -69,5 +72,6 @@ def device_id(product_name):
 
 
 def display_name(product_name):
-    """The product name without its GUID and extra spaces."""
-    return ' '.join(_GUID.sub('', product_name or '').split())
+    """The product name without its GUID and extra spaces, cut to a readable length
+    (it comes from the uploaded file and is written on the card)."""
+    return ' '.join(_GUID.sub('', product_name or '').split())[:NAME_LENGTH].strip()

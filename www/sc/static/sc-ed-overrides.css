@@ -18,6 +18,7 @@ textarea:focus { box-shadow: 0 0 0 3px rgba(77, 184, 255, 0.2); }
 .btn-primary:hover { box-shadow: 0 8px 25px rgba(77, 184, 255, 0.4); }
 tr:hover td { background: rgba(77, 184, 255, 0.05); }
 #content ul li:hover { background: rgba(77, 184, 255, 0.1); }
+.copy-path button:hover { background: rgba(77, 184, 255, 0.1); }
 .stat-card:hover { background: rgba(77, 184, 255, 0.05); }
 @keyframes pulse-glow {
 

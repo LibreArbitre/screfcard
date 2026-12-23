@@ -9,6 +9,7 @@ from scripts import (
 from scripts import database
 from extensions import limiter
 import game as games
+from scripts.draw_lock import DRAW_LOCK
 
 
 api_bp = Blueprint('api', __name__, url_prefix='/api/v1')
@@ -97,29 +98,30 @@ def generate_api():
         display_groups = game.every_group()
         
         # 3. Generation Logic (shared with the web UI, see web.generate_legacy_images)
-        (physical_keys, modifiers, devices) = game.read(run_id, xml, display_groups, errors)
-
         from web import generate_legacy_images, render_data_driven, render_list_cards
 
-        # Data-driven controllers (from controller_mappings), same path as the
-        # web UI: first, so that a published mapping replaces a legacy template.
-        dd_created, handled_dd = [], set()
-        try:
-            dd_created, handled_dd = render_data_driven(physical_keys, modifiers, devices,
-                                                        config, True, styling, errors)
-        except Exception as e:
-            logError(f'API data-driven render failed for {run_id}: {e}')
+        with DRAW_LOCK:
+            (physical_keys, modifiers, devices) = game.read(run_id, xml, display_groups, errors)
 
-        created_images, unsupported_devices = generate_legacy_images(
-            physical_keys, modifiers, devices, config, True, styling,
-            errors.misconfigurationWarnings, handled_dd)
+            # Data-driven controllers (from controller_mappings), same path as the
+            # web UI: first, so that a published mapping replaces a legacy template.
+            dd_created, handled_dd = [], set()
+            try:
+                dd_created, handled_dd = render_data_driven(physical_keys, modifiers, devices,
+                                                            config, True, styling, errors)
+            except Exception as e:
+                logError(f'API data-driven render failed for {run_id}: {e}')
 
-        if game.has('list_cards'):
-            dd_created.extend(render_list_cards(physical_keys, modifiers, devices, config, True,
-                                                display_groups, handled_dd, game.device_names(xml)))
+            created_images, unsupported_devices = generate_legacy_images(
+                physical_keys, modifiers, devices, config, True, styling,
+                errors.misconfigurationWarnings, handled_dd)
 
-        if devices.get('Keyboard::0') is not None:
-            appendKeyboardImage(created_images, physical_keys, modifiers, display_groups, run_id, True)
+            if game.has('list_cards'):
+                dd_created.extend(render_list_cards(physical_keys, modifiers, devices, config, True,
+                                                    display_groups, handled_dd, game.device_names(xml)))
+
+            if devices.get('Keyboard::0') is not None:
+                appendKeyboardImage(created_images, physical_keys, modifiers, display_groups, run_id, True)
 
         created_images.extend(dd_created)
 
