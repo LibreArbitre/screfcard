@@ -1,5 +1,7 @@
 import os
+import re
 import tempfile
+import threading
 from pathlib import Path
 from flask import Blueprint, render_template, request, url_for, send_from_directory, current_app, abort, redirect
 from markupsafe import Markup, escape
@@ -24,6 +26,8 @@ from i18n import _
 import game as games
 from scripts import card_language
 from scripts import render_errors
+from scripts import card_cache
+from scripts.draw_lock import DRAW_LOCK
 
 
 
@@ -132,14 +136,9 @@ def render_data_driven(physical_keys, modifiers, devices, config, public, stylin
                 logError(f"data-driven: {dev_id} inputs not in mapping: {', '.join(miss)} "
                          f"-> /admin/mapping-editor?device={dev_id}&from={config.name}\n")
                 if errors is not None:
-                    import html
-                    warning = (
-                        f'<p data-controller-coverage="{html.escape(dev_id, quote=True)}">'
-                        '<strong>Incomplete controller card:</strong> '
-                        f'{html.escape(dev_id)} has bound inputs not covered by its template: '
-                        f'{html.escape(", ".join(miss))}. '
-                        'These commands are missing from the card. '
-                        'Please report this configuration reference.</p>')
+                    from notices import coverage_notice
+                    warning = coverage_notice(dev_id, m.get('title') or dev_id, miss,
+                                              extra=bool(m.get('inputs_complete')))
                     if warning not in errors.misconfigurationWarnings:
                         errors.misconfigurationWarnings += warning
         except Exception as e:
@@ -172,31 +171,55 @@ _RENDER_CACHE_VERSION = 1
 _render_build_stamp = None
 
 
+# Modules that never take part in drawing a card: editing them must not redraw
+# every card. Any other module counts, new ones included.
+_NOT_DRAWING = frozenset({
+    'binds_text.py', 'card_cache.py', 'card_search.py', 'command_popularity.py', 'home_cards.py',
+    'draw_lock.py', 'live_import.py', 'mapping_diff.py', 'mapping_lint.py', 'mapping_validation.py',
+    'pdf_import.py', 'render_errors.py', 'scaffold.py', 'transpose.py', 'unknown_report.py',
+})
+
+
 def _render_build():
     """Identifies the rendering code and artwork of this deployment, so a
-    new release never serves cards drawn by the previous one."""
+    new release never serves cards drawn by the previous one.
+
+    Built from the content of the files, not their dates: every deployment
+    checks the repository out again, so dates change even when nothing that
+    draws a card did, and every card was drawn again after each release."""
     global _render_build_stamp
     if _render_build_stamp is None:
+        import hashlib
         from scripts import __version__
         www = Path(__file__).resolve().parent
-        newest = 0
-        for pattern in ('web.py', 'scripts/*.py', 'scripts/card_labels/*.json', 'res/*.jpg'):
-            for path in www.glob(pattern):
+        digest = hashlib.sha256(__version__.encode('utf-8'))
+        for pattern in ('web.py', 'scripts/*.py', 'scripts/card_labels/*.json', 'res/*.jpg',
+                        *_game().drawing):
+            for path in sorted(www.glob(pattern)):
+                if path.name in _NOT_DRAWING and path.parent.name == 'scripts':
+                    continue
                 try:
-                    newest = max(newest, path.stat().st_mtime_ns)
+                    content = path.read_bytes()
                 except OSError:
-                    pass
-        _render_build_stamp = f'{__version__}:{newest}'
+                    continue
+                digest.update(path.relative_to(www).as_posix().encode('utf-8') + b'\0')
+                digest.update(hashlib.sha256(content).digest())
+        _render_build_stamp = f'{__version__}:{digest.hexdigest()[:16]}'
     return _render_build_stamp
 
 
 def _render_signature(xml, display_groups, styling, keyboard_display, card_lang='en', layouts=None):
     import hashlib
     import json
-    mappings, aliases = database.get_render_dependencies()
+    # only the hardware of this card: publishing a mapping or an alias for
+    # another controller leaves its cached images valid
+    mappings, aliases = database.get_render_dependencies(_game().hardware_ids(xml))
     extra = {'card_lang': card_lang} if card_lang != 'en' else {}  # English keeps its signatures
     if layouts:
         extra['layouts'] = sorted(layouts)
+    from scripts import renderer
+    if renderer.CARD_GAME_LABEL:  # printed before the address on every card
+        extra['game'] = renderer.CARD_GAME_LABEL
     payload = json.dumps({
         **extra,
         'cache': _RENDER_CACHE_VERSION,
@@ -264,6 +287,24 @@ def _store_render_cache(config, signature, result):
             os.unlink(temp_name)
 
 
+def _render_result(errors, created_images, data_driven_images, unsupported_devices,
+                   keyboard_layout_image, layouts):
+    """What the render cache keeps besides the images."""
+    return {
+        'created_images': created_images,
+        'data_driven_images': data_driven_images,
+        'unsupported_devices': unsupported_devices,
+        'keyboard_layout_image': keyboard_layout_image,
+        'layouts': layouts,
+        'errors': {
+            'unhandled_devices_warnings': errors.unhandledDevicesWarnings,
+            'misconfiguration_warnings': errors.misconfigurationWarnings,
+            'device_warnings': errors.deviceWarnings,
+            'errors': errors.errors,
+        },
+    }
+
+
 _IGNORED_DEVICES = ('Mouse::0', 'ArduinoLeonardo::0', 'vJoy::0', 'vJoy::1', '16D00AEA::0')
 
 
@@ -273,19 +314,25 @@ def _unknown_device_keys(devices, handled_dd=()):
             if device is None and key not in _IGNORED_DEVICES and key not in handled_dd]
 
 
+# Controllers without a card recorded, or drawn as a list card, per file. Nobody owns
+# more of them, and a file made up of thousands of invented IDs used to send one Discord
+# message, or to draw one image, for each.
+_MAX_UNKNOWN_DEVICES = 8
+
+
 def render_list_cards(physical_keys, modifiers, devices, config, public, display_groups,
                       handled_dd=(), names=None, listed=None):
     """Base names of the list cards drawn for the controllers no card draws.
 
     Only for a game with the list_cards feature (Star Citizen: an unknown
     stick, a vJoy device). The unknown-controller notice still shows, so
-    that a photo card can be made.
+    that a photo card can be made. At most _MAX_UNKNOWN_DEVICES per file.
     """
     import re
     from scripts.renderer import createDeviceListImage
     names = names or {}
     created = []
-    for device_key in sorted(_unknown_device_keys(devices, handled_dd)):
+    for device_key in sorted(_unknown_device_keys(devices, handled_dd))[:_MAX_UNKNOWN_DEVICES]:
         device, _, index = device_key.partition('::')
         title = names.get(device_key) or f'Controller {device}'
         base = 'list-' + re.sub(r'[^a-z0-9]+', '-', f'{device}-{index or 0}'.lower()).strip('-')
@@ -329,14 +376,49 @@ def _unknown_warning(run_id, devices, handled_dd, listed, list_only=()):
 
 def _catalogue_devices(devices, listed, list_only=()):
     """The devices stored with a configuration: a listed controller under its
-    name (\"VKB-Sim Gladiator\"), so that the catalogue shows it."""
+    name (\"VKB-Sim Gladiator\"), so that the catalogue shows it. Of the
+    controllers without any card, a few at most."""
     import re
     stored = {}
+    unnamed = 0
     for key, info in devices.items():
         if info is None and key in (listed or {}) and key.split('::')[0] not in list_only:
             info = {'Template': re.sub(r' \((?:js|gp)\d+\)$', '', listed[key])}
+        if info is None:
+            unnamed += 1
+            if unnamed > _MAX_UNKNOWN_DEVICES:
+                continue
         stored[key] = info
     return stored
+
+
+def _record_unknown_devices(run_id, device_keys):
+    """Feed the admin triage queue (/admin/controllers); one Discord message for the
+    file, only for controllers never seen before. Never raises."""
+    first_seen = []
+    device_ids = list(dict.fromkeys(key.split('::')[0] for key in device_keys))
+    for device_id in device_ids[:_MAX_UNKNOWN_DEVICES]:
+        logError(f'{run_id}: found unsupported device {device_id} '
+                 f'-> scaffold: /admin/mapping-editor?device={device_id}&from={run_id}\n')
+        try:
+            if database.record_unknown_device(device_id, run_id):
+                first_seen.append(device_id)
+        except Exception as e:
+            logError(f'{run_id}: cannot record unknown device sighting: {e}\n')
+    if first_seen:
+        # The player does not wait for Discord
+        threading.Thread(target=_notify_unknown_devices, args=(run_id, first_seen), daemon=True).start()
+
+
+def _notify_unknown_devices(run_id, device_ids):
+    try:
+        from admin.backup import DiscordNotifier
+        DiscordNotifier.from_settings().send_notification(
+            'New unknown controller',
+            f'Seen for the first time in config "{run_id}": {", ".join(device_ids)}. '
+            'Triage on /admin/controllers.')
+    except Exception as e:
+        logError(f'{run_id}: unknown controller notification not sent: {e}\n')
 
 
 def _unknown_controller_warning(run_id):
@@ -408,7 +490,7 @@ def _error_html(title, detail=None):
 
 def _game():
     """Profile of the game this instance serves (www/game.py)."""
-    return current_app.config.get('GAME') or games.current()
+    return (current_app.config.get('GAME') if current_app else None) or games.current()
 
 
 def _missing_commands(xml, display_groups, card_lang='en'):
@@ -602,7 +684,8 @@ def home_thumb(run_id):
             if img.width > _HOME_THUMB_WIDTH:
                 img = img.resize((_HOME_THUMB_WIDTH, round(img.height * _HOME_THUMB_WIDTH / img.width)),
                                  Image.LANCZOS)
-            tmp = thumb.with_suffix('.tmp')
+            with tempfile.NamedTemporaryFile(dir=thumbs_dir, suffix='.tmp', delete=False) as out:
+                tmp = out.name
             img.save(tmp, 'JPEG', quality=80, optimize=True)
             os.replace(tmp, thumb)
         # Preview of the former naming (one per card, whatever its source).
@@ -721,6 +804,7 @@ def generate():
     devices = {}
     listed = {}          # controllers drawn as a list card: device key -> name
 
+    DRAW_LOCK.acquire()
     try:
         (physical_keys, modifiers, devices) = game.read(run_id, xml, display_groups, errors)
 
@@ -762,25 +846,12 @@ def generate():
         import traceback
         traceback.print_exc()
         errors.errors = '<h1>Unexpected System Error</h1><p>An unexpected error occurred while processing your request. Please try again later.</p>'
+    finally:
+        DRAW_LOCK.release()
     
-    for device_key in _noticed_unknown(devices, handled_dd, game.list_only):
-        logError(f'{run_id}: found unsupported device {device_key} '
-                 f'-> scaffold: /admin/mapping-editor?device={device_key.split("::")[0]}&from={run_id}\n')
-        # Feed the admin triage queue (/admin/controllers); ping Discord
-        # only on the FIRST sighting of a device.
-        try:
-            if database.record_unknown_device(device_key.split('::')[0], run_id):
-                try:
-                    from admin.backup import DiscordNotifier
-                    DiscordNotifier.from_settings().send_notification(
-                        'New unknown controller',
-                        f'Device {device_key.split("::")[0]} seen for the first time '
-                        f'(config "{run_id}"). Triage it on /admin/controllers.')
-                except Exception:
-                    pass
-        except Exception as e:
-            logError(f'{run_id}: cannot record unknown device sighting: {e}\n')
-    
+    noticed = _noticed_unknown(devices, handled_dd, game.list_only)
+    if noticed:
+        _record_unknown_devices(run_id, noticed)
     if errors.unhandledDevicesWarnings == '':
         errors.unhandledDevicesWarnings = _unknown_warning(run_id, devices, handled_dd, listed,
                                                            game.list_only)
@@ -788,6 +859,16 @@ def generate():
     if len(created_images) == 0 and len(data_driven_images) == 0 and not keyboard_layout_image and not errors.misconfigurationWarnings and not errors.unhandledDevicesWarnings and not errors.errors:
         errors.errors = '<h1>The file supplied does not have any bindings for a supported controller or keyboard.</h1>'
     
+    # The card page then shows these images instead of drawing them again
+    if not errors.errors:
+        try:
+            _store_render_cache(
+                config, _render_signature(xml, display_groups, styling, keyboard_display),
+                _render_result(errors, created_images, data_driven_images, unsupported_devices,
+                               keyboard_layout_image, layouts))
+        except Exception as e:
+            logError(f'render cache not stored for {run_id}: {e}\n')
+
     # Store configuration in SQLite database (no longer using .replay pickle files)
     try:
 
@@ -954,10 +1035,23 @@ def list_configs():
                            per_page=per_page)
 
 
-@web_bp.route('/binds/<run_id>')
+def _same_address():
+    """The address of this request, for a form or a redirect to itself."""
+    query = request.query_string.decode('utf-8', 'replace')
+    return request.path + ('?' + query if query else '')
+
+
+@web_bp.route('/binds/<run_id>', methods=['GET', 'POST'])
 @limiter.limit("60 per minute")
+@limiter.limit("20 per minute", methods=['POST'])
 def show_binds(run_id):
-    """Show a saved configuration."""
+    """Show a saved configuration.
+
+    GET shows a card whose images are ready, and never draws. Otherwise it answers with a
+    small page that asks for the drawing (POST) from the browser: in December 2026, 96 % of
+    the card pages were asked for by robots that load the address and nothing else, and
+    nearly all the drawing was done for them.
+    """
     import codecs
 
     # run_id comes straight from the URL: reject anything that is not a
@@ -1003,7 +1097,7 @@ def show_binds(run_id):
                 # Keep unrelated stored notices, but recompute coverage and
                 # software detection from the current source and public mapping.
                 errors.misconfigurationWarnings = re.sub(
-                    r'<p data-controller-coverage="[^"]*">.*?</p>', '',
+                    r'<p data-controller-coverage="[^"]*"[^>]*>.*?</p>', '',
                     db_config.get('misconfiguration_warnings', ''), flags=re.DOTALL)
 
         else:
@@ -1038,7 +1132,19 @@ def show_binds(run_id):
         except Exception as e:
             logError(f'render cache unavailable for {run_id}: {e}\n')
 
+    drawing = cached is None and not source_missing
+    if drawing and request.method != 'POST':
+        response = current_app.make_response(render_template(
+            'card_pending.html', run_id=run_id, action=_same_address(),
+            title=(db_config or {}).get('description')))
+        response.headers['Cache-Control'] = 'no-store'
+        return response
+
+    if drawing:
+        DRAW_LOCK.acquire()
     try:
+        if drawing and signature:  # drawn by another request while this one waited
+            cached = _load_render_cache(images, signature)
         if cached is not None:
             created_images = cached['created_images']
             data_driven_images = cached['data_driven_images']
@@ -1129,25 +1235,28 @@ def show_binds(run_id):
         # import traceback
         # traceback.print_exc()
         errors.errors = '<h1>Unexpected System Error</h1><p>An unexpected error occurred while processing your request. Please try again later.</p>'
+    finally:
+        if drawing:
+            DRAW_LOCK.release()
 
     if rendered and not errors.errors:
         render_errors.clear(run_id)
 
     # Only a complete, error-free render is worth remembering
     if rendered and signature and not errors.errors:
-        _store_render_cache(images, signature, {
-            'created_images': created_images,
-            'data_driven_images': data_driven_images,
-            'unsupported_devices': unsupported_devices,
-            'keyboard_layout_image': keyboard_layout_image,
-            'layouts': layouts,
-            'errors': {
-                'unhandled_devices_warnings': errors.unhandledDevicesWarnings,
-                'misconfiguration_warnings': errors.misconfigurationWarnings,
-                'device_warnings': errors.deviceWarnings,
-                'errors': errors.errors,
-            },
-        })
+        _store_render_cache(images, signature, _render_result(
+            errors, created_images, data_driven_images, unsupported_devices,
+            keyboard_layout_image, layouts))
+
+    # Back to the address of the card, unless its result could not be kept: the page
+    # would ask for the drawing again
+    if request.method == 'POST' and signature and _load_render_cache(images, signature) is not None:
+        return redirect(_same_address(), code=303)
+
+    # Last use and days of use decide what the cache keeps (flask clean-cache)
+    if not source_missing and (cached is not None or rendered):
+        card_cache.record_use(run_id, images.pathWithNameAndSuffix('render', '.json'),
+                              reader=card_cache.counts_as_reader(request.headers.get('User-Agent')))
 
     # the shared link shows the card in the language it is displayed in
     refcard_url_dynamic = url_for('web.show_binds', run_id=run_id, _external=True,
@@ -1236,7 +1345,8 @@ def list_devices():
 def show_device(device_name):
     """Show a device's button layout."""
     try:
-        createBlockImage(device_name)
+        with DRAW_LOCK:
+            createBlockImage(device_name)
     except KeyError:
         return render_template('error.html',
                                error_message=_error_html(_('%(device)s is not a supported controller.', device=device_name))), 404
@@ -1402,12 +1512,19 @@ def generate_pdf(run_id, page_format='A4', card_lang='en'):
          
     return str(pdf_path)
 
-@web_bp.route('/download/<run_id>/pdf')
+@web_bp.route('/download/<run_id>/pdf', methods=['GET', 'POST'])
 @limiter.limit("30 per minute")
 def download_pdf(run_id):
-    """Download existing or generate new PDF."""
+    """Download existing or generate new PDF.
+
+    The buttons of the card page POST. A plain link (old addresses, robots) gets a page
+    with the button instead: a PDF takes seconds to make."""
     if not Config.isValidName(run_id):
         return _config_not_found()
+    if request.method != 'POST':
+        if not Config(run_id).pathWithSuffix('.binds').exists() and database.get_configuration(run_id) is None:
+            return _config_not_found(run_id)
+        return render_template('card_pending.html', run_id=run_id, action=_same_address(), pdf=True)
 
     format_type = request.args.get('format', 'A4')
     if format_type not in ['A4', 'Letter']:
@@ -1416,7 +1533,8 @@ def download_pdf(run_id):
     lang_suffix = '' if card_lang == 'en' else f'-{card_lang}'
 
     try:
-        pdf_path = generate_pdf(run_id, format_type, card_lang)
+        with DRAW_LOCK:
+            pdf_path = generate_pdf(run_id, format_type, card_lang)
         if pdf_path and os.path.exists(pdf_path):
              return send_from_directory(
                 os.path.dirname(pdf_path),
@@ -1489,6 +1607,12 @@ def serve_robots():
 def serve_favicon():
     """Serve the favicon."""
     return send_from_directory(current_app.config['WWW_DIR'], 'favicon.ico')
+
+
+@web_bp.route('/apple-touch-icon.png')
+def serve_touch_icon():
+    """Home-screen icon (iOS and others look for it at this address)."""
+    return send_from_directory(current_app.config['WWW_DIR'] / 'static' / 'images', 'ed-mark-180.png')
 
 @web_bp.route('/fonts/<path:filename>')
 def serve_fonts(filename):

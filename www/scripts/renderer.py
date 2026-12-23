@@ -37,11 +37,18 @@ TEMPLATE_OVERRIDES: list = []
 # Game named on every card, before its address ("Star Citizen · https://...");
 # None: the address alone. A player who prints cards for two games tells them apart.
 CARD_GAME_LABEL = None
+# The game the titles baked into the res/ templates already name ("Elite: Dangerous
+# XBox Controller Bindings"): a card drawn on such a template gets the address alone
+# when the site's game is that one, instead of naming it twice.
+TEMPLATE_TITLE_GAME = 'Elite: Dangerous'
 
 
-def cardUrlLine(url):
-    """The address line of a card, with the game's name when the site sets one."""
-    return f'{CARD_GAME_LABEL} \u00b7 {url}' if CARD_GAME_LABEL else url
+def cardUrlLine(url, baked_title=False):
+    """The address line of a card, with the game's name when the site sets one.
+    baked_title: the card's template prints its own title (legacy and keyboard cards)."""
+    if not CARD_GAME_LABEL or (baked_title and CARD_GAME_LABEL == TEMPLATE_TITLE_GAME):
+        return url
+    return f'{CARD_GAME_LABEL} \u00b7 {url}'
 
 
 # Groups and categories listed in the legend of the visual keyboard; None:
@@ -71,9 +78,9 @@ def _template_override(name):
 
 # Import data files
 try:
-    from .bindingsData import supportedDevices, hotasDetails
+    from .bindingsData import supportedDevices, hotasDetails, extraBoxes
 except ImportError:  # pragma: no cover
-    from bindingsData import supportedDevices, hotasDetails
+    from bindingsData import supportedDevices, hotasDetails, extraBoxes
 
 # Import styles (lazy to avoid circular imports)
 _styles_initialized = False
@@ -104,7 +111,7 @@ _URL_POSITION_OVERRIDES = {
 }
 
 
-def writeUrlToDrawing(config, drawing, public, source=None):
+def writeUrlToDrawing(config, drawing, public, source=None, baked_title=False):
     """Write the reference card URL to the image.
 
     Args:
@@ -112,13 +119,14 @@ def writeUrlToDrawing(config, drawing, public, source=None):
         drawing: Wand Drawing context
         public: Whether this is a public reference card
         source: Template name, used to look up a per-template URL position override
+        baked_title: the template prints the card's title (see cardUrlLine)
     """
     url = config.refcardURL() if public else Config.webRoot()
     x, y = _URL_POSITION_OVERRIDES.get(source, (23, 252))
     drawing.push()
     drawing.font = getFontPath('SemiBold', 'Normal')
     drawing.font_size = 36
-    drawing.text(x=x, y=y, body=cardUrlLine(url))
+    drawing.text(x=x, y=y, body=cardUrlLine(url, baked_title))
     drawing.pop()
 
 
@@ -162,7 +170,7 @@ def createKeyboardImage(physicalKeys, modifiers, source, imageDevices,
             context.fill_color = Color('Black')
 
             # Add URL to title
-            writeUrlToDrawing(config, context, public, source)
+            writeUrlToDrawing(config, context, public, source, baked_title=True)
 
             # Organize outputs by group
             outputs = {group: {} for group in displayGroups}
@@ -190,7 +198,10 @@ def createKeyboardImage(physicalKeys, modifiers, source, imageDevices,
                                             and modifierControl.get('Key') is not None):
                                         bindInfo['Modifiers'].append(modifierControl.get('Key'))
 
-                        outputs[control['Group']][control['Name']] = bindInfo
+                        # A command can sit on several keys, and two commands can
+                        # share a label: each key keeps its line
+                        line = (control['Name'], itemKey, tuple(bindInfo['Modifiers']))
+                        outputs[control['Group']][line] = bindInfo
 
             # Everything to write, in order: (text, is_title, surround, newLine)
             entries = []
@@ -593,6 +604,11 @@ def _writeCenteredWrapableText(context, sourceImg, x, y, w, h, text):
         y2 = int(round(y + (h - stdH) / 2 + m.ascender))
         ctx.text(x=x2, y=y2, body=t)
 
+    # ImageMagick refuses to measure an empty line, and a space at the end of a
+    # label used to make one: the whole card failed.
+    text = ' '.join(text.split())
+    if not text:
+        return
     metrics = context.get_font_metrics(sourceImg, 'A', multiline=False)
     stdH = metrics.text_height
     maxLines = max(int(h / stdH), 1)
@@ -946,7 +962,7 @@ def createKeyboardLayoutImage(physicalKeys, modifiers, layout, config, styling):
 
             # Write URL at top
             context.font_size = 36
-            context.text(x=60, y=280, body=cardUrlLine(config.refcardURL()))
+            context.text(x=60, y=280, body=cardUrlLine(config.refcardURL(), baked_title=True))
 
             _writeKeyboardLayout(context, sourceImg, physicalKeys, modifiers, styling, layout)
 
@@ -1196,7 +1212,10 @@ def createHOTASImage(physicalKeys, modifiers, source, imageDevices, biggestFontS
             context.fill_opacity = 1
 
             # Add URL to title
-            writeUrlToDrawing(config, context, public, source)
+            writeUrlToDrawing(config, context, public, source, baked_title=True)
+
+            for box in _boundExtraBoxes(physicalKeys, imageDevices, deviceIndex):
+                _drawExtraBox(context, box)
 
             for physicalKeySpec, physicalKey in physicalKeys.items():
                 itemDevice = physicalKey.get('Device')
@@ -1390,6 +1409,57 @@ def createHOTASImage(physicalKeys, modifiers, source, imageDevices, biggestFontS
             sourceImg.save(filename=str(filePath))
     
     return True
+
+
+def _boundExtraBoxes(physicalKeys, imageDevices, deviceIndex):
+    """Boxes missing from the artwork (bindingsData.extraBoxes) that this card needs:
+    those with at least one bound input."""
+    boxes = []
+    for device, candidates in extraBoxes.items():
+        if device not in imageDevices:
+            continue
+        bound = {key.get('Key') for key in physicalKeys.values()
+                 if key.get('Device') == device and int(key.get('DeviceIndex')) == deviceIndex}
+        boxes += [box for box in candidates if bound & {key for key, _symbol in box['rows']}]
+    return boxes
+
+
+def _drawExtraBox(context, box):
+    """Draw the frame of such a box in the style of the templates; the commands are
+    then written in it like in any other box."""
+    x, y, width, rows = box['x'], box['y'], box['width'], box['rows']
+    height = 16 + 56 * len(rows)
+    context.push()
+    context.stroke_color = Color('Black')
+    context.stroke_width = 8
+    context.stroke_line_cap = 'round'
+    if box.get('leader'):
+        context.line(*box['leader'])
+    context.fill_color = Color('White')
+    context.rectangle(left=x, top=y, width=width, height=height)
+    context.stroke_width = 2
+    context.stroke_color = Color('#9A9A9A')
+    for row in range(1, len(rows)):
+        context.line((x + 4, y + 8 + 56 * row), (x + width - 4, y + 8 + 56 * row))
+    context.stroke_width = 8
+    context.stroke_color = Color('Black')
+    context.line((x + 60, y), (x + 60, y + height))
+    context.stroke_width = 0
+    context.stroke_color = Color('transparent')
+    context.fill_color = Color('Black')
+    if box.get('title'):
+        context.font = getFontPath('SemiBold', 'Normal')
+        context.font_size = 38
+        context.text(x=x, y=y - 18, body=card_language.text(box['title']))
+    for row, (_key, symbol) in enumerate(rows):
+        middle = y + 36 + 56 * row
+        if symbol in ('L', 'R'):
+            context.font = getFontPath('SemiBold', 'Normal')
+            context.font_size = 36
+            context.text(x=x + 21, y=middle + 13, body=card_language.text(symbol))
+        else:
+            _drawGlyph(context, symbol, x + 32, middle, 38)
+    context.pop()
 
 
 def layoutText(img, context, texts, hotasDetail, biggestFontSize):
@@ -1798,6 +1868,35 @@ def _leaderPoints(x, y, w, h, bx, by, via=None):
     return [p for i, p in enumerate(points) if i == 0 or p != points[i - 1]]
 
 
+# Highlight of a box on a dense controller (optional 'highlight': {'xywh': [x, y, w, h]} or
+# {'points': [[x, y], ...]}, plus 'color': '#rrggbb'): a light veil of the controls' own
+# colour over the part of the photo the box covers, with a sharp outline, and the same
+# colour as a swatch in the box header. The leader stays, so colour is never the only
+# link between a box and its controls.
+_ZONE_FILL_OPACITY = 0.45
+_ZONE_STROKE = 8
+
+
+def _drawZone(context, box):
+    zone = box.get('highlight')
+    if not zone or box.get('no_chrome'):
+        return
+    context.push()
+    context.fill_color = Color(zone['color'])
+    context.fill_opacity = _ZONE_FILL_OPACITY
+    context.stroke_color = Color(zone['color'])
+    context.stroke_opacity = 1
+    context.stroke_width = _ZONE_STROKE
+    context.stroke_line_join = 'round'
+    if zone.get('points'):
+        context.polygon([tuple(p) for p in zone['points']])
+    else:
+        x, y, w, h = zone['xywh']
+        radius = min(36, w / 6, h / 6)
+        context.rectangle(left=x, top=y, width=w, height=h, radius=radius)
+    context.pop()
+
+
 def _drawDataDrivenBox(context, sourceImg, box, biggestFontSize=40, styling='Group', compact=False):
     """Draw one box: leader line, header label, frame, per-row symbol + number + binding text.
 
@@ -1856,6 +1955,13 @@ def _drawDataDrivenBox(context, sourceImg, box, biggestFontSize=40, styling='Gro
             m = context.get_font_metrics(sourceImg, box['label'], multiline=False)
         context.text(x=int(x + max(1, (w - m.text_width) / 2)),
                      y=int(y + header_h * 0.8), body=box['label'])
+        zone = box.get('highlight')
+        if zone and chrome:
+            side = header_h * 0.6
+            context.fill_color = Color(zone['color'])
+            context.stroke_color = Color('#333333')
+            context.stroke_width = 1.5
+            context.rectangle(left=x + header_h * 0.3, top=y + header_h * 0.2, width=side, height=side)
         context.pop()
 
     # Outer frame
@@ -2216,6 +2322,8 @@ def createDataDrivenImage(mapping, config, public, physicalKeys=None, modifiers=
 
             if physicalKeys is not None and not flow:
                 boxes = _reflowShownBoxes(context, sourceImg, mapping, boxes)
+            for box in boxes:          # under every leader and box
+                _drawZone(context, box)
             for box in boxes:
                 _drawDataDrivenBox(context, sourceImg, box, biggestFontSize=40, styling=styling,
                                    compact=physicalKeys is not None)

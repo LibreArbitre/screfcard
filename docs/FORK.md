@@ -19,20 +19,27 @@ git config merge.ours.driver true
 
 ## Merging EDRefCard
 
-After each release of EDRefCard to production, and at least once a week while work is going on:
+A few times a year, or when EDRefCard fixes something this site needs. The two projects are not kept in lockstep: a gap between two alignments is accepted.
+
+The merge is made on a branch cut from `main`, so that work still being tried on `dev` never reaches production with it. The same branch then goes to `dev` (staging), and to `main` once approved:
 
 ```
 git fetch upstream
-git checkout dev
+git switch -c align-edrefcard-<date> origin/main
 git merge --no-ff upstream/main
 python -m pytest
+git switch dev && git merge --no-ff align-edrefcard-<date>
 ```
+
+Last alignment: 2026-12-23, EDRefCard `53d1dca`.
 
 Then:
 
 1. Run the whole test suite: the Elite Dangerous tests must stay green, they prove the shared engine still works.
 2. Look at what EDRefCard changed in the templates this fork overrides (list below) and carry the change over if it applies.
-3. Push `dev`, check the CI, deploy the staging.
+3. Look for anything of EDRefCard that reads the uploaded file as text (`Device="..."`): a layout has no such attribute. That is what `GameProfile.hardware` is for.
+4. Run `python tools/sc_theme_overrides.py` when `ed.css` changed.
+5. Push `dev`, check the CI, deploy the staging.
 
 ## Rules
 
@@ -60,6 +67,9 @@ Then:
 | `www/game.py` | `namer` / `device_names(text)`; `list_cards` feature and `list_only` devices (mouse, gamepad) for Star Citizen | Controller names on the list cards; no notice for a mouse |
 | `www/web.py` | `_unknown_warning` (listed-controller notice), `_catalogue_devices` (a listed controller stored under its name); the empty-file error also looks at the visual keyboard (now in EDRefCard too) | A keyboard drawn only as the visual keyboard was reported as an empty file |
 | `www/notices.py` | Pattern of the listed-controller notice | Translated at display time |
+| `www/web.py` | `_render_signature` asks the game for the hardware ids (`GameProfile.hardware_ids`), `_render_build` adds the game's own files (`GameProfile.drawing`) | A layout names its sticks by `Product`, not `Device`: without this, a new photo card or a change of the Star Citizen catalogue would leave the cached cards as they were |
+| `www/web.py` | At most `_MAX_UNKNOWN_DEVICES` (8) list cards and unnamed controllers per file | A 500 KB layout can name 7,700 invented sticks, each with its image |
+| `www/app.py` | Scheduler jobs of `command_popularity`, `unknown_report` and `card_search` removed when the game lacks the feature | They read Elite Dangerous files and find nothing in a layout |
 | `www/contact.py` | Subject and sender name from `game.current().site_name`; `CARD_URLS` gives the Star Citizen card address | Both sites write to the same mailbox: `[SCRefCard]` in the subject, and `CONTACT_TO=support+sc@edrefcard.info` on this site, tell their mails apart |
 | `www/templates/list.html`, `www/templates/refcard.html` | The search hint and the "New controller?" button only when the game has `card_search` / `transpose` | Star Citizen has neither (its pages answer 404, `sc.site.ELITE_ONLY_PAGES`) |
 
