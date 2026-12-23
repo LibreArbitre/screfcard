@@ -5,6 +5,7 @@ EDRefCard Database Module
 SQLite database for storing configurations and device information.
 """
 
+import functools
 import sqlite3
 import datetime
 import json
@@ -141,6 +142,16 @@ def init_db(db_path):
                 notified_at TIMESTAMP,
                 PRIMARY KEY (run_id, error)
             );
+
+            -- Days on which a card page was shown (one row per card and day),
+            -- so clean-cache keeps the images of the cards people come back to
+            -- (scripts/card_cache.py). Rows older than a month are pruned.
+            CREATE TABLE IF NOT EXISTS card_use_days (
+                config_id TEXT NOT NULL,
+                day TEXT NOT NULL,
+                PRIMARY KEY (config_id, day)
+            );
+            CREATE INDEX IF NOT EXISTS idx_card_use_days_day ON card_use_days(day);
 
             -- Create indexes
             CREATE INDEX IF NOT EXISTS idx_config_created ON configurations(created_at);
@@ -930,13 +941,38 @@ def get_published_controller_mappings(variants=False):
     return result
 
 
-def get_render_dependencies():
-    """Compact description of everything shared that a rendered card depends on:
+_ANY_DEVICE = '*'  # a mapping whose hardware IDs cannot be read concerns every card
+
+
+@functools.lru_cache(maxsize=4)
+def _mapping_hardware_ids(mapping_versions):
+    """Hardware IDs each published mapping is drawn for, by mapping id.
+    mapping_versions = ((id, updated_at), ...): a new version of any mapping
+    gives a new key, so the cache never answers for an older document."""
+    result = {}
+    for row in get_published_controller_mappings(variants=True):
+        ids = {str(row.get('device_id') or '').upper()}
+        try:
+            m = json.loads(row['mapping_json'])
+            for did in [m.get('variant_of')] + list(m.get('device_ids') or []):
+                if did:
+                    ids.add(str(did).upper())
+        except Exception:
+            ids.add(_ANY_DEVICE)
+        result[row['id']] = ids - {''}
+    return result
+
+
+def get_render_dependencies(devices=None):
+    """Compact description of the shared data a rendered card depends on:
     the published controller mappings and the legacy hardware aliases.
 
     Part of the render-cache signature: publishing, unpublishing or editing a
-    mapping, or attaching an alias, changes this value and so invalidates
-    every cached card on its next view.
+    mapping, or attaching an alias, invalidates the cached cards it concerns on
+    their next view. With devices (the Device values of the card's .binds),
+    only the mappings and aliases of that hardware count, so publishing a card
+    for one controller no longer redraws every other card. Without devices, or
+    if the hardware of the mappings cannot be read, everything counts.
     """
     with get_db() as conn:
         mappings = conn.execute(
@@ -945,15 +981,31 @@ def get_render_dependencies():
         aliases = conn.execute(
             "SELECT device_id, legacy_key FROM legacy_device_aliases "
             "ORDER BY device_id").fetchall()
-    return [[row['id'], str(row['updated_at'])] for row in mappings], \
-           [[row['device_id'], row['legacy_key']] for row in aliases]
+    mappings = [[row['id'], str(row['updated_at'])] for row in mappings]
+    aliases = [[row['device_id'], row['legacy_key']] for row in aliases]
+    if devices is None:
+        return mappings, aliases
+    try:
+        wanted = {str(d).upper() for d in devices}
+        hardware = _mapping_hardware_ids(tuple(tuple(m) for m in mappings))
+        mappings = [m for m in mappings
+                    if hardware.get(m[0], {_ANY_DEVICE}) & (wanted | {_ANY_DEVICE})]
+        aliases = [a for a in aliases if str(a[0]).upper() in wanted]
+    except Exception:
+        pass  # everything counts, as before
+    return mappings, aliases
 
 
 def record_unknown_device(device_id, run_id):
     """Upsert a sighting of an unmapped controller (admin triage queue).
 
     Returns True when this is the FIRST sighting of the device (callers can
-    notify on new hardware without spamming on every upload)."""
+    notify on new hardware without spamming on every upload).
+
+    The ID comes from an uploaded file: anything that does not look like the
+    name of a controller is refused, so it never reaches the admin pages."""
+    if not isinstance(device_id, str) or not re.fullmatch(r'[A-Za-z0-9_-]{1,64}', device_id):
+        return False
     with get_db() as conn:
         known = conn.execute(
             "SELECT 1 FROM unknown_device_sightings WHERE device_id = ?",
@@ -1011,6 +1063,38 @@ def list_unknown_devices():
             ORDER BY sighting_count DESC, last_seen DESC
         """).fetchall()
         return [dict(r) for r in rows]
+
+
+def record_card_use_day(config_id, day):
+    """Remember that a card was shown on this day (ISO date). Idempotent."""
+    with get_db() as conn:
+        conn.execute('INSERT OR IGNORE INTO card_use_days (config_id, day) VALUES (?, ?)',
+                     (config_id, day))
+
+
+def popular_card_ids(since_day, min_days, limit):
+    """Ids of the cards shown on the most distinct days since since_day
+    (at least min_days of them), most regular first, at most limit."""
+    if limit <= 0:
+        return []
+    with get_db() as conn:
+        rows = conn.execute(
+            'SELECT config_id, COUNT(*) AS days, MAX(day) AS last FROM card_use_days '
+            'WHERE day >= ? GROUP BY config_id HAVING days >= ? '
+            'ORDER BY days DESC, last DESC, config_id LIMIT ?',
+            (since_day, min_days, limit)).fetchall()
+    return [r['config_id'] for r in rows]
+
+
+def featured_card_ids():
+    with get_db() as conn:
+        return [r[0] for r in conn.execute('SELECT id FROM configurations WHERE is_featured = 1')]
+
+
+def prune_card_use_days(before_day):
+    """Forget the card views older than before_day. Returns the rows removed."""
+    with get_db() as conn:
+        return conn.execute('DELETE FROM card_use_days WHERE day < ?', (before_day,)).rowcount
 
 
 def dismiss_unknown_device(device_id):

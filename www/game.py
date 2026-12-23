@@ -19,6 +19,7 @@ from dataclasses import dataclass
 from importlib import import_module
 
 DEFAULT_GAME = 'ed'
+_DEVICE_ATTR = re.compile(r'\bDevice="([^"]+)"')
 
 # Parts of the site built on the Elite Dangerous command catalogue
 # (controlsData): a game enables each one once its own catalogue supports it.
@@ -28,6 +29,7 @@ CATALOGUE_FEATURES = frozenset({
     'transpose',           # /transpose
     'whats_new',           # What's new, per controller
     'live_import',         # import of the historical edrefcard.info cards
+    'unknown_report',      # weekly comparison of the unknown controllers by usage
 })
 
 
@@ -51,6 +53,8 @@ class GameProfile:
     templates: str = ''         # folder of templates overriding www/templates
     namer: str = ''             # 'module:function', bindings text -> {'device::index': name}
     list_only: tuple = ()       # devices that only ever get a list card (no notice, no report)
+    hardware: str = ''          # 'module:function', bindings text -> hardware ids it names
+    drawing: tuple = ()         # files that take part in drawing its cards, relative to www
 
     def accepts(self, filename):
         """True when a bindings file of this name can be read for this game."""
@@ -75,6 +79,13 @@ class GameProfile:
             return _resolve(self.namer)(text) or {}
         except Exception:
             return {}
+
+    def hardware_ids(self, text):
+        """Ids of the controllers a bindings file names: its cached cards are drawn
+        again when the photo card or the alias of one of them changes."""
+        if self.hardware:
+            return _resolve(self.hardware)(text)
+        return set(_DEVICE_ATTR.findall(text))
 
     def display_groups(self, form):
         """Display groups chosen on the upload form."""
@@ -135,6 +146,8 @@ SC = GameProfile(
     templates='sc/templates',
     namer='sc.parser:device_names',
     list_only=('SCMouse', 'SCGamepad'),
+    hardware='sc.parser:hardware_ids',
+    drawing=('game.py', 'sc/*.py', 'sc/data/*.json', 'sc/translations/*.po'),
 )
 
 PROFILES = {profile.id: profile for profile in (ED, SC)}

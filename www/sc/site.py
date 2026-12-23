@@ -37,6 +37,7 @@ HERO_ALT = 'Star Citizen ship, official artwork from the RSI Fankit'
 REWRITES = [
     ('refcard.html', '<h1>EDRefCard</h1>', r'<h1>EDRefCard</h1>', '<h1>SCRefCard</h1>'),
     ('error.html', '<h1>EDRefCard</h1>', r'<h1>EDRefCard</h1>', '<h1>SCRefCard</h1>'),
+    ('card_pending.html', '<h1>EDRefCard</h1>', r'<h1>EDRefCard</h1>', '<h1>SCRefCard</h1>'),
     ('refcard.html', "Download .binds", r'Download \.binds', 'Download layout file'),
     ('refcard.html', 'My Elite Dangerous Bindings (EDRefCard)',
      r'My Elite Dangerous Bindings \(EDRefCard\)', 'My Star Citizen bindings (SCRefCard)'),
@@ -148,6 +149,8 @@ def setup(app):
     def _sc_favicon():
         if request.path == '/favicon.ico':
             return send_from_directory(STATIC, 'favicon.ico', max_age=86400)
+        if request.path == '/apple-touch-icon.png':
+            return send_from_directory(STATIC, 'sc-mark-256.png', max_age=86400)
         if request.path.rstrip('/') in ELITE_ONLY_PAGES:
             abort(404)
         return None

@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: EDRefCard \n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-13 19:29+0100\n"
+"POT-Creation-Date: 2026-12-22 23:57+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: \n"
 "Language: fr\n"
@@ -47,6 +47,67 @@ msgid "Your message could not be sent right now. Please try again later, or post
 msgstr ""
 "Votre message n’a pas pu être envoyé pour le moment. Réessayez plus tard, ou publiez-le sur le "
 "fil du forum."
+
+#, python-format
+msgid "button %(list)s"
+msgstr "bouton %(list)s"
+
+#, python-format
+msgid "buttons %(list)s"
+msgstr "boutons %(list)s"
+
+#, python-format
+msgid "hat %(n)s"
+msgstr "chapeau %(n)s"
+
+#, python-format
+msgid "hat %(n)s (%(dirs)s)"
+msgstr "chapeau %(n)s (%(dirs)s)"
+
+msgid "up"
+msgstr "haut"
+
+msgid "right"
+msgstr "droite"
+
+msgid "down"
+msgstr "bas"
+
+msgid "left"
+msgstr "gauche"
+
+#, python-format
+msgid "axis %(list)s"
+msgstr "axe %(list)s"
+
+#, python-format
+msgid "axes %(list)s"
+msgstr "axes %(list)s"
+
+msgid "; "
+msgstr " ; "
+
+#, python-format
+msgid ""
+"%(device)s: your file binds inputs this card has no place for yet (%(inputs)s). Tell us with the "
+"link at the bottom of the page so we can add them."
+msgstr ""
+"%(device)s : votre fichier lie des entrées que cette carte ne représente pas encore (%(inputs)s)."
+" Signalez-le-nous avec le lien en bas de la page pour que nous puissions les ajouter."
+
+#, python-format
+msgid ""
+"your file binds inputs that the %(device)s does not have (%(inputs)s). They usually come from a "
+"preset loaded in the game: there is nothing to report."
+msgstr ""
+"votre fichier lie des entrées que le contrôleur %(device)s n’a pas (%(inputs)s). Elles viennent "
+"en général d’un préréglage chargé dans le jeu : il n’y a rien à signaler."
+
+msgid "Some controls are not on this card yet:"
+msgstr "Des commandes manquent encore sur cette carte :"
+
+msgid "Bindings not drawn:"
+msgstr "Liaisons non dessinées :"
 
 msgid "Unknown controller detected"
 msgstr "Contrôleur inconnu détecté"
@@ -142,18 +203,6 @@ msgstr "Bouton %(n)s"
 #, python-format
 msgid "%(axis)s axis"
 msgstr "Axe %(axis)s"
-
-msgid "up"
-msgstr "haut"
-
-msgid "down"
-msgstr "bas"
-
-msgid "left"
-msgstr "gauche"
-
-msgid "right"
-msgstr "droite"
 
 #, python-format
 msgid "Hat %(n)s %(direction)s"
@@ -303,6 +352,15 @@ msgstr ""
 "montre celle qui correspond à ses liaisons, et un lien permet de passer de l’une à l’autre. "
 "Premier concerné : le VKB S-TECS Modern Throttle Standard."
 
+msgid "Copied!"
+msgstr "Copié !"
+
+msgid "Copy the path"
+msgstr "Copier le chemin"
+
+msgid "Now click the box to choose your file, paste the path into “File name” and press Enter."
+msgstr "Cliquez maintenant sur la zone de fichier, collez le chemin dans « Nom du fichier », puis appuyez sur Entrée."
+
 msgid "Language"
 msgstr "Langue"
 
@@ -338,14 +396,26 @@ msgstr "Nouveautés"
 msgid "Privacy Policy & Legal Notice"
 msgstr "Confidentialité et mentions légales"
 
+msgid "EDRefCard - Reference Card"
+msgstr "EDRefCard - Carte de référence"
+
+msgid "Return to homepage"
+msgstr "Retour à l’accueil"
+
+msgid "Download PDF"
+msgstr "Télécharger le PDF"
+
+msgid "Drawing the card, a few seconds..."
+msgstr "La carte se dessine, quelques secondes..."
+
+msgid "Show the card"
+msgstr "Afficher la carte"
+
 msgid "What's new - EDRefCard"
 msgstr "Nouveautés - EDRefCard"
 
 msgid "New controllers and changes to the site, newest first"
 msgstr "Nouveaux contrôleurs et changements du site, du plus récent au plus ancien"
-
-msgid "Return to homepage"
-msgstr "Retour à l’accueil"
 
 msgid "New controller:"
 msgid_plural "New controllers:"
@@ -850,6 +920,18 @@ msgstr ""
 "contact (voir la section 3)."
 
 msgid ""
+"<strong>Audience measurement:</strong> We count visits with Umami, an open-source tool we host "
+"ourselves in Germany. It sets no cookie, keeps no IP address and builds no profile: we only see "
+"totals, such as pages viewed, countries, browsers and a few actions (a card generated, a PDF "
+"downloaded). We do not use Google Analytics, tracking pixels, or any third-party marketing tools."
+msgstr ""
+"<strong>Mesure d’audience :</strong> nous comptons les visites avec Umami, un outil libre que "
+"nous hébergeons nous-mêmes en Allemagne. Il ne dépose aucun cookie, ne conserve aucune adresse IP"
+" et ne construit aucun profil : nous ne voyons que des totaux, comme les pages vues, les pays, "
+"les navigateurs et quelques actions (une carte générée, un PDF téléchargé). Nous n’utilisons ni "
+"Google Analytics, ni pixel de suivi, ni aucun outil marketing tiers."
+
+msgid ""
 "<strong>No tracking:</strong> We do not use Google Analytics, tracking pixels, or any third-party"
 " marketing tools."
 msgstr ""
@@ -992,9 +1074,6 @@ msgstr ""
 msgid "Return to Home"
 msgstr "Retour à l’accueil"
 
-msgid "EDRefCard - Reference Card"
-msgstr "EDRefCard - Carte de référence"
-
 msgid "Report this controller through the contact form"
 msgstr "Signaler ce contrôleur via le formulaire de contact"
 
@@ -1131,9 +1210,6 @@ msgstr "Copier dans le presse-papiers"
 msgid "New controller? Move these bindings"
 msgstr "Nouveau contrôleur ? Transposez ces assignations"
 
-msgid "Download PDF"
-msgstr "Télécharger le PDF"
-
 msgid "A4 Format"
 msgstr "Format A4"
 
@@ -1164,9 +1240,6 @@ msgid ""
 msgstr ""
 "Pour utiliser ces commandes, remplacez votre fichier de commandes personnalisé par le fichier "
 ".binds téléchargé."
-
-msgid "Copied!"
-msgstr "Copié !"
 
 msgid "Find a card - EDRefCard"
 msgstr "Trouver une carte - EDRefCard"
