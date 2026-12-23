@@ -17,6 +17,7 @@ Next to the card's files, in the configs volume:
     <id>-elite.xml      the bindings file that was sent (never served)
 """
 import datetime
+import inspect
 import json
 from contextlib import contextmanager
 from io import BytesIO
@@ -87,9 +88,13 @@ def _uploaded(filename, data, form):
 def _rendered(view, *args):
     """(what the view returned, context of the card page it rendered or None)."""
     seen = []
+    mine = request._get_current_object()
 
     def record(sender, template, context, **extra):
-        seen.append((template.name, context))
+        # Flask signals the pages of every request, and a worker serves several at
+        # once (threads): without this check, another visitor's card could be taken.
+        if request and request._get_current_object() is mine:
+            seen.append((template.name, context))
 
     with template_rendered.connected_to(record, current_app._get_current_object()):
         response = view(*args)
@@ -98,8 +103,8 @@ def _rendered(view, *args):
 
 
 def _plain(view):
-    """A view of the shared site without its own rate limit (this page has one)."""
-    return getattr(view, '__wrapped__', view)
+    """A view of the shared site without its own rate limits (these pages have theirs)."""
+    return inspect.unwrap(view)
 
 
 def _report_path(run_id):
@@ -173,10 +178,14 @@ def result_page(run_id):
     report = load_report(run_id)
     if report is None:
         abort(404)
-    card = None
+    card, pending = None, False
     try:
         import web
-        _, card = _rendered(_plain(web.show_binds), run_id)
+        # GET never draws (web.show_binds): without its images, the page asks for them (POST)
+        response, card = _rendered(_plain(web.show_binds), run_id)
+        if getattr(response, 'status_code', None) == 303:
+            return response   # drawn: back to this address
+        pending = card is None and request.method == 'GET'
     except Exception as e:   # the report is still worth showing without its cards
         from scripts.utils import logError
         logError(f'{run_id}: cards of the converted profile not shown: {e}\n')
@@ -185,7 +194,7 @@ def result_page(run_id):
     for entry in report['none']:
         by_group.setdefault(entry['group'], []).append(entry)
     response = current_app.make_response(render_template(
-        'convert_result.html', run_id=run_id, report=report, card=card,
+        'convert_result.html', run_id=run_id, report=report, card=card, pending=pending,
         none_groups=sorted(by_group.items(), key=lambda item: -len(item[1])),
         reasons=REASONS, notes=converter.table()['notes'],
         layout_url=url_for('web.serve_config', path=f'{run_id[:2]}/{run_id}.binds'),
@@ -200,4 +209,6 @@ def register(app):
                      limiter.limit('10 per hour', methods=['POST'])(convert_page),
                      methods=['GET', 'POST'])
     app.add_url_rule('/convert/<run_id>', 'sc_convert_result',
-                     limiter.limit('60 per minute')(result_page))
+                     limiter.limit('60 per minute')(
+                         limiter.limit('20 per minute', methods=['POST'])(result_page)),
+                     methods=['GET', 'POST'])

@@ -498,6 +498,23 @@ PROBE = textwrap.dedent('''
     out['bad'] = [post(client, b'<a/>').status_code, post(client, data, name='x.xml').status_code,
                   post(client, b'x' * 600000).status_code, client.post('/convert').status_code,
                   post(client, b'<Root><MouseReset><Primary Device="Keyboard" Key="Key_A"/></MouseReset></Root>').status_code]
+    # its images gone (new release, cleaned cache): the page asks for them, once
+    import web
+    drawn = []
+    web.generate_legacy_images = lambda k, m, d, config, *a, **kw: (drawn.append(1), (
+        config.pathWithNameAndSuffix('t16000m', '.jpg').write_text('x'), (['T16000M::0'], []))[1])[1]
+    web.render_data_driven = lambda *a, **kw: ([], set())
+    web.render_list_cards = lambda *a, **kw: []
+    web.appendKeyboardImage = lambda *a, **kw: None
+    Config(run_id).pathWithNameAndSuffix('render', '.json').unlink(missing_ok=True)
+    address = f'/convert/{run_id}'
+    waiting = client.get(address)
+    before = len(drawn)
+    asked = client.post(address)
+    ready = client.get(address)
+    out['pending'] = [waiting.status_code, 'id="draw"' in waiting.text, 'js1_y' in waiting.text, before,
+                      asked.status_code, asked.headers.get('Location') == address, len(drawn),
+                      'id="draw"' in ready.text, f'{run_id}-t16000m.jpg' in ready.text]
     out['missing'] = [client.get('/convert/nope').status_code, client.get('/convert/..%2Fx').status_code]
     print('RESULT ' + json.dumps(out))
 ''')
@@ -537,6 +554,9 @@ class PageTests(unittest.TestCase):
         self.assertIn(f'{run_id}-convert.json', files)
         self.assertIn(f'{run_id}-elite.xml', files)   # deleted with the card
 
+    def test_missing_images_are_asked_for_by_the_page(self):
+        self.assertEqual(self.out['pending'], [200, True, True, 0, 303, True, 1, False, True])
+
     def test_the_card_exists_and_is_unlisted(self):
         self.assertEqual(self.out['card'], [True, False, 200])
 
@@ -549,6 +569,38 @@ class PageTests(unittest.TestCase):
     def test_refusals(self):
         self.assertEqual(self.out['bad'], [400, 400, 400, 400, 400])
         self.assertEqual(self.out['missing'], [404, 404])
+
+
+class ConcurrentRequestTests(unittest.TestCase):
+    def test_a_card_rendered_for_another_visitor_is_not_taken(self):
+        # A worker answers several requests at once, and Flask signals them all.
+        import threading
+
+        from flask import Flask, render_template
+        from jinja2 import DictLoader
+
+        from sc import convert_site
+        app = Flask('probe')
+        app.jinja_loader = DictLoader({'refcard.html': '{{ run_id }}'})
+        mine_done, other_done = threading.Event(), threading.Event()
+
+        def other():
+            with app.test_request_context('/'):
+                mine_done.wait(10)
+                render_template('refcard.html', run_id='other')
+                other_done.set()
+
+        def view():
+            render_template('refcard.html', run_id='mine')
+            mine_done.set()
+            other_done.wait(10)
+            return 'done'
+        thread = threading.Thread(target=other)
+        thread.start()
+        with app.test_request_context('/'):
+            _, card = convert_site._rendered(view)
+        thread.join()
+        self.assertEqual(card['run_id'], 'mine')
 
 
 class TemplateTests(unittest.TestCase):

@@ -6,6 +6,9 @@
 <link rel="stylesheet" type="text/css" href="{{ url_for('web.serve_static', filename='sc/static/sc-convert.css') }}">
 {% endblock %}
 
+{# Counted once, when its cards are there #}
+{% block tracker %}{% if not pending %}{{ super() }}{% endif %}{% endblock %}
+
 {% macro code(text) %}<code>{{ text }}</code>{% endmacro %}
 
 {% block content %}
@@ -95,6 +98,22 @@
                 src="{{ url_for('web.serve_config', path=dir ~ '/' ~ run_id ~ '-keyboard-layout.jpg') }}"
                 alt="{{ _('Keyboard visual layout') }}"></a>
             {% endif %}
+        </section>
+        {% elif pending %}
+        <section>
+            <h2>{{ _('Reference cards of the converted profile') }}</h2>
+            <form method="post" id="draw" class="card-pending">
+                <div id="drawing" role="status" hidden>
+                    <p>{{ _('Drawing the card, a few seconds...') }}</p>
+                    <div class="card-pending-bar"></div>
+                </div>
+                <button type="submit" class="btn-secondary" id="show">{{ _('Show the card') }}</button>
+            </form>
+            <script>
+                document.getElementById('drawing').hidden = false;
+                document.getElementById('show').hidden = true;
+                document.getElementById('draw').submit();
+            </script>
         </section>
         {% endif %}
 
