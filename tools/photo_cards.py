@@ -107,6 +107,12 @@ def site_validator():
     return check
 
 
+def engine_reads_keyboard(web='/app/www/web.py'):
+    """Whether this site's engine fills a card from the keyboard (mapping field
+    reads_keyboard, Razer Tartarus). One that does not would show the photo alone."""
+    return "'reads_keyboard'" in Path(web).read_text(encoding='utf-8')
+
+
 def _document(row):
     """The published mapping of an exported row, as a dict."""
     data = json.loads(row.get('published_snapshot') or row.get('mapping_json') or '{}')
@@ -114,12 +120,21 @@ def _document(row):
     return json.loads(mapping) if isinstance(mapping, str) else mapping
 
 
-def import_(db, images, archive, replace=False, newer=False, dry_run=False, validator=None):
+def import_(db, images, archive, replace=False, newer=False, dry_run=False, validator=None,
+            keyboard_cards=True):
+    """keyboard_cards=False leaves the reads_keyboard mappings out, without a refusal
+    in the report: they come by themselves once the engine can draw them."""
     images = Path(images)
     if not dry_run:
         images.mkdir(parents=True, exist_ok=True)
     with tarfile.open(archive, 'r:gz') as tar:
         manifest = json.loads(tar.extractfile(MANIFEST).read().decode('utf-8'))
+        left_out = []
+        if not keyboard_cards:
+            left_out = [m for m in manifest['mappings'] if _document(m).get('reads_keyboard')]
+            manifest['mappings'] = [m for m in manifest['mappings'] if m not in left_out]
+            unused = {f"{_document(m).get('image')}.jpg" for m in left_out}
+            manifest['images'] = [n for n in manifest['images'] if n not in unused]
         copied_images = 0
         for name in manifest['images']:
             if '/' in name or '\\' in name or name.startswith('.'):
@@ -181,6 +196,9 @@ def import_(db, images, archive, replace=False, newer=False, dry_run=False, vali
           f'{aliases} aliases, {copied_images} images')
     for line in changes:
         print(line)
+    if left_out:
+        print('  left out until this engine reads the keyboard: '
+              + ', '.join(m['device_id'] for m in left_out))
     return 0
 
 
@@ -204,7 +222,8 @@ def main(argv=None):
     if args.command == 'export':
         return export(args.db, args.images, args.archive)
     return import_(args.db, args.images, args.archive, args.replace, args.newer, args.dry_run,
-                   site_validator() if args.validate else None)
+                   site_validator() if args.validate else None,
+                   engine_reads_keyboard() if args.validate else True)
 
 
 if __name__ == '__main__':

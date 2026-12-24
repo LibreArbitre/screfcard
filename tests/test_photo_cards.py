@@ -151,6 +151,24 @@ class PhotoCardCopyTests(unittest.TestCase):
         self.assertIn('refused  231D0204', out.getvalue())
         self.assertEqual(device_ids(self.dst_db), ['231D0129'])
 
+    def test_a_keyboard_card_waits_for_an_engine_that_can_fill_it(self):
+        mapping = json.dumps({'title': 'Tartarus', 'image': 'keypad', 'boxes': [], 'reads_keyboard': True})
+        add_mapping(self.src_db, '1532022B', image='keypad')
+        with connect(self.src_db) as conn:
+            conn.execute("UPDATE controller_mappings SET published_snapshot = ? WHERE device_id = '1532022B'",
+                         (json.dumps({'mapping_json': mapping}),))
+        (self.src_images / 'keypad.jpg').write_bytes(b'jpeg')
+        self.run_tool('export', '--db', self.src_db, '--images', self.src_images, self.archive)
+        with redirect_stdout(StringIO()) as out:
+            photo_cards.import_(self.dst_db, self.dst_images, self.archive, keyboard_cards=False)
+        self.assertEqual(device_ids(self.dst_db), ['231D0129'])
+        self.assertFalse((self.dst_images / 'keypad.jpg').exists())
+        self.assertIn('left out until this engine reads the keyboard: 1532022B', out.getvalue())
+        self.assertNotIn('refused', out.getvalue())  # would send a mail every night
+        with redirect_stdout(StringIO()):
+            photo_cards.import_(self.dst_db, self.dst_images, self.archive)
+        self.assertEqual(device_ids(self.dst_db), ['1532022B', '231D0129'])
+
     def test_import_twice_adds_nothing(self):
         self.copy()
         self.assertIn('imported 0 mappings', self.copy())
