@@ -25,6 +25,14 @@ msgstr "Publiez plutôt votre message sur <a href=\"%(forum)s\">la page des tick
 msgid "EDRefCard supports the following controllers and input devices:"
 msgstr "SCRefCard prend en charge les contrôleurs et périphériques suivants :"
 
+#, python-format
+msgid "Don't see your device? <a href=\"%(forum)s\">Request support on the forums</a>."
+msgstr "Votre périphérique n’apparaît pas ? <a href=\"%(forum)s\">Demandez sa prise en charge sur GitHub</a>."
+
+#, python-format
+msgid "your file binds inputs that the %(device)s does not have (%(inputs)s). They usually come from a preset loaded in the game: there is nothing to report."
+msgstr "votre fichier lie des entrées que le contrôleur %(device)s n’a pas (%(inputs)s). Star Citizen numérote les contrôleurs (js1, js2...) et cet ordre peut changer : ces commandes étaient peut-être prévues pour un autre contrôleur. Vérifiez l’ordre dans le jeu."
+
 msgid "<strong>Uploaded files:</strong> The <code>.binds</code> files you upload are parsed to generate reference cards and do not intrinsically contain personal data. By uploading them, you agree to make the configurations publicly accessible on this site and its API. <em>Please ensure you do not manually write personal data into your bindings descriptions.</em>"
 msgstr "<strong>Fichiers envoyés :</strong> les fichiers de profil que vous envoyez sont analysés pour générer les cartes de référence et ne contiennent pas en eux-mêmes de données personnelles. En les envoyant, vous acceptez que les configurations soient accessibles publiquement sur ce site et par son API. <em>Veillez à ne pas écrire de données personnelles dans la description de vos commandes.</em>"
 

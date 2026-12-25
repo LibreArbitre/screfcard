@@ -88,5 +88,20 @@ class TitlePositionValidationTests(unittest.TestCase):
                 validate_mapping(mapping(box(), title_xy=bad))
 
 
+class KeyboardKeypadTests(unittest.TestCase):
+    def test_a_keypad_card_reads_keyboard_codes(self):
+        good = mapping(box(rows=[{'joy': 'Key_W'}, {'joy': 'Key_LeftShift'}]), reads_keyboard=True)
+        validate_mapping(good)
+        self.assertEqual(lint_mapping(good), [])
+        both = mapping(box(rows=[{'joy': 'Key_W'}, {'joy': 'Joy_1'}]), reads_keyboard=True)
+        self.assertEqual(lint_mapping(both), [])  # its own joystick inputs beside the keys
+        issues = lint_mapping(mapping(box(rows=[{'joy': 'Key_W'}, {'joy': 'W'}]), reads_keyboard=True))
+        self.assertEqual(lint_summary(issues), (1, 0))
+        # on any other card a keyboard code stays suspicious
+        self.assertEqual(lint_summary(lint_mapping(mapping(box(rows=[{'joy': 'Key_W'}])))), (0, 1))
+        with self.assertRaises(ValueError):
+            validate_mapping(mapping(box(), reads_keyboard='yes'))
+
+
 if __name__ == '__main__':
     unittest.main()

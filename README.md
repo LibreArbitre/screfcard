@@ -10,17 +10,18 @@ The site has been open since 14 December 2026, in English, French and German.
 
 - Reads the layout file Star Citizen writes when you save a control profile (*Options › Keybindings › Control Profiles*): `StarCitizen\LIVE\user\client\0\controls\mappings\layout_<name>_exported.xml`.
 - Draws a photo card for each controller on the [supported devices](https://sc.edrefcard.info/devices) page, and the older templates (X52, X56, T.16000M, Warthog...).
+- Keypads that type keyboard keys (Razer Tartarus V2 and Pro) get a photo card too, filled with the keyboard bindings of the keys they send.
 - Any other controller, vJoy devices included, gets a text card that lists its bindings by action group.
 - Keyboard as a picture (QWERTY, QWERTZ, AZERTY) or as a text list.
 - Colours by action group or by modifier, a choice of the groups to print, PDF in A4 or Letter, card text in English, French or German.
-- A [public catalogue](https://sc.edrefcard.info/list) of the cards players chose to share, to borrow ideas from. A card can also stay unlisted, seen only by people who have its link.
+- A [public catalogue](https://sc.edrefcard.info/list) of the cards players chose to share, to borrow ideas from, searchable by controller name. A card can also stay unlisted, seen only by people who have its link.
 - A controller without a photo card? The button on the card page reports it, and the card is made from the player's own profile.
 
 ## Coming next
 
 - A converter from an Elite Dangerous `.binds` file to a Star Citizen profile, for people who play both. It works on the test site and waits for a check in the game.
 - Reading Joystick Gremlin profiles, so that players who go through vJoy get cards of their real hardware.
-- Search and the unbound commands of EDRefCard, which need Star Citizen's own data first.
+- The search by command and the unbound commands of EDRefCard, which need Star Citizen's own data first.
 
 Feedback is welcome: [open an issue](https://github.com/LibreArbitre/screfcard/issues), or use the [contact form](https://sc.edrefcard.info/contact).
 

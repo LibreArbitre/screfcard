@@ -14,6 +14,15 @@ class RewriteTests(unittest.TestCase):
             source = (TEMPLATES / template).read_text('utf-8')
             self.assertIn(text, ' '.join(source.split()), f'{template}: {text!r}')
 
+    def test_inputs_a_controller_lacks_are_not_blamed_on_a_preset(self):
+        # Fails when EDRefCard rewords the notice: update site.EXTRA_INPUTS and sc/translations.
+        import notices
+        stored = notices.coverage_notice('1532022B', 'Razer Tartarus V2', ['Joy_7'], extra=True)
+        self.assertIn(site.EXTRA_INPUTS[0], stored)
+        out = site.rewrite(stored)
+        self.assertIn('Star Citizen numbers the controllers', out)
+        self.assertNotIn('nothing to report', out)
+
     def test_download_keeps_the_game_file_name(self):
         template, text = site.DOWNLOAD
         self.assertIn(text, (TEMPLATES / template).read_text('utf-8'))

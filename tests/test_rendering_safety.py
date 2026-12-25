@@ -564,6 +564,24 @@ class FlowLayoutAndPrecedenceTests(unittest.TestCase):
         self.assertEqual(web['render_data_driven']({}, {}, {'STECS::0': {}, 'Stick::0': {}}, None, False, 'Group'),
                          ([], set()))
 
+        # a keypad that types keyboard keys: one card, drawn from the keyboard
+        mapping = {'image': 'keypad', 'device_ids': ['PAD'], 'boxes': [], 'reads_keyboard': True}
+        web['database'].get_published_controller_mappings = lambda variants=False: [
+            {'status': 'published', 'device_id': 'PAD', 'mapping_json': json.dumps(mapping)}]
+        calls = []
+        web['createDataDrivenImage'] = lambda m, *a, **kw: calls.append((kw['imageDevices'], kw['deviceIndex']))
+        self.assertEqual(web['render_data_driven']({}, {}, {'PAD::0': None, 'PAD::1': None, 'Keyboard::0': {}},
+                                                   None, False, 'Group'),
+                         (['keypad'], {'PAD::0', 'PAD::1'}))
+        self.assertEqual(calls, [(['Keyboard', 'PAD'], 0)])
+        # no keyboard command at all: nothing to draw, and nothing unknown either
+        self.assertEqual(web['render_data_driven']({}, {}, {'PAD::1': None}, None, False, 'Group'),
+                         ([], {'PAD::1'}))
+        # unless the card also holds the keypad's own joystick inputs
+        mapping['boxes'] = [{'rows': [{'joy': 'Key_W'}, {'joy': 'Joy_XAxis'}]}]
+        self.assertEqual(web['render_data_driven']({}, {}, {'PAD::0': None}, None, False, 'Group'),
+                         (['keypad'], {'PAD::0'}))
+
 
 if __name__ == '__main__':
     unittest.main()
