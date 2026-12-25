@@ -60,7 +60,16 @@ REWRITES = [
      r'The <code>\.binds</code> files you upload', 'The layout files you upload'),
 ]
 
+# End of the notice about inputs a controller does not have (notices._COVERAGE_EXTRA).
+# Elite Dangerous writes default bindings for every controller; a layout only holds
+# what the player set, so such a binding was most likely made for another stick.
+# French and German: sc/translations.
+EXTRA_INPUTS = ('They usually come from a preset loaded in the game: there is nothing to report.',
+                'Star Citizen numbers the controllers (js1, js2...) and this order can change: these '
+                'bindings may have been made for another controller. Check the order in the game.')
+
 _COMPILED = [(re.compile(pattern), replacement) for _, _, pattern, replacement in REWRITES]
+_COMPILED.append((re.compile(re.escape(EXTRA_INPUTS[0])), EXTRA_INPUTS[1]))
 _TITLE = re.compile(r'<title>(.*?)</title>', re.S)
 
 

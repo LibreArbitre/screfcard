@@ -13,6 +13,8 @@ What a layout holds:
       the player's bindings; only actions the player changed are listed,
       and an empty input ("js1_ ") clears a default binding
 """
+import json
+
 from lxml import etree
 
 from scripts.parser import parseBindings
@@ -154,6 +156,43 @@ def to_binds(xml):
     return out
 
 
+def _keypad_cards():
+    """{hardware id: keys it types} of the published cards filled from the
+    keyboard (reads_keyboard, Razer Tartarus)."""
+    from scripts import database
+    from scripts.utils import logError
+    if not database.DB_PATH:
+        return {}
+    cards = {}
+    try:
+        for row in database.get_published_controller_mappings():
+            mapping = json.loads(row.get('mapping_json') or '{}')
+            if not mapping.get('reads_keyboard'):
+                continue
+            keys = {str(line.get('joy')) for box in mapping.get('boxes') or [] for line in box.get('rows') or []
+                    if str(line.get('joy') or '').startswith('Key_')}
+            for device in mapping.get('device_ids') or [row.get('device_id')]:
+                cards[str(device).upper()] = keys
+    except Exception as e:  # the other cards are still worth drawing
+        logError(f'cannot load the keypad cards: {e}\n')
+    return cards
+
+
+def add_named_keypads(xml, physical_keys, devices_found):
+    """A keypad that types keyboard keys gets its card as soon as the layout names
+    it: it seldom has a joystick binding of its own. Only when one of the keys it
+    types is bound, or its card would be empty."""
+    typed = {key['Key'] for key in physical_keys.values() if key.get('Device') == 'Keyboard'}
+    named = [f'{device}::{index}' for device, index, _ in joysticks(_root(xml)).values()]
+    missing = [key for key in named if key not in devices_found]
+    if not typed or not missing:
+        return
+    cards = _keypad_cards()
+    for key in missing:
+        if cards.get(key.split('::')[0].upper(), set()) & typed:
+            devices_found[key] = None
+
+
 def parse(run_id, xml, display_groups, errors):
     """Same result as scripts.parser.parseBindings, from a Star Citizen layout."""
     try:
@@ -170,7 +209,10 @@ def parse(run_id, xml, display_groups, errors):
         from scripts.utils import logError
         logError(f'{run_id}: Star Citizen actions not in the catalogue: {", ".join(unknown)}\n')
     text = etree.tostring(document, encoding='unicode')
-    return parseBindings(run_id, text, display_groups, errors, catalogue=catalogue.catalogue())
+    physical_keys, modifiers, found = parseBindings(run_id, text, display_groups, errors,
+                                                    catalogue=catalogue.catalogue())
+    add_named_keypads(xml, physical_keys, found)
+    return physical_keys, modifiers, found
 
 
 def unknown_actions(document):
