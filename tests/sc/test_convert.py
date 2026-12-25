@@ -288,6 +288,19 @@ class KeypadTests(unittest.TestCase):
         self.assertEqual(result.report['keypads_left_out'], [{'name': 'Razer Tartarus V2', 'binds': 3}])
         self.assertFalse(_by(result.report['todo'], 'PrimaryFire'))
 
+    def test_a_keypad_with_a_joystick_comes_after_the_real_stick(self):
+        result = convert.convert(KEYPAD.replace('1532022B', '15320244'), last={'15320244'})
+        self.assertEqual([(j['instance'], j['device']) for j in result.report['joysticks']],
+                         [(1, '334444B0'), (2, '15320244')])
+        flat = {i for bound in _rebinds(result.xml).values() for i in bound}
+        # its axis and its button 9 are kept, the trigger goes to the real stick
+        self.assertEqual(flat - {'js2_button9'}, {'js1_x', 'js1_button4', 'js2_y', 'kb1_tab'})
+        self.assertEqual([e['reason'] for e in _by(result.report['todo'], 'PrimaryFire')], ['slot_taken'])
+
+    def test_alone_it_is_the_first_stick(self):
+        alone = '<Root><PrimaryFire><Primary Device="15320244" Key="Joy_1" /></PrimaryFire></Root>'
+        self.assertEqual(list(_rebinds(convert.convert(alone, last={'15320244'}).xml).values()), [['js1_button1']])
+
     def test_no_keypad_no_mention(self):
         self.assertEqual(convert.convert(AEROMAX, keypads={'1532022B'}).report['keypads_left_out'], [])
 
@@ -535,7 +548,7 @@ PROBE = textwrap.dedent('''
         keypad_card('1532022B', 'Razer Tartarus V2', 'Key_1'),
         keypad_card('15320244', 'Razer Tartarus Pro', 'Key_1', 'Joy_1')]
     from sc import convert_site
-    out['keypads'] = sorted(convert_site._keypads())
+    out['keypads'] = [sorted(ids) for ids in convert_site._keypads()]
     keypad = client.get(post(client, sys.argv[3].encode()).headers['Location']).text
     out['keypad_page'] = ['this keypad types keyboard keys' in keypad, 'js1_button4' in keypad, 'js2_' in keypad]
     database.get_published_controller_mappings = published
@@ -608,7 +621,7 @@ class PageTests(unittest.TestCase):
         self.assertFalse(self.out['no_keyboard'])
 
     def test_a_keypad_that_types_keys_is_left_out_and_said_so(self):
-        self.assertEqual(self.out['keypads'], ['1532022B'])   # the Pro has a joystick of its own
+        self.assertEqual(self.out['keypads'], [['1532022B'], ['15320244']])   # the Pro has a joystick of its own
         self.assertEqual(self.out['keypad_page'], [True, True, False])
 
     def test_refusals(self):

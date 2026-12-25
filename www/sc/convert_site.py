@@ -71,14 +71,16 @@ def _namer(device):
 
 
 def _keypads():
-    """Ids of the keypads whose joystick bindings are only Elite's default preset."""
+    """(ids of the keypads whose joystick bindings are only Elite's default preset,
+    ids of those with a joystick of their own, converted after the real sticks)."""
     from scripts import transpose
     from scripts.utils import logError
     try:
-        return {device for device, name in transpose.keypads().items() if not name}
+        found = transpose.keypads()
+        return {d for d, name in found.items() if not name}, {d for d, name in found.items() if name}
     except Exception as e:   # the conversion is still worth having
         logError(f'convert: cannot load the keypads: {e}\n')
-        return set()
+        return set(), set()
 
 
 @contextmanager
@@ -151,8 +153,10 @@ def convert_page():
         text = data.decode('utf-8-sig')
         if text.count('<!ENTITY') > 0:
             raise converter.NotBindings('entities')
+        keypads, last = _keypads()
         result = converter.convert(text, profile_name=request.form.get('profile'), namer=_namer,
-                                   keyboard=request.form.get('keyboard') == 'on', keypads=_keypads())
+                                   keyboard=request.form.get('keyboard') == 'on', keypads=keypads,
+                                   last=last)
     except (UnicodeDecodeError, converter.NotBindings):
         return _error(_('This does not look like an Elite Dangerous bindings file.'))
     report = result.report

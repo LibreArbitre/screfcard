@@ -317,7 +317,7 @@ def _root(text):
     return root
 
 
-def convert(text, profile_name=None, namer=None, keyboard=True, keypads=()):
+def convert(text, profile_name=None, namer=None, keyboard=True, keypads=(), last=()):
     """Conversion of an Elite Dangerous bindings file.
 
     profile_name: name of the Star Citizen profile (cleaned); by default
@@ -330,6 +330,8 @@ def convert(text, profile_name=None, namer=None, keyboard=True, keypads=()):
         input of their own (Razer Tartarus V2). Elite Dangerous writes its
         default joystick bindings for them; converted, they would take js1 and
         the actions of the real stick. They are left out, and named in the report.
+    last: ids of the controllers converted after all the others (Razer Tartarus
+        Pro: its analog keys can be a joystick, but seldom the main one).
     """
     root = _root(text)
     commands = table()['commands']
@@ -342,6 +344,7 @@ def convert(text, profile_name=None, namer=None, keyboard=True, keypads=()):
     forward_only = _value(root, 'ThrottleRange') == FORWARD_ONLY
     left_out = 0
     keypads = {str(device).upper() for device in keypads}
+    last = {str(device).upper() for device in last}
     ignored = {}   # keypad id -> bindings left out
 
     def bindings(element):
@@ -377,37 +380,46 @@ def convert(text, profile_name=None, namer=None, keyboard=True, keypads=()):
     stick_order = []  # (device, index), in the order the conversion meets them
 
     # commands with an equivalent, in the order of the table
-    for command, rule in commands.items():
-        if forward_only and 'forward_only' in rule:
-            rule = {**rule, **rule['forward_only']}
-        action = rule['action']
-        info = known[action]
-        for element, bound in ((e, b) for tag, e in elements if tag == command for b in bindings(e)):
-            entry = {**describe(command, bound), 'action': action, 'action_label': info['Name'],
-                     'action_group': info['Group']}
-            try:
-                kind, stick, name = _translate(bound, layout)
-                slot = 'js' if kind == 'js' else 'kb'
-                holder = taken.get((action, slot))
-                if holder is not None:
-                    raise _Skip(SLOT_TAKEN if holder == command else SAME_ACTION)
-            except _Skip as skip:
-                entry['reason'] = skip.reason
-                if skip.reason == SAME_ACTION:
-                    entry['other'] = controls.get(taken[(action, slot)], {}).get('Name') or taken[(action, slot)]
-                todo.append(entry)
-                continue
-            taken[(action, slot)] = command
-            if stick is not None and stick not in stick_order:
-                stick_order.append(stick)
-            inverted = None
-            if rule.get('option') and kind == 'js' and inputs.is_axis(bound.key):
-                flag = _value(element, 'Inverted') == '1'
-                inverted = flag if rule.get('sense', 'same') == 'same' else not flag
-            entry.update(kind=kind, stick=stick, name=name, option=rule.get('option'), inverted=inverted,
-                         note=rule.get('note'),
-                         source=[bound.device, bound.index, bound.key, [key for _, key in bound.modifiers]])
-            converted.append(entry)
+    # A keypad with a joystick of its own comes after the real sticks: it takes
+    # neither js1 nor an action from them.
+    bound_to = {}
+    for tag, element in elements:
+        if tag in commands:
+            bound_to.setdefault(tag, []).extend((element, b) for b in bindings(element))
+    for final in (False, True):
+        for command, rule in commands.items():
+            if forward_only and 'forward_only' in rule:
+                rule = {**rule, **rule['forward_only']}
+            action = rule['action']
+            info = known[action]
+            for element, bound in bound_to.get(command, ()):
+                if (bound.device.upper() in last) != final:
+                    continue
+                entry = {**describe(command, bound), 'action': action, 'action_label': info['Name'],
+                         'action_group': info['Group']}
+                try:
+                    kind, stick, name = _translate(bound, layout)
+                    slot = 'js' if kind == 'js' else 'kb'
+                    holder = taken.get((action, slot))
+                    if holder is not None:
+                        raise _Skip(SLOT_TAKEN if holder == command else SAME_ACTION)
+                except _Skip as skip:
+                    entry['reason'] = skip.reason
+                    if skip.reason == SAME_ACTION:
+                        entry['other'] = controls.get(taken[(action, slot)], {}).get('Name') or taken[(action, slot)]
+                    todo.append(entry)
+                    continue
+                taken[(action, slot)] = command
+                if stick is not None and stick not in stick_order:
+                    stick_order.append(stick)
+                inverted = None
+                if rule.get('option') and kind == 'js' and inputs.is_axis(bound.key):
+                    flag = _value(element, 'Inverted') == '1'
+                    inverted = flag if rule.get('sense', 'same') == 'same' else not flag
+                entry.update(kind=kind, stick=stick, name=name, option=rule.get('option'), inverted=inverted,
+                             note=rule.get('note'),
+                             source=[bound.device, bound.index, bound.key, [key for _, key in bound.modifiers]])
+                converted.append(entry)
 
     # every other bound command
     for command, element in elements:
