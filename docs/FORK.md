@@ -31,7 +31,7 @@ python -m pytest
 git switch dev && git merge --no-ff align-edrefcard-<date>
 ```
 
-Last alignment: 2026-12-23, EDRefCard `53d1dca`.
+Last alignment: 2026-12-25, EDRefCard `6c31a6f`.
 
 Then:
 
@@ -97,6 +97,12 @@ python photo_cards.py export --db /app/www/configs/edrefcard.db --images /app/ww
 # in the screfcard container
 python photo_cards.py import --db /app/www/configs/edrefcard.db --images /app/www/configs/controllers /tmp/cards.tar.gz
 ```
+
+## Controllers by name, and keypads that type keyboard keys
+
+`/list` and `/devices` name the controllers through EDRefCard's `scripts/controller_catalogue.py`, unchanged here. What a layout adds to it: a controller without a card is stored under its product name (`web._catalogue_devices`), so it is shown and found by that name; the mouse and the gamepad (`list_only`) are stored without a name and never shown. `tests/sc/test_controller_lists.py` checks this, and that the number on `/devices` is the number of cards its link opens.
+
+A photo card with `reads_keyboard` (Razer Tartarus V2 and Pro) is filled with the keyboard bindings, which have the same key names in both games (`sc/inputs.py`). As for any other controller, it is drawn only when the layout binds an input of the keypad itself: `sc/parser.py` keeps the devices that have a binding, and a stick that is only named in `<options>` gets no card. The nightly copy brings these cards here once `web.py` knows the field (`photo_cards.engine_reads_keyboard`).
 
 ## Templates overridden
 

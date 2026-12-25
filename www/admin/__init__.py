@@ -1591,6 +1591,8 @@ def mapping_editor_preview():
                 raise ValueError('That device index has no bound inputs in this reference.')
             device_ids = selected_ids
             used = used_inputs(physical_keys, modifiers, device_ids, device_index)
+            if mapping.get('reads_keyboard'):  # as render_data_driven: the keys it types too
+                device_ids, device_index = ['Keyboard', *selected_ids], 0
             coverage = {'used_inputs': len(used), 'missing_inputs': missing_inputs(mapping, used),
                         'device_index': device_index, 'device_ids': device_ids}
     except (ValueError, UnicodeError) as exc:
