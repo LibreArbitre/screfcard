@@ -317,7 +317,7 @@ def _root(text):
     return root
 
 
-def convert(text, profile_name=None, namer=None, keyboard=True):
+def convert(text, profile_name=None, namer=None, keyboard=True, keypads=()):
     """Conversion of an Elite Dangerous bindings file.
 
     profile_name: name of the Star Citizen profile (cleaned); by default
@@ -326,6 +326,10 @@ def convert(text, profile_name=None, namer=None, keyboard=True):
         written in the layout and the report (engine_name by default).
     keyboard: False leaves the keyboard and mouse bindings out (Star Citizen
         binds nearly every key by default; a player may only want the sticks).
+    keypads: ids of the keypads that type keyboard keys and have no joystick
+        input of their own (Razer Tartarus V2). Elite Dangerous writes its
+        default joystick bindings for them; converted, they would take js1 and
+        the actions of the real stick. They are left out, and named in the report.
     """
     root = _root(text)
     commands = table()['commands']
@@ -337,10 +341,17 @@ def convert(text, profile_name=None, namer=None, keyboard=True):
     layout = (root.findtext('KeyboardLayout') or '').strip()
     forward_only = _value(root, 'ThrottleRange') == FORWARD_ONLY
     left_out = 0
+    keypads = {str(device).upper() for device in keypads}
+    ignored = {}   # keypad id -> bindings left out
 
     def bindings(element):
         nonlocal left_out
-        found = _bindings(element)
+        found = []
+        for bound in _bindings(element):
+            if bound.device.upper() in keypads:
+                ignored[bound.device] = ignored.get(bound.device, 0) + 1
+            else:
+                found.append(bound)
         if not keyboard:
             kept = [b for b in found if b.device not in ('Keyboard', 'Mouse')]
             left_out += len(found) - len(kept)
@@ -453,6 +464,8 @@ def convert(text, profile_name=None, namer=None, keyboard=True):
         'has_keys': any(e['sc_input'].startswith('kb1_') for e in converted),
         'has_sliders': any(re.search(r'_slider\d$', e['sc_input']) for e in converted),
         'keyboard_left_out': left_out,
+        'keypads_left_out': [{'name': device_name(device), 'binds': count}
+                             for device, count in sorted(ignored.items())],
     }
     return Conversion(xml, report)
 

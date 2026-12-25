@@ -70,6 +70,9 @@
                 {% for input, labels in report.shared.items() %}
                 <li>{{ _('%(input)s is on several actions: %(actions)s.', input=input, actions=labels|join(', ')) }}</li>
                 {% endfor %}
+                {% for keypad in report.keypads_left_out %}
+                <li>{{ _('%(name)s: this keypad types keyboard keys. Its %(count)s joystick bindings in your file are Elite Dangerous defaults, they were left out.', name=keypad.name, count=keypad.binds) }}</li>
+                {% endfor %}
                 {% if report.keyboard_left_out %}
                 <li>{{ _('The %(count)s keyboard and mouse bindings of your file were left out. To convert them too, tick the keyboard box when you send the file.', count=report.keyboard_left_out) }}</li>
                 {% endif %}

@@ -60,6 +60,17 @@ DUAL = '''<Root PresetName="Dual">
 '''
 
 
+# A stick, and a Razer Tartarus V2 for which Elite wrote its default joystick bindings
+KEYPAD = '''<Root PresetName="Keypad">
+    <PitchAxisRaw><Binding Device="1532022B" Key="Joy_YAxis" /><Inverted Value="0" /></PitchAxisRaw>
+    <RollAxisRaw><Binding Device="334444B0" Key="Joy_XAxis" /><Inverted Value="0" /></RollAxisRaw>
+    <PrimaryFire><Primary Device="1532022B" Key="Joy_1" /><Secondary Device="334444B0" Key="Joy_4" /></PrimaryFire>
+    <ToggleCargoScoop><Primary Device="1532022B" Key="Joy_9" /><Secondary Device="{NoDevice}" Key="" /></ToggleCargoScoop>
+    <UseBoostJuice><Primary Device="Keyboard" Key="Key_Tab" /><Secondary Device="{NoDevice}" Key="" /></UseBoostJuice>
+</Root>
+'''
+
+
 def _by(entries, command):
     return [e for e in entries if e['command'] == command]
 
@@ -261,6 +272,24 @@ class ConversionTests(unittest.TestCase):
 
     def test_the_report_is_json(self):
         self.assertEqual(json.loads(json.dumps(self.report)), self.report)
+
+
+class KeypadTests(unittest.TestCase):
+    def test_without_it_the_keypad_takes_the_first_stick(self):
+        report = convert.convert(KEYPAD).report
+        self.assertEqual([j['device'] for j in report['joysticks']], ['1532022B', '334444B0'])
+
+    def test_a_keypad_without_joystick_leaves_js1_and_its_actions_to_the_stick(self):
+        result = convert.convert(KEYPAD, keypads={'1532022b'}, namer={'1532022B': 'Razer Tartarus V2'}.get)
+        self.assertEqual([(j['instance'], j['device']) for j in result.report['joysticks']], [(1, '334444B0')])
+        flat = {i for bound in _rebinds(result.xml).values() for i in bound}
+        self.assertEqual(flat, {'js1_x', 'js1_button4', 'kb1_tab'})   # the keys it types are kept
+        self.assertNotIn('Tartarus', result.xml)
+        self.assertEqual(result.report['keypads_left_out'], [{'name': 'Razer Tartarus V2', 'binds': 3}])
+        self.assertFalse(_by(result.report['todo'], 'PrimaryFire'))
+
+    def test_no_keypad_no_mention(self):
+        self.assertEqual(convert.convert(AEROMAX, keypads={'1532022B'}).report['keypads_left_out'], [])
 
 
 class TwoSticksTests(unittest.TestCase):
@@ -498,6 +527,18 @@ PROBE = textwrap.dedent('''
     out['bad'] = [post(client, b'<a/>').status_code, post(client, data, name='x.xml').status_code,
                   post(client, b'x' * 600000).status_code, client.post('/convert').status_code,
                   post(client, b'<Root><MouseReset><Primary Device="Keyboard" Key="Key_A"/></MouseReset></Root>').status_code]
+    def keypad_card(device, name, *codes):
+        return {'id': 1, 'device_id': device, 'device_name': name, 'mapping_json': json.dumps(
+            {'device_ids': [device], 'reads_keyboard': True, 'boxes': [{'rows': [{'joy': c} for c in codes]}]})}
+    published = database.get_published_controller_mappings
+    database.get_published_controller_mappings = lambda *a, **kw: [
+        keypad_card('1532022B', 'Razer Tartarus V2', 'Key_1'),
+        keypad_card('15320244', 'Razer Tartarus Pro', 'Key_1', 'Joy_1')]
+    from sc import convert_site
+    out['keypads'] = sorted(convert_site._keypads())
+    keypad = client.get(post(client, sys.argv[3].encode()).headers['Location']).text
+    out['keypad_page'] = ['this keypad types keyboard keys' in keypad, 'js1_button4' in keypad, 'js2_' in keypad]
+    database.get_published_controller_mappings = published
     # its images gone (new release, cleaned cache): the page asks for them, once
     import web
     drawn = []
@@ -529,7 +570,7 @@ class PageTests(unittest.TestCase):
             for name in ('ACCESS_TOKEN', 'I18N_LANGUAGES', 'APP_URL'):
                 env.pop(name, None)
             preset = ROOT / 'bindings' / 'Defaults 3.3' / 'T16000MHOTAS.binds'
-            done = subprocess.run([sys.executable, '-c', PROBE, str(WWW), str(preset)], env=env,
+            done = subprocess.run([sys.executable, '-c', PROBE, str(WWW), str(preset), KEYPAD], env=env,
                                   capture_output=True, text=True, encoding='utf-8', errors='replace',
                                   timeout=180)
         lines = [line for line in done.stdout.splitlines() if line.startswith('RESULT ')]
@@ -565,6 +606,10 @@ class PageTests(unittest.TestCase):
 
     def test_keyboard_left_out_unless_ticked(self):
         self.assertFalse(self.out['no_keyboard'])
+
+    def test_a_keypad_that_types_keys_is_left_out_and_said_so(self):
+        self.assertEqual(self.out['keypads'], ['1532022B'])   # the Pro has a joystick of its own
+        self.assertEqual(self.out['keypad_page'], [True, True, False])
 
     def test_refusals(self):
         self.assertEqual(self.out['bad'], [400, 400, 400, 400, 400])

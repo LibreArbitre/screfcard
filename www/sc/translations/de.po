@@ -286,6 +286,10 @@ msgid "%(input)s is on several actions: %(actions)s."
 msgstr "%(input)s liegt auf mehreren Aktionen: %(actions)s."
 
 #, python-format
+msgid "%(name)s: this keypad types keyboard keys. Its %(count)s joystick bindings in your file are Elite Dangerous defaults, they were left out."
+msgstr "%(name)s: Dieses Keypad sendet Tastaturtasten. Seine %(count)s Joystick-Belegungen in deiner Datei sind Voreinstellungen von Elite Dangerous und wurden ausgelassen."
+
+#, python-format
 msgid "The %(count)s keyboard and mouse bindings of your file were left out. To convert them too, tick the keyboard box when you send the file."
 msgstr "Die %(count)s Tastatur- und Mausbelegungen deiner Datei wurden ausgelassen. Um sie auch umzuwandeln, setze beim Senden der Datei das Häkchen bei der Tastatur."
 
